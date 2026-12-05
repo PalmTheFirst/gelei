@@ -1,0 +1,15 @@
+[Desktop Entry]
+Name=Gelei
+GenericName=Jellyfin Client
+GenericName[nl]=Jellyfin-client
+Comment=Watch movies and shows from your Jellyfin server
+Comment[nl]=Kijk films en series van je Jellyfin-server
+Exec=gelei
+Icon=nl.gelei.Gelei
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;Player;GTK;GNOME;
+Keywords=jellyfin;movie;show;series;video;tv;music;
+Keywords[nl]=jellyfin;film;serie;video;tv;muziek;
+StartupNotify=true
+SingleMainWindow=true

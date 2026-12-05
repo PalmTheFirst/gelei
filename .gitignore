@@ -1,0 +1,9 @@
+build/
+build-dir/
+_build/
+.flatpak-builder/
+.flatpak/
+repo/
+__pycache__/
+*.flatpak
+*~

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>nl.gelei.Gelei</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Gelei</name>
+  <summary>Watch movies and shows from your Jellyfin server</summary>
+  <summary xml:lang="nl">Kijk films en series van je Jellyfin-server</summary>
+  <description>
+    <p>
+      Gelei is a GNOME app for Jellyfin. Browse your libraries, continue where
+      you left off and watch movies and shows in a built-in player that fits
+      the rest of your desktop.
+    </p>
+    <p xml:lang="nl">
+      Gelei is een GNOME-app voor Jellyfin. Blader door je bibliotheken, ga verder
+      waar je was gebleven en kijk films en series in een ingebouwde speler die
+      past bij de rest van je bureaublad.
+    </p>
+    <ul>
+      <li>Continue watching and next episodes on the home page</li>
+      <li xml:lang="nl">Verder kijken en volgende afleveringen op de startpagina</li>
+      <li>Direct play when possible, otherwise the server transcodes</li>
+      <li xml:lang="nl">Direct afspelen wanneer mogelijk, anders transcodeert de server</li>
+      <li>Audio and subtitle selection</li>
+      <li xml:lang="nl">Audio- en ondertitelkeuze</li>
+      <li>Progress is synced with your server</li>
+      <li xml:lang="nl">Voortgang wordt met je server gesynchroniseerd</li>
+      <li>Available in Dutch and English</li>
+      <li xml:lang="nl">Beschikbaar in het Nederlands en Engels</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">nl.gelei.Gelei.desktop</launchable>
+  <developer id="nl.gelei">
+    <name>Gelei</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <internet>always</internet>
+  </supports>
+  <branding>
+    <color type="primary" scheme_preference="light">#d5b4f0</color>
+    <color type="primary" scheme_preference="dark">#3d2a5c</color>
+  </branding>
+  <releases>
+    <release version="0.1.0" date="2026-11-08">
+      <description>
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

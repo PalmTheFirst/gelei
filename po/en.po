@@ -1,0 +1,2210 @@
+# English translation for Gelei.
+# This file is distributed under the same license as the gelei package.
+msgid ""
+msgstr ""
+"Project-Id-Version: gelei 0.1.0\n"
+"PO-Revision-Date: 2026-11-12 01:00+0100\n"
+"Last-Translator: Gelei\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: gelei/admin.py:14
+msgid "Beheerder"
+msgstr "Administrator"
+
+#: gelei/admin.py:14
+msgid "Volledige toegang, ook tot dit paneel"
+msgstr "Full access, including this panel"
+
+#: gelei/admin.py:15
+msgid "Ondertitels beheren"
+msgstr "Manage subtitles"
+
+#: gelei/admin.py:15
+msgid "Online ondertitels via de server zoeken en opslaan"
+msgstr "Search and save online subtitles via the server"
+
+#: gelei/admin.py:16
+msgid "Downloaden"
+msgstr "Downloading"
+
+#: gelei/admin.py:16
+msgid "Bestanden downloaden"
+msgstr "Download files"
+
+#: gelei/admin.py:17 gelei/preferences.py:200
+msgid "Verwijderen"
+msgstr "Remove"
+
+#: gelei/admin.py:17
+msgid "Items van de server verwijderen"
+msgstr "Delete items from the server"
+
+#: gelei/admin.py:18
+msgid "Toegang van buitenaf"
+msgstr "Remote access"
+
+#: gelei/admin.py:18
+msgid "Verbinden van buiten het thuisnetwerk"
+msgstr "Connect from outside the home network"
+
+#: gelei/admin.py:19
+msgid "Account uitgeschakeld"
+msgstr "Account disabled"
+
+#: gelei/admin.py:19
+msgid "Kan niet meer inloggen"
+msgstr "Can no longer log in"
+
+#: gelei/admin.py:31
+msgid "zojuist"
+msgstr "just now"
+
+#: gelei/admin.py:33
+#, python-brace-format
+msgid "{n} min geleden"
+msgstr "{n} min ago"
+
+#: gelei/admin.py:36
+#, python-brace-format
+msgid "{n} uur geleden"
+msgid_plural "{n} uur geleden"
+msgstr[0] "{n} hour ago"
+msgstr[1] "{n} hours ago"
+
+#: gelei/admin.py:38
+msgid "gisteren"
+msgstr "yesterday"
+
+#: gelei/admin.py:38
+#, python-brace-format
+msgid "{n} dag geleden"
+msgid_plural "{n} dagen geleden"
+msgstr[0] "{n} day ago"
+msgstr[1] "{n} days ago"
+
+#: gelei/admin.py:55 gelei/home.py:182 gelei/metadata.py:115
+#: gelei/metadata.py:124
+msgid "Beheer"
+msgstr "Administration"
+
+#: gelei/admin.py:65
+msgid "Vernieuwen"
+msgstr "Refresh"
+
+#: gelei/admin.py:79 gelei/musicview.py:238
+msgid "Overzicht"
+msgstr "Overview"
+
+#: gelei/admin.py:80 gelei/admin.py:231
+msgid "Bibliotheken"
+msgstr "Libraries"
+
+#: gelei/admin.py:81 gelei/admin.py:338
+msgid "Gebruikers"
+msgstr "Users"
+
+#: gelei/admin.py:82
+msgid "Activiteit"
+msgstr "Activity"
+
+#: gelei/admin.py:116 gelei/admin.py:332
+#, python-brace-format
+msgid "Mislukt: {error}"
+msgstr "Failed: {error}"
+
+#: gelei/admin.py:147
+msgid "Alleen voor beheerders"
+msgstr "Administrators only"
+
+#: gelei/admin.py:158
+msgid "Server"
+msgstr "Server"
+
+#: gelei/admin.py:159
+msgid "Versie"
+msgstr "Version"
+
+#: gelei/admin.py:160
+msgid "Besturingssysteem"
+msgstr "Operating system"
+
+#: gelei/admin.py:161
+msgid "Adres"
+msgstr "Address"
+
+#: gelei/admin.py:168
+msgid "Herstart nodig"
+msgstr "Restart required"
+
+#: gelei/admin.py:168
+msgid "De server wacht op een herstart"
+msgstr "The server is waiting for a restart"
+
+#: gelei/admin.py:170
+msgid "Update beschikbaar"
+msgstr "Update available"
+
+#: gelei/admin.py:177
+msgid "Nu aan het kijken of luisteren"
+msgstr "Watching or listening now"
+
+#: gelei/admin.py:177
+msgid "Niemand speelt nu iets af"
+msgstr "Nobody is playing anything"
+
+#: gelei/admin.py:178
+#, python-brace-format
+msgid "{n} ander apparaat recent actief"
+msgid_plural "{n} andere apparaten recent actief"
+msgstr[0] "{n} other device recently active"
+msgstr[1] "{n} other devices recently active"
+
+#: gelei/admin.py:182
+msgid "Recent actief"
+msgstr "Recently active"
+
+#: gelei/admin.py:184
+msgid "Onbekend"
+msgstr "Unknown"
+
+#: gelei/admin.py:205
+#, python-brace-format
+msgid "Transcoderen ({codec})"
+msgstr "Transcoding ({codec})"
+
+#: gelei/admin.py:209
+msgid "Direct afspelen"
+msgstr "Direct play"
+
+#: gelei/admin.py:211
+msgid "Direct streamen"
+msgstr "Direct stream"
+
+#: gelei/admin.py:212
+#, python-brace-format
+msgid "{user_name} · {client} op {device_name}\n{state}{pos} / {total} · {method}"
+msgstr "{user_name} · {client} on {device_name}\n{state}{pos} / {total} · {method}"
+
+#: gelei/admin.py:231
+msgid "Scannen zoekt nieuwe en gewijzigde bestanden. ‘Volledig vernieuwen’ haalt ook alle metadata en afbeeldingen opnieuw op (duurt lang)."
+msgstr "Scanning looks for new and changed files. ‘Full refresh’ also downloads all metadata and images again (takes a long time)."
+
+#: gelei/admin.py:233
+msgid "Alles scannen"
+msgstr "Scan all"
+
+#: gelei/admin.py:236
+msgid "Scannen van alle bibliotheken gestart"
+msgstr "Started scanning all libraries"
+
+#: gelei/admin.py:245
+#, python-brace-format
+msgid "Bezig met scannen… {progress:.0f}%"
+msgstr "Scanning… {progress:.0f}%"
+
+#: gelei/admin.py:251
+msgid "Scannen"
+msgstr "Scan"
+
+#: gelei/admin.py:251
+msgid "Volledig vernieuwen"
+msgstr "Full refresh"
+
+#: gelei/admin.py:256
+#, python-brace-format
+msgid "{n}: vernieuwen gestart"
+msgstr "{n}: refresh started"
+
+#: gelei/admin.py:260
+msgid "Ontbrekende hoezen en foto's opslaan"
+msgstr "Save missing covers and photos"
+
+#: gelei/admin.py:272
+msgid "Geplande taken"
+msgstr "Scheduled tasks"
+
+#: gelei/admin.py:279
+#, python-brace-format
+msgid "Bezig… {percent:.0f}%"
+msgstr "Running… {percent:.0f}%"
+
+#: gelei/admin.py:281
+msgid "voltooid"
+msgstr "completed"
+
+#: gelei/admin.py:281
+msgid "mislukt"
+msgstr "failed"
+
+#: gelei/admin.py:281
+msgid "geannuleerd"
+msgstr "cancelled"
+
+#: gelei/admin.py:282
+msgid "afgebroken"
+msgstr "aborted"
+
+#: gelei/admin.py:283
+#, python-brace-format
+msgid "{category} · laatst {status} {ago}"
+msgstr "{category} · last {status} {ago}"
+
+#: gelei/admin.py:289 gelei/music.py:537
+msgid "Stoppen"
+msgstr "Stop"
+
+#: gelei/admin.py:289
+msgid "Nu uitvoeren"
+msgstr "Run now"
+
+#: gelei/admin.py:293
+#, python-brace-format
+msgid "{task}: gestopt"
+msgstr "{task}: stopped"
+
+#: gelei/admin.py:293
+#, python-brace-format
+msgid "{task}: gestart"
+msgstr "{task}: started"
+
+#: gelei/admin.py:308
+msgid "Ontbrekende hoezen en foto's zoeken…"
+msgstr "Looking for missing covers and photos…"
+
+#: gelei/admin.py:326
+msgid "Alles heeft al een afbeelding"
+msgstr "Everything already has an image"
+
+#: gelei/admin.py:328
+#, python-brace-format
+msgid "{saved} van {missing} afbeelding opgeslagen op de server"
+msgid_plural "{saved} van {missing} afbeeldingen opgeslagen op de server"
+msgstr[0] "Saved {saved} of {missing} image on the server"
+msgstr[1] "Saved {saved} of {missing} images on the server"
+
+#: gelei/admin.py:338
+msgid "Wijzigingen worden direct op de server opgeslagen."
+msgstr "Changes are saved on the server immediately."
+
+#: gelei/admin.py:355
+#, python-brace-format
+msgid "actief {last}"
+msgstr "active {last}"
+
+#: gelei/admin.py:365
+msgid "Niet voor je eigen account"
+msgstr "Not for your own account"
+
+#: gelei/admin.py:378
+#, python-brace-format
+msgid "{name}: opgeslagen"
+msgstr "{name}: saved"
+
+#: gelei/admin.py:382 gelei/metadata.py:184
+#, python-brace-format
+msgid "Opslaan mislukt: {error}"
+msgstr "Saving failed: {error}"
+
+#: gelei/admin.py:389
+msgid "Recente activiteit"
+msgstr "Recent activity"
+
+#: gelei/admin.py:408
+msgid "Geen activiteit"
+msgstr "No activity"
+
+#: gelei/album.py:87 gelei/artist.py:35 gelei/detail.py:131 gelei/home.py:65
+#: gelei/library.py:224 gelei/musicview.py:66
+msgid "Kan niet laden"
+msgstr "Could not load"
+
+#: gelei/album.py:135
+msgid "ALBUM"
+msgstr "ALBUM"
+
+#: gelei/album.py:157 gelei/artist.py:99
+#, python-brace-format
+msgid "{n} nummer"
+msgid_plural "{n} nummers"
+msgstr[0] "{n} track"
+msgstr[1] "{n} tracks"
+
+#: gelei/album.py:182 gelei/artist.py:107 gelei/detail.py:310
+#: gelei/detail.py:327 gelei/hero.py:220
+msgid "Afspelen"
+msgstr "Play"
+
+#: gelei/album.py:187 gelei/artist.py:112 gelei/nowplaying.py:167
+msgid "Shuffle"
+msgstr "Shuffle"
+
+#: gelei/album.py:196 gelei/artist.py:120 gelei/detail.py:347
+#: gelei/nowplaying.py:129
+msgid "Favoriet"
+msgstr "Favorite"
+
+#: gelei/album.py:223
+#, python-brace-format
+msgid "Schijf {disc}"
+msgstr "Disc {disc}"
+
+#: gelei/album.py:237
+msgid "Over dit album"
+msgstr "About this album"
+
+#: gelei/album.py:258
+msgid "Album bewerken…"
+msgstr "Edit album…"
+
+#: gelei/album.py:264
+msgid "Tracknummers uit titels halen…"
+msgstr "Take track numbers from titles…"
+
+#: gelei/album.py:268
+msgid "Meer (bewerken)"
+msgstr "More (edit)"
+
+#: gelei/album.py:313
+#, python-brace-format
+msgid "Meer van {name}"
+msgstr "More by {name}"
+
+#: gelei/api.py:44
+msgid "Vul een serveradres in."
+msgstr "Enter a server address."
+
+#: gelei/api.py:61
+#, python-brace-format
+msgid "Geen Jellyfin-server gevonden op “{address}”."
+msgstr "No Jellyfin server found at “{address}”."
+
+#: gelei/application.py:13 gelei/preferences.py:139
+msgid "Algemeen"
+msgstr "General"
+
+#: gelei/application.py:13 gelei/search.py:22 gelei/search.py:35
+#: gelei/search.py:52
+msgid "Zoeken"
+msgstr "Search"
+
+#: gelei/application.py:13
+msgid "Speelt nu-paneel"
+msgstr "Now Playing panel"
+
+#: gelei/application.py:13 gelei/nowplaying.py:92
+msgid "Songtekst"
+msgstr "Lyrics"
+
+#: gelei/application.py:14 gelei/lyricsview.py:41 gelei/preferences.py:43
+#: gelei/subtitledialog.py:139 gelei/window.py:105
+msgid "Voorkeuren"
+msgstr "Preferences"
+
+#: gelei/application.py:14
+msgid "Afsluiten"
+msgstr "Quit"
+
+#: gelei/application.py:14
+msgid "Terug"
+msgstr "Back"
+
+#: gelei/application.py:15
+msgid "Speler"
+msgstr "Player"
+
+#: gelei/application.py:15 gelei/music.py:479 gelei/nowplaying.py:173
+#: gelei/nowplaying.py:273
+msgid "Afspelen/pauzeren"
+msgstr "Play/pause"
+
+#: gelei/application.py:15
+msgid "10 seconden terug"
+msgstr "Back 10 seconds"
+
+#: gelei/application.py:16
+msgid "10 seconden vooruit"
+msgstr "Forward 10 seconds"
+
+#: gelei/application.py:16
+msgid "Volume omhoog"
+msgstr "Volume up"
+
+#: gelei/application.py:16
+msgid "Volume omlaag"
+msgstr "Volume down"
+
+#: gelei/application.py:17
+msgid "Geluid aan/uit"
+msgstr "Mute/unmute"
+
+#: gelei/application.py:17 gelei/music.py:511 gelei/nowplaying.py:80
+msgid "Metadata en kwaliteit"
+msgstr "Metadata and quality"
+
+#: gelei/application.py:17
+msgid "Volledig scherm"
+msgstr "Fullscreen"
+
+#: gelei/application.py:18
+msgid "Ondertitels eerder"
+msgstr "Subtitles earlier"
+
+#: gelei/application.py:18
+msgid "Ondertitels later"
+msgstr "Subtitles later"
+
+#: gelei/application.py:19
+msgid "Geluid eerder"
+msgstr "Audio earlier"
+
+#: gelei/application.py:19
+msgid "Geluid later"
+msgstr "Audio later"
+
+#: gelei/application.py:20
+msgid "Volledig scherm verlaten / terug"
+msgstr "Leave fullscreen / back"
+
+#: gelei/application.py:92
+msgid "Kijk films en series van je Jellyfin-server, in GNOME-stijl."
+msgstr "Watch movies and shows from your Jellyfin server, GNOME style."
+
+#: gelei/artist.py:19 gelei/library.py:20 gelei/mediainfo.py:172
+#: gelei/widgets.py:495
+msgid "Artiest"
+msgstr "Artist"
+
+#: gelei/artist.py:91
+msgid "ARTIEST"
+msgstr "ARTIST"
+
+#: gelei/artist.py:98 gelei/musicview.py:136
+#, python-brace-format
+msgid "{n} album"
+msgid_plural "{n} albums"
+msgstr[0] "{n} album"
+msgstr[1] "{n} albums"
+
+#: gelei/artist.py:138
+msgid "Populair"
+msgstr "Popular"
+
+#: gelei/artist.py:151 gelei/musicview.py:239 gelei/search.py:70
+#: gelei/suggestionview.py:118
+msgid "Albums"
+msgstr "Albums"
+
+#: gelei/artist.py:164
+#, python-brace-format
+msgid "Over {name}"
+msgstr "About {name}"
+
+#: gelei/detail.py:102
+msgid "Markeren als niet gezien"
+msgstr "Mark as unwatched"
+
+#: gelei/detail.py:103 gelei/detail.py:334 gelei/detail.py:338
+msgid "Markeren als gezien"
+msgstr "Mark as watched"
+
+#: gelei/detail.py:246
+msgid "Over deze film"
+msgstr "About this movie"
+
+#: gelei/detail.py:246 gelei/detail.py:248
+msgid "Over de serie"
+msgstr "About the show"
+
+#: gelei/detail.py:247
+#, python-brace-format
+msgid "Over {series}"
+msgstr "About {series}"
+
+#: gelei/detail.py:273 gelei/hero.py:196
+msgid "FILM"
+msgstr "MOVIE"
+
+#: gelei/detail.py:275 gelei/hero.py:194
+msgid "SERIE"
+msgstr "SHOW"
+
+#: gelei/detail.py:305
+#, python-brace-format
+msgid "Afspelen {episode}"
+msgstr "Play {episode}"
+
+#: gelei/detail.py:308
+#, python-brace-format
+msgid "Verder kijken {episode}"
+msgstr "Resume {episode}"
+
+#: gelei/detail.py:317
+#, python-brace-format
+msgid "Verder kijken vanaf {time}"
+msgstr "Resume from {time}"
+
+#: gelei/detail.py:321
+msgid "Vanaf het begin"
+msgstr "From the beginning"
+
+#: gelei/detail.py:334 gelei/detail.py:338
+msgid "Gezien"
+msgstr "Watched"
+
+#: gelei/detail.py:390
+msgid "Regie"
+msgstr "Director"
+
+#: gelei/detail.py:393
+msgid "Scenario"
+msgstr "Writers"
+
+#: gelei/detail.py:396
+msgid "Met"
+msgstr "Starring"
+
+#: gelei/detail.py:398
+msgid "Studio"
+msgstr "Studio"
+
+#: gelei/detail.py:418 gelei/mediainfo.py:239 gelei/player.py:177
+#: gelei/preferences.py:161
+msgid "Ondertitels"
+msgstr "Subtitles"
+
+#: gelei/detail.py:436 gelei/search.py:69
+msgid "Afleveringen"
+msgstr "Episodes"
+
+#: gelei/detail.py:440
+#, python-brace-format
+msgid "Seizoen {number}"
+msgstr "Season {number}"
+
+#: gelei/detail.py:483
+msgid "Geen afleveringen"
+msgstr "No episodes"
+
+#: gelei/engine.py:153
+msgid "GStreamer 'playbin' ontbreekt"
+msgstr "GStreamer 'playbin' is missing"
+
+#: gelei/engine.py:187
+msgid "GStreamer-plugin 'gtk4paintablesink' ontbreekt (gstreamer1-plugin-gtk4)"
+msgstr "GStreamer plugin 'gtk4paintablesink' is missing (gstreamer1-plugin-gtk4)"
+
+#: gelei/hero.py:194
+msgid "COLLECTIE"
+msgstr "COLLECTION"
+
+#: gelei/hero.py:220 gelei/home.py:207
+msgid "Verder kijken"
+msgstr "Continue Watching"
+
+#: gelei/hero.py:225
+msgid "Meer info"
+msgstr "More info"
+
+#: gelei/home.py:42
+msgid "Zoeken (Ctrl+F)"
+msgstr "Search (Ctrl+F)"
+
+#: gelei/home.py:48
+msgid "Hoofdmenu"
+msgstr "Main menu"
+
+#: gelei/home.py:66
+msgid "Opnieuw proberen"
+msgstr "Try Again"
+
+#: gelei/home.py:71
+msgid "Nog niets te zien"
+msgstr "Nothing to see yet"
+
+#: gelei/home.py:72
+msgid "Begin met kijken of luisteren via de tabbladen."
+msgstr "Start watching or listening using the tabs."
+
+#: gelei/home.py:74
+msgid "Start"
+msgstr "Home"
+
+#: gelei/home.py:215
+msgid "Volgende afleveringen"
+msgstr "Next Up"
+
+#: gelei/home.py:222
+#, python-brace-format
+msgid "Nieuw in {name}"
+msgstr "New in {name}"
+
+#: gelei/hue.py:222
+msgid "geen Hue Bridge"
+msgstr "not a Hue Bridge"
+
+#: gelei/hue.py:270
+msgid "het certificaat van de bridge is veranderd"
+msgstr "the bridge certificate has changed"
+
+#: gelei/hue.py:311
+msgid "de bridge accepteert de sleutel van Gelei niet meer; koppel opnieuw"
+msgstr "the bridge no longer accepts Gelei's key; pair again"
+
+#: gelei/hue.py:368
+msgid "OpenSSL (libssl) niet gevonden"
+msgstr "OpenSSL (libssl) not found"
+
+#: gelei/hue.py:469
+msgid "verbinding gesloten"
+msgstr "connection closed"
+
+#: gelei/hue.py:954
+msgid "entertainmentruimte niet gevonden; kies hem opnieuw in Voorkeuren"
+msgstr "entertainment area not found; choose it again in Preferences"
+
+#: gelei/hue.py:956
+msgid "deze entertainmentruimte heeft geen lampen"
+msgstr "this entertainment area has no lights"
+
+#: gelei/huecontrols.py:13
+msgid "Subtiel"
+msgstr "Subtle"
+
+#: gelei/huecontrols.py:13
+msgid "Gemiddeld"
+msgstr "Moderate"
+
+#: gelei/huecontrols.py:13
+msgid "Hoog"
+msgstr "High"
+
+#: gelei/huecontrols.py:13
+msgid "Intens"
+msgstr "Intense"
+
+#: gelei/huecontrols.py:114 gelei/huecontrols.py:122 gelei/huesettings.py:24
+msgid "Philips Hue"
+msgstr "Philips Hue"
+
+#: gelei/huecontrols.py:129
+msgid "Lampen meekleuren"
+msgstr "Sync lights"
+
+#: gelei/huecontrols.py:130
+msgid "Met het beeld"
+msgstr "With the picture"
+
+#: gelei/huecontrols.py:130
+msgid "Met de muziek"
+msgstr "With the music"
+
+#: gelei/huecontrols.py:135
+msgid "Reageren op geluid"
+msgstr "React to sound"
+
+#: gelei/huecontrols.py:139
+msgid "Geluidseffect"
+msgstr "Sound effect"
+
+#: gelei/huecontrols.py:142
+msgid "Helderheid"
+msgstr "Brightness"
+
+#: gelei/huecontrols.py:145 gelei/huesettings.py:89
+msgid "Intensiteit"
+msgstr "Intensity"
+
+#: gelei/huecontrols.py:186
+msgid "Philips Hue: aan"
+msgstr "Philips Hue: on"
+
+#: gelei/huecontrols.py:186
+msgid "Philips Hue: uit"
+msgstr "Philips Hue: off"
+
+#: gelei/huesettings.py:15
+msgid "Hue"
+msgstr "Hue"
+
+#: gelei/huesettings.py:25
+msgid "Laat je Hue-lampen live meekleuren met films, series en muziek. Daarvoor is de vierkante Hue Bridge (v2) of de Bridge Pro nodig, en een entertainmentruimte die je in de Hue-app aanmaakt (Instellingen → Entertainmentruimtes). Alles blijft op je eigen netwerk."
+msgstr "Let your Hue lights follow movies, shows and music live. This needs the square Hue Bridge (v2) or the Bridge Pro, and an entertainment area created in the Hue app (Settings → Entertainment areas). Everything stays on your own network."
+
+#: gelei/huesettings.py:30 gelei/huesettings.py:130
+msgid "Niet gekoppeld"
+msgstr "Not paired"
+
+#: gelei/huesettings.py:36 gelei/huesettings.py:161
+msgid "Bridge zoeken"
+msgstr "Search for Bridge"
+
+#: gelei/huesettings.py:39
+msgid "Of vul het adres van de bridge in (bijv. 192.168.1.20)"
+msgstr "Or enter the bridge address (e.g. 192.168.1.20)"
+
+#: gelei/huesettings.py:44
+msgid "Gevonden bridges"
+msgstr "Bridges found"
+
+#: gelei/huesettings.py:49
+msgid "Films en series"
+msgstr "Movies and shows"
+
+#: gelei/huesettings.py:51
+msgid "Meekleuren met het beeld"
+msgstr "Follow the picture"
+
+#: gelei/huesettings.py:52
+msgid "Daarna krijgen de lampen hun vorige stand terug"
+msgstr "Afterwards the lights return to their previous state"
+
+#: gelei/huesettings.py:56
+msgid "Ook reageren op geluid"
+msgstr "Also react to sound"
+
+#: gelei/huesettings.py:57
+msgid "Feller bij harde geluiden, flitsen op de bas"
+msgstr "Brighter with loud sounds, flashes on the bass"
+
+#: gelei/huesettings.py:64 gelei/huesettings.py:78
+msgid "Sterkte van het geluidseffect"
+msgstr "Strength of the sound effect"
+
+#: gelei/huesettings.py:64
+msgid "Hoeveel de helderheid meebeweegt met het geluid"
+msgstr "How much the brightness moves with the sound"
+
+#: gelei/huesettings.py:68 gelei/musicview.py:133
+msgid "Muziek"
+msgstr "Music"
+
+#: gelei/huesettings.py:70
+msgid "Meekleuren met muziek"
+msgstr "Follow the music"
+
+#: gelei/huesettings.py:71
+msgid "Kleuren van de albumhoes, bewegend op het volume en het ritme; een minuut na pauzeren krijgen de lampen hun stand terug"
+msgstr "Colors from the album cover, moving with the volume and the beat; one minute after pausing the lights return to their previous state"
+
+#: gelei/huesettings.py:78
+msgid "Hoeveel de helderheid meebeweegt met de muziek"
+msgstr "How much the brightness moves with the music"
+
+#: gelei/huesettings.py:82
+msgid "Lampen"
+msgstr "Lights"
+
+#: gelei/huesettings.py:85
+msgid "Entertainmentruimte"
+msgstr "Entertainment area"
+
+#: gelei/huesettings.py:90
+msgid "Hoe snel en fel de lampen het beeld volgen"
+msgstr "How quickly and vividly the lights follow the picture"
+
+#: gelei/huesettings.py:98
+msgid "Maximale helderheid"
+msgstr "Maximum brightness"
+
+#: gelei/huesettings.py:102 gelei/huesettings.py:367 gelei/huesettings.py:373
+msgid "Lampen testen"
+msgstr "Test Lights"
+
+#: gelei/huesettings.py:108
+msgid "Ontkoppelen"
+msgstr "Unpair"
+
+#: gelei/huesettings.py:127 gelei/huesettings.py:263
+#, python-brace-format
+msgid "Gekoppeld met {name}"
+msgstr "Paired with {name}"
+
+#: gelei/huesettings.py:131
+msgid "Zoek je bridge of vul het adres in"
+msgstr "Search for your bridge or enter its address"
+
+#: gelei/huesettings.py:144
+msgid "Zoeken…"
+msgstr "Searching…"
+
+#: gelei/huesettings.py:146
+msgid "Zoeken op je netwerk (duurt een paar seconden)…"
+msgstr "Searching your network (takes a few seconds)…"
+
+#: gelei/huesettings.py:155
+msgid "Opnieuw zoeken"
+msgstr "Search Again"
+
+#: gelei/huesettings.py:172
+msgid "Geen bridge gevonden"
+msgstr "No bridge found"
+
+#: gelei/huesettings.py:173
+msgid "Staat hij aan en op hetzelfde netwerk? Je kunt ook het adres invullen (te vinden in de Hue-app bij Instellingen → Bridges)."
+msgstr "Is it switched on and on the same network? You can also enter its address (found in the Hue app under Settings → Bridges)."
+
+#: gelei/huesettings.py:180
+msgid "Koppelen"
+msgstr "Pair"
+
+#: gelei/huesettings.py:185
+#, python-brace-format
+msgid "{ip} · eerste generatie (rond): geen entertainment"
+msgstr "{ip} · first generation (round): no entertainment"
+
+#: gelei/huesettings.py:194
+#, python-brace-format
+msgid "Geen Hue Bridge gevonden op {ip}"
+msgstr "No Hue Bridge found at {ip}"
+
+#: gelei/huesettings.py:200
+msgid "Druk op de knop van je Hue Bridge"
+msgstr "Press the Button on Your Hue Bridge"
+
+#: gelei/huesettings.py:201
+#, python-brace-format
+msgid "De grote ronde knop bovenop {name}. Gelei wacht {seconds} seconden."
+msgstr "The big round button on top of {name}. Gelei waits {seconds} seconds."
+
+#: gelei/huesettings.py:203 gelei/metadata.py:194 gelei/metadata.py:281
+msgid "Annuleren"
+msgstr "Cancel"
+
+#: gelei/huesettings.py:220
+msgid "Geen knop ingedrukt; probeer het opnieuw"
+msgstr "No button pressed; please try again"
+
+#: gelei/huesettings.py:240
+#, python-brace-format
+msgid "Koppelen mislukt: {error}"
+msgstr "Pairing failed: {error}"
+
+#: gelei/huesettings.py:253
+msgid "Gelei: Hue Bridge-sleutel"
+msgstr "Gelei: Hue Bridge key"
+
+#: gelei/huesettings.py:254
+msgid "Gelei: Hue entertainment-sleutel"
+msgstr "Gelei: Hue entertainment key"
+
+#: gelei/huesettings.py:289
+msgid "Ontkoppeld. Gelei staat nog wel in de lijst van apps in de Hue-app; daar kun je hem verwijderen."
+msgstr "Unpaired. Gelei is still listed as an app in the Hue app; you can remove it there."
+
+#: gelei/huesettings.py:295
+msgid "Ophalen…"
+msgstr "Loading…"
+
+#: gelei/huesettings.py:314
+msgid "Het getal is het aantal lampen"
+msgstr "The number is the number of lights"
+
+#: gelei/huesettings.py:315
+msgid "Geen entertainmentruimte gevonden. Maak er een in de Hue-app en open Voorkeuren opnieuw."
+msgstr "No entertainment area found. Create one in the Hue app and reopen Preferences."
+
+#: gelei/huesettings.py:322
+#, python-brace-format
+msgid "Kon de bridge niet bereiken: {error}"
+msgstr "Could not reach the bridge: {error}"
+
+#: gelei/huesettings.py:363
+msgid "Rood, groen, blauw, wit…"
+msgstr "Red, green, blue, white…"
+
+#: gelei/huesettings.py:369 gelei/huesettings.py:374 gelei/music.py:392
+#: gelei/player.py:448
+#, python-brace-format
+msgid "Hue: {error}"
+msgstr "Hue: {error}"
+
+#: gelei/i18n.py:57
+#, python-brace-format
+msgid "{items} en {last}"
+msgstr "{items} and {last}"
+
+#: gelei/library.py:12 gelei/musicview.py:15
+msgid "Naam"
+msgstr "Name"
+
+#: gelei/library.py:13 gelei/library.py:22 gelei/musicview.py:16
+msgid "Recent toegevoegd"
+msgstr "Recently added"
+
+#: gelei/library.py:14 gelei/library.py:23 gelei/mediainfo.py:176
+#: gelei/mediainfo.py:203 gelei/metadata.py:258
+msgid "Jaar"
+msgstr "Year"
+
+#: gelei/library.py:15 gelei/mediainfo.py:206
+msgid "Beoordeling"
+msgstr "Rating"
+
+#: gelei/library.py:16 gelei/library.py:24 gelei/musicview.py:17
+msgid "Willekeurig"
+msgstr "Random"
+
+#: gelei/library.py:21
+msgid "Albumnaam"
+msgstr "Album name"
+
+#: gelei/library.py:104
+msgid "Deze bibliotheek is leeg"
+msgstr "This library is empty"
+
+#: gelei/library.py:234
+msgid "Sorteren"
+msgstr "Sort"
+
+#: gelei/library.py:242
+msgid "Bibliotheek"
+msgstr "Library"
+
+#: gelei/login.py:11 gelei/login.py:47
+msgid "Inloggen"
+msgstr "Log In"
+
+#: gelei/login.py:20
+msgid "Welkom bij Gelei"
+msgstr "Welcome to Gelei"
+
+#: gelei/login.py:21
+msgid "Log in op je Jellyfin-server om je films en series te kijken."
+msgstr "Log in to your Jellyfin server to watch your movies and shows."
+
+#: gelei/login.py:25
+msgid "Serveradres"
+msgstr "Server address"
+
+#: gelei/login.py:27
+msgid "Gebruikersnaam"
+msgstr "Username"
+
+#: gelei/login.py:29
+msgid "Wachtwoord"
+msgstr "Password"
+
+#: gelei/login.py:37
+msgid "Serveradres bijvoorbeeld 192.168.1.10:8096 of https://jellyfin.example.nl"
+msgstr "Server address, for example 192.168.1.10:8096 or https://jellyfin.example.com"
+
+#: gelei/login.py:76
+msgid "Vul een serveradres en gebruikersnaam in."
+msgstr "Enter a server address and username."
+
+#: gelei/login.py:97
+msgid "Gebruikersnaam of wachtwoord is onjuist."
+msgstr "Incorrect username or password."
+
+#: gelei/lyricsview.py:116
+msgid "Even geduld"
+msgstr "Please wait"
+
+#: gelei/lyricsview.py:116
+msgid "LRCLIB vraagt om even te wachten."
+msgstr "LRCLIB asks us to wait a moment."
+
+#: gelei/lyricsview.py:118
+msgid "Kon de songtekst niet ophalen"
+msgstr "Could not fetch the lyrics"
+
+#: gelei/lyricsview.py:118
+msgid "Controleer je internetverbinding."
+msgstr "Check your internet connection."
+
+#: gelei/lyricsview.py:131
+msgid "Geen songtekst gevonden"
+msgstr "No lyrics found"
+
+#: gelei/lyricsview.py:132
+msgid "Niet op je server en niet bij LRCLIB."
+msgstr "Not on your server and not on LRCLIB."
+
+#: gelei/lyricsview.py:134
+msgid "Geen songtekst op je server"
+msgstr "No lyrics on your server"
+
+#: gelei/lyricsview.py:135
+msgid "Zet ‘Songteksten online zoeken’ aan om LRCLIB te doorzoeken."
+msgstr "Turn on ‘Search lyrics online’ to search LRCLIB."
+
+#: gelei/lyricsview.py:138
+msgid "Instrumentaal"
+msgstr "Instrumental"
+
+#: gelei/lyricsview.py:138
+msgid "Dit nummer heeft geen tekst."
+msgstr "This track has no lyrics."
+
+#: gelei/lyricsview.py:162
+msgid "je Jellyfin-server"
+msgstr "your Jellyfin server"
+
+#: gelei/lyricsview.py:163
+msgid " · niet gesynchroniseerd"
+msgstr " · not synced"
+
+#: gelei/lyricsview.py:164
+#, python-brace-format
+msgid "Songtekst via {source}{note}"
+msgstr "Lyrics from {source}{note}"
+
+#: gelei/mediainfo.py:20
+msgid "Direct afspelen (origineel bestand)"
+msgstr "Direct play (original file)"
+
+#: gelei/mediainfo.py:21
+msgid "Direct streamen (alleen omverpakt)"
+msgstr "Direct stream (remuxed only)"
+
+#: gelei/mediainfo.py:22
+msgid "Transcoderen door de server"
+msgstr "Transcoded by the server"
+
+#: gelei/mediainfo.py:26
+msgid "container niet ondersteund"
+msgstr "container not supported"
+
+#: gelei/mediainfo.py:27
+msgid "videocodec niet ondersteund"
+msgstr "video codec not supported"
+
+#: gelei/mediainfo.py:28
+msgid "audiocodec niet ondersteund"
+msgstr "audio codec not supported"
+
+#: gelei/mediainfo.py:29
+msgid "ondertitels moeten in beeld gebrand worden"
+msgstr "subtitles have to be burned in"
+
+#: gelei/mediainfo.py:30
+msgid "bitdiepte video niet ondersteund"
+msgstr "video bit depth not supported"
+
+#: gelei/mediainfo.py:31
+msgid "videoprofiel niet ondersteund"
+msgstr "video profile not supported"
+
+#: gelei/mediainfo.py:32
+msgid "videoniveau niet ondersteund"
+msgstr "video level not supported"
+
+#: gelei/mediainfo.py:33
+msgid "HDR-type niet ondersteund"
+msgstr "HDR type not supported"
+
+#: gelei/mediainfo.py:34
+msgid "aantal audiokanalen niet ondersteund"
+msgstr "number of audio channels not supported"
+
+#: gelei/mediainfo.py:35
+msgid "samplefrequentie niet ondersteund"
+msgstr "sample rate not supported"
+
+#: gelei/mediainfo.py:36
+msgid "bitdiepte audio niet ondersteund"
+msgstr "audio bit depth not supported"
+
+#: gelei/mediainfo.py:37
+msgid "bitrate te hoog"
+msgstr "bitrate too high"
+
+#: gelei/mediainfo.py:38
+msgid "videobitrate te hoog"
+msgstr "video bitrate too high"
+
+#: gelei/mediainfo.py:39
+msgid "audiobitrate te hoog"
+msgstr "audio bitrate too high"
+
+#: gelei/mediainfo.py:40
+msgid "direct afspelen mislukte"
+msgstr "direct play failed"
+
+#: gelei/mediainfo.py:93
+#, python-brace-format
+msgid "{ch} kanalen"
+msgstr "{ch} channels"
+
+#: gelei/mediainfo.py:117
+msgid "Hi-Res"
+msgstr "Hi-Res"
+
+#: gelei/mediainfo.py:118
+msgid "Lossless"
+msgstr "Lossless"
+
+#: gelei/mediainfo.py:131
+#, python-brace-format
+msgid "max. {maxheight}p"
+msgstr "max. {maxheight}p"
+
+#: gelei/mediainfo.py:157
+msgid "Methode"
+msgstr "Method"
+
+#: gelei/mediainfo.py:160
+msgid "Naar"
+msgstr "To"
+
+#: gelei/mediainfo.py:160
+msgid "Reden"
+msgstr "Reason"
+
+#: gelei/mediainfo.py:169
+#, python-brace-format
+msgid "{number} (schijf {disc})"
+msgstr "{number} (disc {disc})"
+
+#: gelei/mediainfo.py:171 gelei/mediainfo.py:200 gelei/metadata.py:233
+#: gelei/metadata.py:255
+msgid "Titel"
+msgstr "Title"
+
+#: gelei/mediainfo.py:173 gelei/metadata.py:257
+msgid "Albumartiest"
+msgstr "Album artist"
+
+#: gelei/mediainfo.py:175 gelei/mediainfo.py:191
+msgid "Nummer"
+msgstr "Track"
+
+#: gelei/mediainfo.py:178 gelei/mediainfo.py:204
+msgid "Duur"
+msgstr "Duration"
+
+#: gelei/mediainfo.py:183
+msgid "Formaat"
+msgstr "Format"
+
+#: gelei/mediainfo.py:184 gelei/mediainfo.py:221
+msgid "Bitdiepte"
+msgstr "Bit depth"
+
+#: gelei/mediainfo.py:185 gelei/mediainfo.py:231
+msgid "Samplefrequentie"
+msgstr "Sample rate"
+
+#: gelei/mediainfo.py:186 gelei/mediainfo.py:230
+msgid "Kanalen"
+msgstr "Channels"
+
+#: gelei/mediainfo.py:189 gelei/mediainfo.py:238
+msgid "Bestandsgrootte"
+msgstr "File size"
+
+#: gelei/mediainfo.py:191
+msgid "Kwaliteit"
+msgstr "Quality"
+
+#: gelei/mediainfo.py:192 gelei/mediainfo.py:242 gelei/preferences.py:159
+msgctxt "kop"
+msgid "Afspelen"
+msgstr "Playback"
+
+#: gelei/mediainfo.py:201
+msgid "Serie"
+msgstr "Show"
+
+#: gelei/mediainfo.py:202
+msgid "Aflevering"
+msgstr "Episode"
+
+#: gelei/mediainfo.py:219
+msgid "Resolutie"
+msgstr "Resolution"
+
+#: gelei/mediainfo.py:222
+msgid "Dynamisch bereik"
+msgstr "Dynamic range"
+
+#: gelei/mediainfo.py:223
+msgid "Framerate"
+msgstr "Frame rate"
+
+#: gelei/mediainfo.py:228
+msgid "Spoor"
+msgstr "Track"
+
+#: gelei/mediainfo.py:237
+msgid "Totale bitrate"
+msgstr "Total bitrate"
+
+#: gelei/mediainfo.py:239 gelei/player.py:610
+msgid "Uit"
+msgstr "Off"
+
+#: gelei/mediainfo.py:241
+msgid "Bestand"
+msgstr "File"
+
+#: gelei/metadata.py:107
+msgid "Metadata vernieuwen"
+msgstr "Refresh metadata"
+
+#: gelei/metadata.py:112
+msgid "Gevonden hoes op de server opslaan"
+msgstr "Save found cover on the server"
+
+#: gelei/metadata.py:113
+msgid "Gevonden foto op de server opslaan"
+msgstr "Save found photo on the server"
+
+#: gelei/metadata.py:140
+msgid "Metadata wordt vernieuwd; dit kan even duren"
+msgstr "Refreshing metadata; this may take a while"
+
+#: gelei/metadata.py:159
+msgid "Geen afbeelding gevonden"
+msgstr "No image found"
+
+#: gelei/metadata.py:161
+msgid "Afbeelding opgeslagen op de server"
+msgstr "Image saved on the server"
+
+#: gelei/metadata.py:173
+msgid "Alleen een beheerder kan dit aanpassen"
+msgstr "Only an administrator can change this"
+
+#: gelei/metadata.py:174
+msgid "Jellyfin laat alleen beheerders metadata aanpassen. Log in Gelei in met een beheerdersaccount, of geef dit account beheerdersrechten in het Jellyfin-dashboard."
+msgstr "Jellyfin only lets administrators edit metadata. Log in to Gelei with an administrator account, or give this account administrator rights in the Jellyfin dashboard."
+
+#: gelei/metadata.py:183
+msgid "Geen toestemming om metadata aan te passen."
+msgstr "No permission to edit metadata."
+
+#: gelei/metadata.py:197
+msgid "Opslaan"
+msgstr "Save"
+
+#: gelei/metadata.py:218
+msgid "Opgeslagen"
+msgstr "Saved"
+
+#: gelei/metadata.py:231
+msgid "Nummer bewerken"
+msgstr "Edit Track"
+
+#: gelei/metadata.py:235
+msgid "Artiest(en), gescheiden door komma's"
+msgstr "Artist(s), separated by commas"
+
+#: gelei/metadata.py:236
+msgid "Tracknummer"
+msgstr "Track number"
+
+#: gelei/metadata.py:237
+msgid "Schijf"
+msgstr "Disc"
+
+#: gelei/metadata.py:245 gelei/metadata.py:267
+msgid "Vul een titel in"
+msgstr "Enter a title"
+
+#: gelei/metadata.py:253
+msgid "Album bewerken"
+msgstr "Edit Album"
+
+#: gelei/metadata.py:259
+msgid "Genres, gescheiden door komma's"
+msgstr "Genres, separated by commas"
+
+#: gelei/metadata.py:277
+#, python-brace-format
+msgid "… en nog {n}"
+msgstr "… and {n} more"
+
+#: gelei/metadata.py:278
+msgid "Tracknummers uit titels halen?"
+msgstr "Take Track Numbers From Titles?"
+
+#: gelei/metadata.py:279
+msgid "Gelei zet het nummer in het tracknummerveld en haalt het uit de titel:"
+msgstr "Gelei puts the number in the track number field and removes it from the title:"
+
+#: gelei/metadata.py:282
+#, python-brace-format
+msgid "{n} nummer aanpassen"
+msgid_plural "{n} nummers aanpassen"
+msgstr[0] "Change {n} track"
+msgstr[1] "Change {n} tracks"
+
+#: gelei/metadata.py:291
+#, python-brace-format
+msgid "{n} nummer aangepast"
+msgid_plural "{n} nummers aangepast"
+msgstr[0] "Changed {n} track"
+msgstr[1] "Changed {n} tracks"
+
+#: gelei/music.py:237
+msgid "Dit nummer kan niet worden afgespeeld."
+msgstr "This track cannot be played."
+
+#: gelei/music.py:248
+msgid "De server kan dit nummer niet streamen."
+msgstr "The server cannot stream this track."
+
+#: gelei/music.py:320
+#, python-brace-format
+msgid "Afspelen mislukt: {message}"
+msgstr "Playback failed: {message}"
+
+#: gelei/music.py:337
+msgid "Muziek wordt afgespeeld"
+msgstr "Playing music"
+
+#: gelei/music.py:470 gelei/nowplaying.py:99 gelei/nowplaying.py:119
+msgid "Naar album"
+msgstr "Go to album"
+
+#: gelei/music.py:477 gelei/nowplaying.py:170 gelei/nowplaying.py:271
+msgid "Vorige"
+msgstr "Previous"
+
+#: gelei/music.py:483 gelei/nowplaying.py:178 gelei/nowplaying.py:277
+msgid "Volgende"
+msgstr "Next"
+
+#: gelei/music.py:520 gelei/player.py:189
+msgid "Volume"
+msgstr "Volume"
+
+#: gelei/music.py:527
+msgid "Songtekst (Ctrl+L)"
+msgstr "Lyrics (Ctrl+L)"
+
+#: gelei/music.py:531
+msgid "Speelt nu-paneel tonen"
+msgstr "Show Now Playing panel"
+
+#: gelei/musicview.py:129
+msgid "MUZIEK"
+msgstr "MUSIC"
+
+#: gelei/musicview.py:138
+#, python-brace-format
+msgid "{n} artiest"
+msgid_plural "{n} artiesten"
+msgstr[0] "{n} artist"
+msgstr[1] "{n} artists"
+
+#: gelei/musicview.py:145
+msgid "Alles shufflen"
+msgstr "Shuffle all"
+
+#: gelei/musicview.py:153
+msgid "Laatst gespeeld"
+msgstr "Last played"
+
+#: gelei/musicview.py:162
+msgid "Recent gespeeld"
+msgstr "Recently Played"
+
+#: gelei/musicview.py:169
+msgid "Veel beluisterd"
+msgstr "Most Played"
+
+#: gelei/musicview.py:176
+msgid "Nieuw toegevoegd"
+msgstr "Newly Added"
+
+#: gelei/musicview.py:182 gelei/musicview.py:240 gelei/search.py:69
+msgid "Artiesten"
+msgstr "Artists"
+
+#: gelei/musicview.py:193
+msgid "Favoriete albums"
+msgstr "Favorite Albums"
+
+#: gelei/nowplaying.py:75
+msgid "Paneel verbergen"
+msgstr "Hide panel"
+
+#: gelei/nowplaying.py:90
+msgid "Speelt nu"
+msgstr "Now Playing"
+
+#: gelei/nowplaying.py:112 gelei/nowplaying.py:232
+msgid "Naar artiest"
+msgstr "Go to artist"
+
+#: gelei/nowplaying.py:181 gelei/nowplaying.py:348
+msgid "Herhalen: uit"
+msgstr "Repeat: off"
+
+#: gelei/nowplaying.py:209
+msgid "Volgende in de wachtrij"
+msgstr "Next in queue"
+
+#: gelei/nowplaying.py:212
+msgid "Alles tonen"
+msgstr "Show all"
+
+#: gelei/nowplaying.py:226
+msgid "Over dit nummer"
+msgstr "About this track"
+
+#: gelei/nowplaying.py:227 gelei/nowplaying.py:445
+msgid "Over het album"
+msgstr "About the album"
+
+#: gelei/nowplaying.py:228
+msgid "Over de artiest"
+msgstr "About the artist"
+
+#: gelei/nowplaying.py:239
+msgid "Achtergrondinformatie van Wikipedia staat uit (hoofdmenu)."
+msgstr "Background information from Wikipedia is turned off (main menu)."
+
+#: gelei/nowplaying.py:348
+msgid "Herhalen: alles"
+msgstr "Repeat: all"
+
+#: gelei/nowplaying.py:348
+msgid "Herhalen: dit nummer"
+msgstr "Repeat: this track"
+
+#: gelei/nowplaying.py:368
+msgid "Minder tonen"
+msgstr "Show less"
+
+#: gelei/nowplaying.py:368
+#, python-brace-format
+msgid "Alles tonen ({n})"
+msgstr "Show all ({n})"
+
+#: gelei/nowplaying.py:439
+#, python-brace-format
+msgid "Over “{name}”"
+msgstr "About “{name}”"
+
+#: gelei/nowplaying.py:444
+#, python-brace-format
+msgid "Over {album}"
+msgstr "About {album}"
+
+#: gelei/nowplaying.py:452 gelei/nowplaying.py:457
+#, python-brace-format
+msgid "Over {artist}"
+msgstr "About {artist}"
+
+#: gelei/player.py:127 gelei/player.py:505
+msgid "Pauzeren (spatie)"
+msgstr "Pause (space)"
+
+#: gelei/player.py:133
+msgid "10 seconden terug (←)"
+msgstr "Back 10 seconds (←)"
+
+#: gelei/player.py:137
+msgid "30 seconden vooruit (→)"
+msgstr "Forward 30 seconds (→)"
+
+#: gelei/player.py:169
+msgid "Metadata en kwaliteit (I)"
+msgstr "Metadata and quality (I)"
+
+#: gelei/player.py:175
+msgid "Audiospoor"
+msgstr "Audio track"
+
+#: gelei/player.py:196
+msgid "Volledig scherm (F)"
+msgstr "Fullscreen (F)"
+
+#: gelei/player.py:215
+msgid "Afspelen mislukt"
+msgstr "Playback Failed"
+
+#: gelei/player.py:271
+msgid "Dit item heeft geen afspeelbare bron."
+msgstr "This item has no playable source."
+
+#: gelei/player.py:299
+msgid "De server kan dit item niet naar dit apparaat streamen."
+msgstr "The server cannot stream this item to this device."
+
+#: gelei/player.py:458
+msgid "Het afspelen stopte onverwacht. De server kon de video mogelijk niet leveren."
+msgstr "Playback stopped unexpectedly. The server may not have been able to deliver the video."
+
+#: gelei/player.py:483
+#, python-brace-format
+msgid "Volgende aflevering: {name}"
+msgstr "Next episode: {name}"
+
+#: gelei/player.py:497
+msgid "Er is geen H.264-decoder geïnstalleerd, dus video die de server transcodeert kan niet worden afgespeeld."
+msgstr "No H.264 decoder is installed, so video transcoded by the server cannot be played."
+
+#: gelei/player.py:505
+msgid "Afspelen (spatie)"
+msgstr "Play (space)"
+
+#: gelei/player.py:530
+msgid "Video wordt afgespeeld"
+msgstr "Playing video"
+
+#: gelei/player.py:594
+#, python-brace-format
+msgid "Spoor {index}"
+msgstr "Track {index}"
+
+#: gelei/player.py:599
+msgid "Geluid eerder ([)"
+msgstr "Audio earlier ([)"
+
+#: gelei/player.py:600
+msgid "Geluid later (])"
+msgstr "Audio later (])"
+
+#: gelei/player.py:602
+#, python-brace-format
+msgid "Synchronisatie herstellen ({delay} ms)"
+msgstr "Reset synchronization ({delay} ms)"
+
+#: gelei/player.py:604
+msgid "Synchronisatie"
+msgstr "Synchronization"
+
+#: gelei/player.py:615
+#, python-brace-format
+msgid "Ondertitel {index}"
+msgstr "Subtitle {index}"
+
+#: gelei/player.py:621
+#, python-brace-format
+msgid "{language} · online ({provider})"
+msgstr "{language} · online ({provider})"
+
+#: gelei/player.py:628
+msgid "Online zoeken…"
+msgstr "Search online…"
+
+#: gelei/player.py:632
+msgid "Eerder tonen (G)"
+msgstr "Show earlier (G)"
+
+#: gelei/player.py:633
+msgid "Later tonen (H)"
+msgstr "Show later (H)"
+
+#: gelei/player.py:635
+#, python-brace-format
+msgid "Timing herstellen ({offset:+.1f} s)"
+msgstr "Reset timing ({offset:+.1f} s)"
+
+#: gelei/player.py:637
+msgid "Timing"
+msgstr "Timing"
+
+#: gelei/player.py:712
+msgid "Deze ondertitel kon niet gelezen worden"
+msgstr "This subtitle could not be read"
+
+#: gelei/player.py:716
+#, python-brace-format
+msgid "Ondertitels laden mislukt: {error}"
+msgstr "Loading subtitles failed: {error}"
+
+#: gelei/player.py:764
+#, python-brace-format
+msgid "Ondertitels aangezet: {language}"
+msgstr "Subtitles turned on: {language}"
+
+#: gelei/player.py:814
+#, python-brace-format
+msgid "Ondertitels toegevoegd: {language}"
+msgstr "Subtitles added: {language}"
+
+#: gelei/player.py:818
+msgid "Andere kiezen"
+msgstr "Choose other"
+
+#: gelei/player.py:826
+#, python-brace-format
+msgid "Ondertitels downloaden mislukt: {error}"
+msgstr "Downloading subtitles failed: {error}"
+
+#: gelei/player.py:853
+msgid "Geluid loopt gelijk met beeld"
+msgstr "Audio in sync with video"
+
+#: gelei/player.py:854
+#, python-brace-format
+msgid "Geluid {ms} ms later"
+msgstr "Audio {ms} ms later"
+
+#: gelei/player.py:854
+#, python-brace-format
+msgid "Geluid {ms} ms eerder"
+msgstr "Audio {ms} ms earlier"
+
+#: gelei/player.py:874
+msgid "Ondertiteltiming hersteld"
+msgstr "Subtitle timing reset"
+
+#: gelei/player.py:875
+#, python-brace-format
+msgid "Ondertitels {seconds} s later"
+msgstr "Subtitles {seconds} s later"
+
+#: gelei/player.py:875
+#, python-brace-format
+msgid "Ondertitels {seconds} s eerder"
+msgstr "Subtitles {seconds} s earlier"
+
+#: gelei/player.py:937
+msgid "Geluid uit"
+msgstr "Muted"
+
+#: gelei/player.py:937
+msgid "Geluid aan"
+msgstr "Unmuted"
+
+#: gelei/preferences.py:52
+msgid "Online"
+msgstr "Online"
+
+#: gelei/preferences.py:57
+msgid "Online informatie"
+msgstr "Online information"
+
+#: gelei/preferences.py:58
+msgid "Gelei stuurt alleen de titel, artiest en ID's van wat je bekijkt of beluistert."
+msgstr "Gelei only sends the title, artist and IDs of what you watch or listen to."
+
+#: gelei/preferences.py:61
+msgid "Achtergrondinformatie van Wikipedia"
+msgstr "Background information from Wikipedia"
+
+#: gelei/preferences.py:62
+msgid "Over nummers, albums, artiesten, films en series"
+msgstr "About tracks, albums, artists, movies and shows"
+
+#: gelei/preferences.py:65
+msgid "Songteksten online zoeken"
+msgstr "Search lyrics online"
+
+#: gelei/preferences.py:66
+msgid "Via LRCLIB als je Jellyfin-server zelf geen songtekst heeft"
+msgstr "Via LRCLIB when your Jellyfin server has no lyrics itself"
+
+#: gelei/preferences.py:68
+msgid "Ontbrekende hoezen en artiestfoto's zoeken"
+msgstr "Find missing covers and artist photos"
+
+#: gelei/preferences.py:69
+msgid "Via Cover Art Archive, Deezer en iTunes als je server er geen heeft"
+msgstr "Via Cover Art Archive, Deezer and iTunes when your server has none"
+
+#: gelei/preferences.py:77
+msgid "Muzieksuggesties"
+msgstr "Music suggestions"
+
+#: gelei/preferences.py:78
+msgid "Vergelijkbare artiesten via Deezer, op basis van wat je luistert"
+msgstr "Similar artists via Deezer, based on what you listen to"
+
+#: gelei/preferences.py:89
+msgid "Wikipedia-account"
+msgstr "Wikipedia account"
+
+#: gelei/preferences.py:90
+msgid "Wikimedia geeft apps zonder account maar een paar verzoeken per minuut, waardoor informatie soms even op zich laat wachten. Met je eigen, gratis Wikimedia-account krijgt Gelei veel meer ruimte. Het token heeft alleen leesrechten nodig en wordt in de sleutelbos van GNOME bewaard."
+msgstr "Wikimedia only gives apps without an account a few requests per minute, so information can take a while to appear. With your own free Wikimedia account Gelei gets a lot more room. The token only needs read access and is stored in the GNOME keyring."
+
+#: gelei/preferences.py:99 gelei/window.py:106
+msgid "Uitloggen"
+msgstr "Log Out"
+
+#: gelei/preferences.py:105
+msgid "Inloggen met een toegangstoken"
+msgstr "Log in with an access token"
+
+#: gelei/preferences.py:106
+msgid "Eenmalig, duurt ongeveer een minuut"
+msgstr "One-time, takes about a minute"
+
+#: gelei/preferences.py:108
+msgid "1. Maak een persoonlijk token aan"
+msgstr "1. Create a personal token"
+
+#: gelei/preferences.py:109
+msgid "Log in op Wikimedia, vul een naam in (bijv. ‘Gelei’), vink ‘Alleen voor mezelf’ (owner-only) aan en bevestig. Extra rechten zijn niet nodig."
+msgstr "Log in to Wikimedia, enter a name (e.g. ‘Gelei’), tick ‘owner-only’ and confirm. No extra rights are needed."
+
+#: gelei/preferences.py:113 gelei/preferences.py:212
+msgid "Openen in de browser"
+msgstr "Open in browser"
+
+#: gelei/preferences.py:120
+msgid "2. Plak het toegangstoken (access token)"
+msgstr "2. Paste the access token"
+
+#: gelei/preferences.py:127
+msgid "Contact (optioneel)"
+msgstr "Contact (optional)"
+
+#: gelei/preferences.py:128
+msgid "Wikimedia vraagt apps om contactgegevens mee te sturen, zodat ze je kunnen bereiken als er iets misgaat. Dit gaat alleen naar Wikimedia en LRCLIB."
+msgstr "Wikimedia asks apps to send contact details, so they can reach you if something goes wrong. This is only sent to Wikimedia and LRCLIB."
+
+#: gelei/preferences.py:131
+msgid "E-mailadres of website"
+msgstr "Email address or website"
+
+#: gelei/preferences.py:140 gelei/preferences.py:168 gelei/subtitledialog.py:25
+msgid "Taal"
+msgstr "Language"
+
+#: gelei/preferences.py:144
+msgid "Systeemstandaard"
+msgstr "System default"
+
+#: gelei/preferences.py:145
+msgid "Taal van Gelei"
+msgstr "Language of Gelei"
+
+#: gelei/preferences.py:145
+msgid "Wordt gebruikt na herstarten"
+msgstr "Applied after restarting"
+
+#: gelei/preferences.py:153
+msgid "Herstart Gelei om de nieuwe taal te gebruiken"
+msgstr "Restart Gelei to use the new language"
+
+#: gelei/preferences.py:162
+msgid "Heeft een film of aflevering geen ondertitels in je taal, dan zoekt Gelei ze online (via je Jellyfin-server als je dat mag, en op OpenSubtitles.org en .com). Een ondertitel die bij jouw bestand past wordt meteen gebruikt; anders kun je kiezen. Timing bijstellen in de speler met G en H."
+msgstr "If a movie or episode has no subtitles in your language, Gelei searches for them online (via your Jellyfin server if you are allowed to, and on OpenSubtitles.org and .com). A subtitle that matches your file is used right away; otherwise you can choose. Adjust the timing in the player with G and H."
+
+#: gelei/preferences.py:178
+msgid "Automatisch zoeken en toevoegen"
+msgstr "Search and add automatically"
+
+#: gelei/preferences.py:179
+msgid "Bij films en afleveringen zonder ondertitels in deze taal"
+msgstr "For movies and episodes without subtitles in this language"
+
+#: gelei/preferences.py:192
+msgid "OpenSubtitles.com (optioneel)"
+msgstr "OpenSubtitles.com (optional)"
+
+#: gelei/preferences.py:193
+msgid "Voor nieuwe films staan de meeste ondertitels (ook AI-vertalingen) op OpenSubtitles.com. Zoeken werkt zonder meer; om te downloaden is een eigen, gratis API-sleutel nodig. Met een gratis account mag je meer per dag downloaden. Sleutel en wachtwoord worden in de sleutelbos van GNOME bewaard."
+msgstr "For new movies, most subtitles (including AI translations) are on OpenSubtitles.com. Searching just works; downloading needs your own free API key. With a free account you can download more per day. The key and password are stored in the GNOME keyring."
+
+#: gelei/preferences.py:207
+msgid "Sleutel aanmaken"
+msgstr "Create a key"
+
+#: gelei/preferences.py:208
+msgid "Maak een gratis account op opensubtitles.com, ga naar ‘API consumers’ en maak een nieuwe consumer aan (bijv. ‘Gelei’). Kopieer de API-sleutel."
+msgstr "Create a free account on opensubtitles.com, go to ‘API consumers’ and create a new consumer (e.g. ‘Gelei’). Copy the API key."
+
+#: gelei/preferences.py:220
+msgid "API-sleutel"
+msgstr "API key"
+
+#: gelei/preferences.py:221
+msgid "Gebruikersnaam (optioneel)"
+msgstr "Username (optional)"
+
+#: gelei/preferences.py:223
+msgid "Wachtwoord (optioneel)"
+msgstr "Password (optional)"
+
+#: gelei/preferences.py:226
+msgid "Opslaan en controleren"
+msgstr "Save and Verify"
+
+#: gelei/preferences.py:238
+#, python-brace-format
+msgid "Ingesteld · ingelogd als {user}"
+msgstr "Set up · logged in as {user}"
+
+#: gelei/preferences.py:239
+msgid "Ingesteld (zonder account)"
+msgstr "Set up (without account)"
+
+#: gelei/preferences.py:240
+msgid "Ondertitels van OpenSubtitles.com kunnen worden gedownload"
+msgstr "Subtitles from OpenSubtitles.com can be downloaded"
+
+#: gelei/preferences.py:244
+msgid "Niet ingesteld"
+msgstr "Not set up"
+
+#: gelei/preferences.py:245
+msgid "Ondertitels van OpenSubtitles.com worden wel getoond, maar niet gedownload"
+msgstr "Subtitles from OpenSubtitles.com are shown, but not downloaded"
+
+#: gelei/preferences.py:255
+msgid "Vul eerst je API-sleutel in"
+msgstr "Enter your API key first"
+
+#: gelei/preferences.py:258
+msgid "Vul ook je wachtwoord in, of laat de gebruikersnaam leeg"
+msgstr "Also enter your password, or leave the username empty"
+
+#: gelei/preferences.py:269
+msgid "Gelei: OpenSubtitles.com API-sleutel"
+msgstr "Gelei: OpenSubtitles.com API key"
+
+#: gelei/preferences.py:271
+msgid "Gelei: OpenSubtitles.com wachtwoord"
+msgstr "Gelei: OpenSubtitles.com password"
+
+#: gelei/preferences.py:288
+#, python-brace-format
+msgid "Ingelogd als {user} · {count} downloads per dag"
+msgstr "Logged in as {user} · {count} downloads per day"
+
+#: gelei/preferences.py:290
+msgid "OpenSubtitles.com ingesteld"
+msgstr "OpenSubtitles.com set up"
+
+#: gelei/preferences.py:297
+msgid "OpenSubtitles.com weigert deze sleutel of inlog."
+msgstr "OpenSubtitles.com rejects this key or login."
+
+#: gelei/preferences.py:301
+msgid "Kan OpenSubtitles.com niet bereiken."
+msgstr "Cannot reach OpenSubtitles.com."
+
+#: gelei/preferences.py:330 gelei/preferences.py:373
+#, python-brace-format
+msgid "Ingelogd als {name}"
+msgstr "Logged in as {name}"
+
+#: gelei/preferences.py:330
+msgid "Ingelogd"
+msgstr "Logged in"
+
+#: gelei/preferences.py:331
+msgid "Gelei gebruikt je account voor Wikipedia en Wikidata"
+msgstr "Gelei uses your account for Wikipedia and Wikidata"
+
+#: gelei/preferences.py:338
+msgid "Token werkt niet meer"
+msgstr "Token no longer works"
+
+#: gelei/preferences.py:338
+msgid "Niet ingelogd"
+msgstr "Not logged in"
+
+#: gelei/preferences.py:339
+msgid "Maak een nieuw token aan"
+msgstr "Create a new token"
+
+#: gelei/preferences.py:340
+msgid "Informatie wordt anoniem en met beperkingen opgehaald"
+msgstr "Information is fetched anonymously, with limits"
+
+#: gelei/preferences.py:361
+msgid "Gelei: Wikimedia-toegangstoken"
+msgstr "Gelei: Wikimedia access token"
+
+#: gelei/preferences.py:374
+#, python-brace-format
+msgid "Ingelogd als {name} (token in config.json; geen sleutelbos gevonden)"
+msgstr "Logged in as {name} (token in config.json; no keyring found)"
+
+#: gelei/preferences.py:380
+msgid "Kan Wikimedia niet bereiken."
+msgstr "Cannot reach Wikimedia."
+
+#: gelei/preferences.py:398
+msgid "Contactgegevens opgeslagen"
+msgstr "Contact details saved"
+
+#: gelei/preferences.py:398
+msgid "Contactgegevens verwijderd"
+msgstr "Contact details removed"
+
+#: gelei/search.py:28
+msgid "Films, series, muziek…"
+msgstr "Movies, shows, music…"
+
+#: gelei/search.py:36 gelei/search.py:53
+msgid "Zoek in al je bibliotheken."
+msgstr "Search all your libraries."
+
+#: gelei/search.py:63
+msgid "Geen resultaten"
+msgstr "No Results"
+
+#: gelei/search.py:64
+msgid "Probeer een andere zoekterm."
+msgstr "Try a different search."
+
+#: gelei/search.py:68
+msgid "Films"
+msgstr "Movies"
+
+#: gelei/search.py:68
+msgid "Series"
+msgstr "Shows"
+
+#: gelei/search.py:70
+msgid "Nummers"
+msgstr "Tracks"
+
+#: gelei/subtitledialog.py:14
+msgid "Ondertitels zoeken"
+msgstr "Search Subtitles"
+
+#: gelei/subtitledialog.py:41
+#, python-brace-format
+msgid "Jouw bestand: {file_name}"
+msgstr "Your file: {file_name}"
+
+#: gelei/subtitledialog.py:51
+msgid "‘Past precies’ hoort bij exact jouw videobestand; ‘Zelfde release’ en ‘Zelfde bron’ lopen meestal ook gelijk. Loopt een ondertitel net niet gelijk? Verschuif hem in de speler met G (eerder) en H (later). Bronnen: OpenSubtitles.org en OpenSubtitles.com (downloaden via .com vraagt een eigen API-sleutel in Voorkeuren)."
+msgstr "‘Exact match’ belongs to exactly your video file; ‘Same release’ and ‘Same source’ are usually in sync too. Is a subtitle slightly out of sync? Shift it in the player with G (earlier) and H (later). Sources: OpenSubtitles.org and OpenSubtitles.com (downloading via .com needs your own API key in Preferences)."
+
+#: gelei/subtitledialog.py:80
+msgid "Zoeken mislukt"
+msgstr "Search Failed"
+
+#: gelei/subtitledialog.py:92
+#, python-brace-format
+msgid "Geen ondertitels gevonden in het {language}"
+msgstr "No {language} subtitles found"
+
+#: gelei/subtitledialog.py:94
+msgid "Probeer een andere taal."
+msgstr "Try a different language."
+
+#: gelei/subtitledialog.py:101
+msgid "Ondertitel"
+msgstr "Subtitle"
+
+#: gelei/subtitledialog.py:106
+msgid "AI-vertaling"
+msgstr "AI translation"
+
+#: gelei/subtitledialog.py:107
+msgid "Automatisch vertaald, niet door een mens"
+msgstr "Machine translated, not by a human"
+
+#: gelei/subtitledialog.py:142
+#, python-brace-format
+msgid "Downloaden mislukt: {error}"
+msgstr "Download failed: {error}"
+
+#: gelei/subtitles.py:49
+msgid "Eerst een gratis API-sleutel instellen"
+msgstr "Set up a free API key first"
+
+#: gelei/subtitles.py:70 gelei/webinfo.py:71
+msgid "Nederlands"
+msgstr "Dutch"
+
+#: gelei/subtitles.py:71 gelei/webinfo.py:71
+msgid "Engels"
+msgstr "English"
+
+#: gelei/subtitles.py:72
+msgid "Duits"
+msgstr "German"
+
+#: gelei/subtitles.py:73
+msgid "Frans"
+msgstr "French"
+
+#: gelei/subtitles.py:74
+msgid "Spaans"
+msgstr "Spanish"
+
+#: gelei/subtitles.py:435
+msgid "Je dagelijkse downloads bij OpenSubtitles.com zijn op."
+msgstr "Your daily downloads on OpenSubtitles.com are used up."
+
+#: gelei/subtitles.py:437
+msgid "Je dagelijkse downloads bij OpenSubtitles.com zijn op; log in voor meer."
+msgstr "Your daily downloads on OpenSubtitles.com are used up; log in for more."
+
+#: gelei/subtitles.py:442
+msgid "OpenSubtitles.com gaf geen downloadlink."
+msgstr "OpenSubtitles.com did not return a download link."
+
+#: gelei/subtitles.py:584
+#, python-brace-format
+msgid "{downloads}× gedownload"
+msgstr "downloaded {downloads}×"
+
+#: gelei/subtitles.py:588
+msgid "voor doven en slechthorenden"
+msgstr "for the deaf and hard of hearing"
+
+#: gelei/subtitles.py:590
+msgid "API-sleutel nodig"
+msgstr "API key needed"
+
+#: gelei/subtitles.py:594
+msgid "Past precies"
+msgstr "Exact match"
+
+#: gelei/subtitles.py:594
+msgid "Zelfde release"
+msgstr "Same release"
+
+#: gelei/subtitles.py:594
+msgid "Zelfde bron"
+msgstr "Same source"
+
+#: gelei/suggestionview.py:18
+#, python-brace-format
+msgid "Omdat je {artist} luistert"
+msgstr "Because you listen to {artist}"
+
+#: gelei/suggestionview.py:19
+#, python-brace-format
+msgid "Lijkt op {artists}"
+msgstr "Similar to {artists}"
+
+#: gelei/suggestionview.py:53
+msgid "Ontdekken: lijkt op wat je luistert"
+msgstr "Discover: similar to what you listen to"
+
+#: gelei/suggestionview.py:56
+msgid "Suggesties via Deezer en ListenBrainz, op basis van je meest beluisterde artiesten. Klik voor albums en waar je ze kunt kopen."
+msgstr "Suggestions via Deezer and ListenBrainz, based on your most played artists. Click for albums and where to buy them."
+
+#: gelei/suggestionview.py:93
+#, python-brace-format
+msgid "Aanbevolen door {sources}"
+msgstr "Recommended by {sources}"
+
+#: gelei/suggestionview.py:98
+#, python-brace-format
+msgid "{fans} fans op Deezer"
+msgstr "{fans} fans on Deezer"
+
+#: gelei/suggestionview.py:103
+msgid "Zoeken op Bandcamp"
+msgstr "Search on Bandcamp"
+
+#: gelei/suggestionview.py:104
+msgid "Muziek kopen (vaak met de artiest als directe ontvanger)"
+msgstr "Buy music (often with the artist as direct recipient)"
+
+#: gelei/suggestionview.py:109
+msgid "Luisteren op Deezer"
+msgstr "Listen on Deezer"
+
+#: gelei/suggestionview.py:134
+#, python-brace-format
+msgid "Kon albums niet laden: {error}"
+msgstr "Could not load albums: {error}"
+
+#: gelei/suggestionview.py:139
+msgid "Geen albums gevonden."
+msgstr "No albums found."
+
+#: gelei/suggestionview.py:142
+msgid "Album"
+msgstr "Album"
+
+#: gelei/suggestionview.py:142
+msgid "Single"
+msgstr "Single"
+
+#: gelei/suggestionview.py:142
+msgid "Verzamelalbum"
+msgstr "Compilation"
+
+#: gelei/suggestionview.py:156
+msgid "Openen op Deezer"
+msgstr "Open on Deezer"
+
+#: gelei/utils.py:68
+#, python-brace-format
+msgid "{h} u {m} min"
+msgstr "{h} h {m} min"
+
+#: gelei/utils.py:70
+#, python-brace-format
+msgid "{h} u"
+msgstr "{h} h"
+
+#: gelei/utils.py:71
+#, python-brace-format
+msgid "{m} min"
+msgstr "{m} min"
+
+#: gelei/utils.py:76
+#, python-brace-format
+msgid "Eindigt om {hour}:{minute:02d}"
+msgstr "Ends at {hour}:{minute:02d}"
+
+#: gelei/utils.py:92 gelei/window.py:144
+msgid "Je sessie is verlopen. Log opnieuw in."
+msgstr "Your session has expired. Please log in again."
+
+#: gelei/utils.py:96
+#, python-brace-format
+msgid "Serverfout ({status})"
+msgstr "Server error ({status})"
+
+#: gelei/utils.py:98
+msgid "Kan de server niet bereiken."
+msgstr "Cannot reach the server."
+
+#: gelei/webinfo.py:114
+#, python-brace-format
+msgid "Te veel verzoeken, opnieuw over {retry_after} s"
+msgstr "Too many requests, retrying in {retry_after} s"
+
+#: gelei/webinfo.py:197 gelei/webinfo.py:200 gelei/webinfo.py:203
+msgid "Wikimedia accepteert dit token niet."
+msgstr "Wikimedia does not accept this token."
+
+#: gelei/wikicard.py:55
+msgid "Informatie ophalen…"
+msgstr "Fetching information…"
+
+#: gelei/wikicard.py:70 gelei/wikicard.py:202
+msgid "Meer lezen"
+msgstr "Read more"
+
+#: gelei/wikicard.py:75
+msgid "Inloggen bij Wikipedia"
+msgstr "Log in to Wikipedia"
+
+#: gelei/wikicard.py:77
+msgid "Met een eigen Wikimedia-account gelden ruimere limieten"
+msgstr "Your own Wikimedia account gets higher limits"
+
+#: gelei/wikicard.py:113
+#, python-brace-format
+msgid "Wikipedia vraagt even geduld; opnieuw proberen over {retry_after} s…"
+msgstr "Wikipedia asks for patience; retrying in {retry_after} s…"
+
+#: gelei/wikicard.py:118
+msgid "Kon geen informatie ophalen (geen verbinding?)."
+msgstr "Could not fetch information (no connection?)."
+
+#: gelei/wikicard.py:202
+msgid "Minder"
+msgstr "Less"
+
+#: gelei/window.py:109
+msgid "Sneltoetsen"
+msgstr "Keyboard Shortcuts"
+
+#: gelei/window.py:110 gelei/window.py:116
+msgid "Over Gelei"
+msgstr "About Gelei"
+
+#: gelei/window.py:128
+#, python-brace-format
+msgid "Verbonden met {server}"
+msgstr "Connected to {server}"
