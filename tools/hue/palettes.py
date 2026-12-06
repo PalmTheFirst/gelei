@@ -1,6 +1,6 @@
 import sys, json, os, urllib.request, zlib, struct
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
-from gelei import main
+from gelei import main  # noqa: F401  (sets the gi versions)
 from gi.repository import Gdk, GLib
 from gelei import hue
 c = json.load(open(os.path.expanduser("~/.config/gelei/config.json")))

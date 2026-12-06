@@ -1,6 +1,6 @@
 # Per blok van 3 s: welk moment van het origineel toont het beeld, en welk moment speelt het geluid?
-import sys, json, math, array, bisect
-exec(open("e2e_cmp3.py").read().split("bounds = [")[0].split("def epochs")[0])
+import sys, json, math
+from reference import GV, GA, best, grid_step, refA, refA0, refV, refV0, z
 d = json.load(open(sys.argv[1]))
 def epochs(xs):
     out = [[]]

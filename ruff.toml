@@ -1,0 +1,14 @@
+line-length = 120
+
+[lint]
+ignore = [
+    "I001",    # gi.require_version() must run before `from gi.repository import …`
+    "S110",    # best-effort fallbacks (keyring, network) deliberately swallow errors
+    "S112",
+    "BLE001",
+    "B008",    # default arguments bind loop values in signal-handler lambdas on purpose
+    "RUF012",  # class-level lookup tables are never mutated
+]
+
+[lint.per-file-ignores]
+"tools/**" = ["SIM115"]  # throwaway test scripts

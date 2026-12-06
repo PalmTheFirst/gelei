@@ -1,4 +1,4 @@
-import sys, json, array
+import sys, json
 import gi; gi.require_version("Gst", "1.0")
 from gi.repository import Gst, GLib
 Gst.init(None)

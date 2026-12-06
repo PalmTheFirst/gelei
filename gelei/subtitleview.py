@@ -22,7 +22,7 @@ def _seconds(h, m, s, ms):
 def _markup(text):
     """Tekst → Pango-markup; alleen <i>, <b> en <u> blijven over."""
     # Toegestane tags tijdelijk vervangen door tekens uit het privégebied van Unicode.
-    text = re.sub(r"<(/?)([ibu])>", "\ue000\\1\\2\ue001", text, flags=re.I)
+    text = re.sub(r"<(/?)([ibu])>", "\ue000\\1\\2\ue001", text, flags=re.IGNORECASE)
     text = _OTHER_TAGS.sub("", text)
     text = GLib.markup_escape_text(text)
     return re.sub("\ue000(/?)([ibu])\ue001", lambda m: f"<{m.group(1)}{m.group(2).lower()}>", text)

@@ -30,7 +30,7 @@ def lookup(config, kind):
             value = Secret.password_lookup_sync(_schema(), {"kind": kind}, None)
             if value:
                 return value
-        except Exception:  # noqa: BLE001 - geen sleutelbos beschikbaar
+        except Exception:  # geen sleutelbos beschikbaar
             pass
     return (config.get("secrets") or {}).get(kind)
 
@@ -42,7 +42,7 @@ def store(kind, label, value):
     try:
         return bool(Secret.password_store_sync(_schema(), {"kind": kind}, Secret.COLLECTION_DEFAULT,
                                                label, value, None))
-    except Exception:  # noqa: BLE001 - geen sleutelbos beschikbaar
+    except Exception:  # geen sleutelbos beschikbaar
         return False
 
 
@@ -51,7 +51,7 @@ def clear(kind):
     if Secret is not None:
         try:
             Secret.password_clear_sync(_schema(), {"kind": kind}, None)
-        except Exception:  # noqa: BLE001
+        except Exception:
             pass
 
 

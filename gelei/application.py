@@ -31,6 +31,7 @@ class GeleiApplication(Adw.Application):
         Gtk.Window.set_default_icon_name(APP_ID)
 
         display = Gdk.Display.get_default()
+        assert display is not None  # the application has opened its display by now
         css = Gtk.CssProvider()
         css.load_from_path(os.path.join(HERE, "style.css"))
         Gtk.StyleContext.add_provider_for_display(display, css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)

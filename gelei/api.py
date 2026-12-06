@@ -54,7 +54,7 @@ class JellyfinClient:
             client = cls(url, device_id)
             try:
                 info = client.public_info(timeout=5)
-            except Exception:  # noqa: BLE001
+            except Exception:
                 continue
             if isinstance(info, dict) and info.get("Id"):
                 return client, info

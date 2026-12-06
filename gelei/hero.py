@@ -165,7 +165,7 @@ class SelectionPreview(Gtk.Overlay):
                                margin_bottom=22, vhomogeneous=False, hhomogeneous=False, interpolate_size=True)
         self.add_overlay(self.stack)
 
-    def show(self, item):
+    def show_item(self, item):
         if not item or item.get("Id") == self.item_id:
             return
         self.item_id = item.get("Id")

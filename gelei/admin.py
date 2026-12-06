@@ -1,7 +1,7 @@
 """Beheerpaneel (alleen voor beheerders): server, sessies, bibliotheken, taken, gebruikers, activiteit."""
 
 import re
-from datetime import datetime, timezone
+from datetime import datetime, UTC
 
 from gi.repository import Adw, GLib, Gtk
 
@@ -25,8 +25,8 @@ def _ago(iso):
     match = re.match(r"(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)", iso or "")
     if not match:
         return ""
-    when = datetime(*map(int, match.groups()), tzinfo=timezone.utc)
-    seconds = (datetime.now(timezone.utc) - when).total_seconds()
+    when = datetime(*map(int, match.groups()), tzinfo=UTC)
+    seconds = (datetime.now(UTC) - when).total_seconds()
     if seconds < 60:
         return _("zojuist")
     if seconds < 3600:
@@ -251,15 +251,15 @@ class AdminPage(Adw.NavigationPage):
             for label, full in ((_("Scannen"), False), (_("Volledig vernieuwen"), True)):
                 b = Gtk.Button(label=label)
                 b.add_css_class("flat")
-                b.connect("clicked", lambda _b, f=full, n=folder.get("Name"): (
-                    pop.popdown(),
-                    self._call(self.client.refresh_item, item_id, f, done_text=_("{n}: vernieuwen gestart").format(n=n),
+                b.connect("clicked", lambda _b, f=full, n=folder.get("Name"), p=pop, iid=item_id: (
+                    p.popdown(),
+                    self._call(self.client.refresh_item, iid, f, done_text=_("{n}: vernieuwen gestart").format(n=n),
                                then=self._load_tasks)))
                 box.append(b)
             if folder.get("CollectionType") == "music":
                 b = Gtk.Button(label=_("Ontbrekende hoezen en foto's opslaan"))
                 b.add_css_class("flat")
-                b.connect("clicked", lambda _b, fid=item_id: (pop.popdown(), self._save_missing_art(fid)))
+                b.connect("clicked", lambda _b, fid=item_id, p=pop: (p.popdown(), self._save_missing_art(fid)))
                 box.append(b)
             pop.set_child(box)
             menu.set_popover(pop)
@@ -279,7 +279,7 @@ class AdminPage(Adw.NavigationPage):
                 sub = _("Bezig… {percent:.0f}%").format(percent=task.get('CurrentProgressPercentage') or 0)
             elif last:
                 status = {"Completed": _("voltooid"), "Failed": _("mislukt"), "Cancelled": _("geannuleerd"),
-                          "Aborted": _("afgebroken")}.get(last.get("Status"), last.get("Status") or "")
+                          "Aborted": _("afgebroken")}.get(last.get("Status") or "", last.get("Status") or "")
                 sub = _("{category} · laatst {status} {ago}").format(
                         category=task.get('Category'), status=status, ago=_ago(last.get('EndTimeUtc')))
             else:

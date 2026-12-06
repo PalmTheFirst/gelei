@@ -26,7 +26,7 @@ def run_async(func, *args, on_done=None, on_error=None, pool=None):
     def task():
         try:
             result = func(*args)
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             if on_error:
                 GLib.idle_add(_call, on_error, e)
             else:

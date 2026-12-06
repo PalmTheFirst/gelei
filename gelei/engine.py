@@ -6,6 +6,7 @@ import queue
 import sys
 import threading
 import traceback
+from typing import cast
 
 from gi.repository import GLib, GObject, Gst, GstAudio
 
@@ -50,7 +51,7 @@ def _gl_renderer(gdk_context):
             if value:
                 renderer = value.decode(errors="replace")
                 break
-    except Exception:  # noqa: BLE001
+    except Exception:
         traceback.print_exc()
     finally:
         if previous is not None:
@@ -74,6 +75,13 @@ def _use_gl(gdk_context):
     if software:
         print(f"Software-OpenGL ({renderer}): video wordt zonder GL gerenderd", file=sys.stderr)
     return not software
+
+
+def _static_pad(element, name):
+    pad = element.get_static_pad(name)
+    if pad is None:
+        raise RuntimeError(f"{element.get_name()} has no {name} pad")
+    return pad
 
 
 def _on_autoplug_select(_bin, _pad, caps, factory):
@@ -127,7 +135,7 @@ class _StateWorker:
                 return
             try:
                 fn()
-            except Exception:  # noqa: BLE001
+            except Exception:  # zonder analyse gewoon afspelen
                 traceback.print_exc()
 
 
@@ -204,7 +212,7 @@ class VideoEngine(GObject.Object):
             return sink
         try:
             return self._analysis_bin(sink)
-        except Exception:  # noqa: BLE001 – zonder analyse gewoon afspelen
+        except Exception:  # alleen diagnose
             traceback.print_exc()
             return sink
 
@@ -243,7 +251,7 @@ class VideoEngine(GObject.Object):
         for element in [*chain, caps, appsink]:
             previous.link(element)
             previous = element
-        bin_.add_pad(Gst.GhostPad.new("sink", tee.get_static_pad("sink")))
+        bin_.add_pad(Gst.GhostPad.new("sink", _static_pad(tee, "sink")))
         return bin_
 
     def _on_analysis_sample(self, appsink):
@@ -252,7 +260,7 @@ class VideoEngine(GObject.Object):
             buffer = sample.get_buffer()
             try:
                 self._analyze(buffer.extract_dup(0, buffer.get_size()))
-            except Exception:  # noqa: BLE001
+            except Exception:
                 traceback.print_exc()
         return Gst.FlowReturn.OK
 
@@ -277,7 +285,7 @@ class VideoEngine(GObject.Object):
         scale.link(caps)
         caps.link(convert)
         convert.link(sink)
-        bin_.add_pad(Gst.GhostPad.new("sink", scale.get_static_pad("sink")))
+        bin_.add_pad(Gst.GhostPad.new("sink", _static_pad(scale, "sink")))
         return bin_
 
     @property
@@ -382,11 +390,12 @@ class VideoEngine(GObject.Object):
         return dur if ok and dur > 0 else None
 
     def set_volume(self, value):
-        GstAudio.StreamVolume.set_volume(self.playbin, GstAudio.StreamVolumeFormat.CUBIC,
+        GstAudio.StreamVolume.set_volume(cast(GstAudio.StreamVolume, self.playbin), GstAudio.StreamVolumeFormat.CUBIC,
                                          max(0.0, min(1.0, value)))
 
     def get_volume(self):
-        return GstAudio.StreamVolume.get_volume(self.playbin, GstAudio.StreamVolumeFormat.CUBIC)
+        return GstAudio.StreamVolume.get_volume(cast(GstAudio.StreamVolume, self.playbin),
+                                                GstAudio.StreamVolumeFormat.CUBIC)
 
     def set_mute(self, mute):
         self.playbin.set_property("mute", mute)
@@ -443,10 +452,10 @@ class VideoEngine(GObject.Object):
             klass = factory.get_metadata("klass") or ""
             if any(k in klass for k in ("Decoder", "Demuxer", "Sink", "Parser")) and "Bin" not in klass:
                 names.append(factory.get_name())
-        ok, live, min_lat, _max = False, False, 0, 0
+        min_lat = 0
         query = Gst.Query.new_latency()
         if self.playbin.query(query):
-            live, min_lat, _max = query.parse_latency()
+            _live, min_lat, _max = query.parse_latency()
         print(f"Gelei: afspeelketen: {', '.join(sorted(set(names)))} | latentie {min_lat / 1e6:.0f} ms"
               f" | av-offset {self.playbin.get_property('av-offset') / 1e6:.0f} ms", file=sys.stderr)
 
@@ -477,7 +486,7 @@ class VideoEngine(GObject.Object):
     @staticmethod
     def _on_element_added(_playbin, _bin, element):
         # (uri)decodebin en parsebin (playbin3) kiezen hiermee hun parsers/decoders.
-        if GObject.signal_lookup("autoplug-select", type(element)):
+        if GObject.signal_lookup("autoplug-select", element.__gtype__):
             element.connect("autoplug-select", _on_autoplug_select)
 
     def _on_source_setup(self, _playbin, source):
@@ -488,7 +497,7 @@ class VideoEngine(GObject.Object):
             for key, value in self.headers.items():
                 structure.set_value(key, value)
             source.set_property("extra-headers", structure)
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             print("Kon HTTP-headers niet instellen:", e, file=sys.stderr)
 
     def _on_prerolled(self):
@@ -502,7 +511,7 @@ class VideoEngine(GObject.Object):
         self.emit("started")
         try:
             self.log_chain()
-        except Exception:  # noqa: BLE001 – alleen diagnose
+        except Exception:
             traceback.print_exc()
         if self.target_playing and not self.buffering:
             self.playbin.set_state(Gst.State.PLAYING)

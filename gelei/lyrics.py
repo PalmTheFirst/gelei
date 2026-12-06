@@ -24,7 +24,7 @@ MISS_TTL = 3 * 86400
 CACHE_VERSION = 1
 
 _TIMESTAMP = re.compile(r"\[(\d+):(\d+(?:[.:]\d+)?)\]")
-_JUNK = re.compile(r"(https?://|www\.|t\.me/|\.com\b|\.net\b|lyrics? (by|from)|lrc maker)", re.I)
+_JUNK = re.compile(r"(https?://|www\.|t\.me/|\.com\b|\.net\b|lyrics? (by|from)|lrc maker)", re.IGNORECASE)
 
 
 def _cache_path(key):

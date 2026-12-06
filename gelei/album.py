@@ -107,7 +107,7 @@ class AlbumPage(Adw.NavigationPage):
         def fetch():
             try:
                 admin = client.is_admin()
-            except Exception:  # noqa: BLE001
+            except Exception:
                 admin = False
             return client.get_item(album_id), client.get_album_tracks(album_id), admin
 

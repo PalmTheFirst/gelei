@@ -27,6 +27,7 @@ import threading
 import time
 import traceback
 import urllib.request
+from collections.abc import Callable
 
 from . import secretstore
 from .i18n import _
@@ -46,7 +47,7 @@ INTENSITIES = {
     "intense": (0.04, 1.5),
 }
 
-_keys = {"app": None, "client": None}     # uit de sleutelbos, gevuld door load()
+_keys: dict[str, str | None] = {"app": None, "client": None}     # uit de sleutelbos, gevuld door load()
 
 
 class HueError(Exception):
@@ -92,10 +93,10 @@ def remove_listener(callback):
 
 
 def notify():
-    for callback in list(_listeners):
+    for callback in _listeners:
         try:
             callback()
-        except Exception:  # noqa: BLE001
+        except Exception:
             traceback.print_exc()
 
 
@@ -145,11 +146,11 @@ def _parse_mdns(data):
     pakket, niet van de afzender (routers sturen antwoorden soms door tussen subnetten)."""
     qd, an, ns, ar = struct.unpack("!HHHH", data[4:12])
     offset = 12
-    for _ in range(qd):
+    for _i in range(qd):
         _name, offset = _dns_name(data, offset)
         offset += 4
     names, addresses, is_hue = [], [], False
-    for _ in range(an + ns + ar):
+    for _i in range(an + ns + ar):
         name, offset = _dns_name(data, offset)
         rtype, _cls, _ttl, length = struct.unpack("!HHIH", data[offset:offset + 10])
         offset += 10
@@ -187,7 +188,7 @@ def _mdns_query(timeout=5.0):
                 sent += 1
             try:
                 data, _addr = sock.recvfrom(9000)
-            except socket.timeout:
+            except TimeoutError:
                 continue
             try:
                 found.update(_parse_mdns(data))
@@ -208,7 +209,7 @@ def _cloud_discovery():
         with urllib.request.urlopen(request, timeout=8) as response:
             return {b["internalipaddress"]: "Hue Bridge" for b in json.loads(response.read()) if
                     b.get("internalipaddress")}
-    except Exception:  # noqa: BLE001
+    except Exception:
         return {}
 
 
@@ -475,7 +476,7 @@ class DtlsPskClient:
         if self._ssl:
             try:
                 self.libssl.SSL_shutdown(self._ssl)
-            except Exception:  # noqa: BLE001
+            except Exception:
                 pass
             self.libssl.SSL_free(self._ssl)   # ruimt ook de BIO op
             self._ssl = None
@@ -517,7 +518,7 @@ class ColorMapper:
 
     def _make_weights(self, top, bottom):
         """Per kanaal gewichten over de pixels: een zachte vlek rond zijn plek op het scherm."""
-        w, h = self.width, self.height
+        w = self.width
         rows = max(1, bottom - top)
         weights = []
         for _cid, x, _y, z in self.channels:
@@ -813,7 +814,7 @@ class HueSync:
         self._step = 0
         self._step_time = 0.0
         self._beats_seen = 0
-        self.clock = None            # functie → looptijd (ns) van de pipeline, voor timing van geluid
+        self.clock: Callable[[], int | None] | None = None  # functie → looptijd (ns) van de pipeline, voor timing van geluid
         self.on_error = on_error
         self.mapper = None
         self.audio = AudioFeatures()
@@ -891,7 +892,7 @@ class HueSync:
         if clock is not None:
             try:
                 now_rt = clock()
-            except Exception:  # noqa: BLE001
+            except Exception:
                 now_rt = None
         queue = self._audio_queue
         while queue and (now_rt is None or queue[0][0] <= now_rt):
@@ -973,7 +974,7 @@ class HueSync:
                 client.send(stream_message(self.area_id, seq, self._frame(area, dt)))
                 seq += 1
                 self._stop.wait(max(0.0, period - (time.monotonic() - now)))
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             if not isinstance(e, HueError):
                 traceback.print_exc()
             print("Gelei: Hue-stream:", e, file=sys.stderr)
@@ -987,7 +988,7 @@ class HueSync:
             if started:
                 try:
                     self.bridge.clip("PUT", f"entertainment_configuration/{self.area_id}", {"action": "stop"})
-                except Exception as e:  # noqa: BLE001
+                except Exception as e:
                     print("Gelei: Hue-stream stoppen:", e, file=sys.stderr)
             if states:
                 time.sleep(0.3)   # de bridge eerst de sessie laten afronden

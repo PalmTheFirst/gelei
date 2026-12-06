@@ -77,7 +77,7 @@ TEXT_FORMATS = ("srt", "subrip", "ass", "ssa", "vtt", "webvtt")
 
 # Reclame die sommige sites in ondertitels zetten.
 _AD = re.compile(r"(osdb\.link|opensubtitles|www\.|https?://|\.com\b|\.org\b|become vip|advertise your|"
-                 r"api\.opensubtitles|subtitles? (downloaded|by)|support us)", re.I)
+                 r"api\.opensubtitles|subtitles? (downloaded|by)|support us)", re.IGNORECASE)
 _TOKEN = re.compile(r"[a-z0-9]+")
 _SOURCES = {
     "web": ("web", "webdl", "webrip", "amzn", "nf", "dsnp", "hmax", "atvp", "itunes"),
@@ -112,9 +112,9 @@ def stream_language_matches(stream, lang):
 def find_stream(streams, lang, kind="Subtitle"):
     """Eerste (tekst)ondertitel- of audiospoor in de gevraagde taal."""
     for s in streams:
-        if s.get("Type") == kind and stream_language_matches(s, lang):
-            if kind != "Subtitle" or s.get("IsTextSubtitleStream", True) or s.get("IsExternal"):
-                return s
+        if (s.get("Type") == kind and stream_language_matches(s, lang)
+                and (kind != "Subtitle" or s.get("IsTextSubtitleStream", True) or s.get("IsExternal"))):
+            return s
     return None
 
 

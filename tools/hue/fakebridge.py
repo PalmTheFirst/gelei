@@ -1,5 +1,5 @@
 # Nep-Hue Bridge voor tests: CLIP v2-API over HTTPS (geen echte bridge nodig).
-import json, ssl, sys, threading
+import json, ssl, sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 PORT = int(sys.argv[1]); LOG = sys.argv[2]
 APP_KEY, CLIENT_KEY = "test-app-key", "00112233445566778899aabbccddeeff"
@@ -10,7 +10,7 @@ state = {"pair_attempts": 0}
 def log(*a):
     with open(LOG, "a") as f: f.write(" ".join(str(x) for x in a) + "\n")
 class H(BaseHTTPRequestHandler):
-    def log_message(self, *a): pass
+    def log_message(self, format, *args): pass
     def _send(self, code, obj):
         body = json.dumps(obj).encode(); self.send_response(code)
         self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(body)))

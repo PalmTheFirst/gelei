@@ -75,6 +75,10 @@ You can also start quickly without building, from this folder: `python3 -m gelei
 Test tools (fake Hue bridge, A/V sync measurement, scripted screenshots) are in
 `tools/`; see `tools/README.md`.
 
+Linting and type checking use `ruff.toml` and `pyrightconfig.json` (ruff and basedpyright,
+the defaults in Zed). For type information about GTK, GStreamer and friends, install
+[pygobject-stubs](https://pypi.org/project/pygobject-stubs/) (`pip install --user pygobject-stubs`).
+
 ## Installing as a Flatpak
 
 ```sh

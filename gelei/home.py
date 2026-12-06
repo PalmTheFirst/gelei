@@ -155,11 +155,11 @@ class HomePage(Adw.NavigationPage):
                 for v, f in latest_f:
                     try:
                         latest.append((v, f.result()))
-                    except Exception:  # noqa: BLE001
+                    except Exception:
                         pass
                 try:
                     admin = client.is_admin()
-                except Exception:  # noqa: BLE001
+                except Exception:
                     admin = False
                 return views, resume_f.result(), next_f.result(), latest, admin
 
@@ -197,7 +197,7 @@ class HomePage(Adw.NavigationPage):
         if featured:
             # Dezelfde titels: de bestaande carrousel houden (geen flits na terugkeren).
             same = self._hero and [i["Id"] for i in self._hero.items] == [i["Id"] for i in featured]
-            hero = self._hero if same else HeroCarousel(win, featured, on_page=self._set_hero_item)
+            hero = self._hero if same and self._hero else HeroCarousel(win, featured, on_page=self._set_hero_item)
             self.content.append(hero)
         else:
             self._set_hero_item(None)

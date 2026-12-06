@@ -1,27 +1,6 @@
-import sys, json, math, array, bisect
-d = json.load(open(sys.argv[1])); ref = json.load(open("ref_meta.json"))
-rl = [float(x) for x in open("ref_luma.txt")]; rp = sorted(ref["vpts"])
-ra = array.array("h"); ra.frombytes(open("ref_audio.s16", "rb").read())
-GV, GA = 0.01, 0.005
-def grid_step(ts, vals, t0, t1, g):  # stapfunctie: laatste frame <= t
-    out = []; t = t0
-    while t < t1:
-        i = bisect.bisect_right(ts, t) - 1; out.append(vals[max(i, 0)]); t += g
-    return out
-def z(xs):
-    m = sum(xs) / len(xs); s = math.sqrt(sum((x - m) ** 2 for x in xs) / len(xs)) or 1
-    return [(x - m) / s for x in xs]
-def best(a, b, lags):
-    res = []
-    for lag in lags:
-        lo = max(0, -lag); hi = min(len(a), len(b) - lag)
-        if hi - lo < len(a): continue
-        res.append((sum(a[i] * b[i + lag] for i in range(lo, hi)) / (hi - lo), lag))
-    res.sort(reverse=True); return res[:2]
-rps = [p / 1e9 for p in rp]
-refV = z(grid_step(rps, rl, rps[0], rps[-1], GV)); refV0 = rps[0]
-renv = [math.log(1e-3 + sum(x * x for x in ra[i:i + 40]) / 40) for i in range(0, len(ra) - 40, 40)]
-refA = z(renv); refA0 = ref["a_start"] / 1e9
+import sys, json, math
+from reference import GV, GA, best, grid_step, refA, refA0, refV, refV0, z
+d = json.load(open(sys.argv[1]))
 def epochs(xs):
     out = [[]]
     for i, x in enumerate(xs):
@@ -39,7 +18,7 @@ for k in range(min(len(VE), len(AE))):
     off_v = lo - (refV0 + lag * GV)
     ta = z(grid_step([t for t, _ in A], [math.log(1e-9 + e) for _, e in A], lo, hi, GA))
     W = int(sys.argv[2]) if len(sys.argv) > 2 else 400
-    guess = int(round((lo - off_v - refA0) / GA))
+    guess = round((lo - off_v - refA0) / GA)
     (ca, alag), (ca2, _) = best(ta, refA, range(guess - W, guess + W))
     off_a = lo - (refA0 + alag * GA)
     print(f"tijdvak {k} ({hi - lo:.0f} s): beeld-corr {cv:.2f}/{cv2:.2f}, geluid-corr {ca:.2f}/{ca2:.2f} "

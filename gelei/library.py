@@ -46,7 +46,7 @@ class LibraryView(Gtk.Box):
 
     sort_suffix = ""
 
-    def _kind(self, parent):
+    def _kind(self, parent) -> tuple:
         return library_kind(parent)
 
     def __init__(self, win, parent):
@@ -115,7 +115,7 @@ class LibraryView(Gtk.Box):
     def _on_selected(self, selection, _pspec):
         obj = selection.get_selected_item()
         if obj is not None and self.preview is not None:
-            self.preview.show(obj.data)
+            self.preview.show_item(obj.data)
 
     def _watch_root(self):
         root = self.get_root()

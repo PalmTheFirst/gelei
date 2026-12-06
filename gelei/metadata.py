@@ -131,15 +131,16 @@ def is_admin_safe(client):
     """Blokkerend; False bij een fout."""
     try:
         return client.is_admin()
-    except Exception:  # noqa: BLE001
+    except Exception:
         return False
 
 
 def refresh_metadata(win, item, on_changed=None):
     def done(_r):
         win.toast(_("Metadata wordt vernieuwd; dit kan even duren"))
-        if on_changed:
-            GLib.timeout_add_seconds(6, lambda: on_changed() or False)
+        if on_changed is not None:
+            callback = on_changed
+            GLib.timeout_add_seconds(6, lambda: callback() or False)
 
     run_async(win.client.refresh_item, item["Id"], True, on_done=done,
               on_error=lambda e: win.toast(_error_message(e)))

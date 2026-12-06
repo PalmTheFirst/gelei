@@ -92,13 +92,13 @@ def _system_languages():
 class _POTranslations(gettext.GNUTranslations):
     """Leest een .po-bestand direct (handig als de app vanuit de bronmap draait)."""
 
-    def __init__(self, path):  # noqa: D401 – bewust geen super().__init__(fp)
+    def __init__(self, path):  # bewust geen super().__init__(fp)
         gettext.NullTranslations.__init__(self)
         self._catalog = {}
         self.plural = lambda n: int(n != 1)
-        self._parse(path)
+        self._parse_po(path)
 
-    def _parse(self, path):
+    def _parse_po(self, path):
         entries = []
         current = {}
         key = None

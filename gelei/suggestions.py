@@ -51,7 +51,7 @@ def _listenbrainz_similar(mbid):
         return []
     try:
         data = webinfo.get_json(LISTENBRAINZ, {"artist_mbids": mbid, "algorithm": LB_ALGORITHM})
-    except Exception:  # noqa: BLE001 - ListenBrainz is een extra bron
+    except Exception:  # ListenBrainz is een extra bron
         return []
     if not isinstance(data, list):
         return []
@@ -151,7 +151,7 @@ def albums(artist_id):
     items.sort(key=lambda a: order.get(a.get("record_type"), 2))  # stabiel: binnen een soort nieuwste eerst
     for album in items:
         title = re.sub(r"\s*[\(\[](deluxe|remaster|expanded|bonus)[^\)\]]*[\)\]]", "", album.get("title") or "",
-                       flags=re.I)
+                       flags=re.IGNORECASE)
         if _norm(title) in seen:
             continue
         seen.add(_norm(title))

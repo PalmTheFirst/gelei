@@ -1,0 +1,18 @@
+{
+  // Type checking for Zed / basedpyright. GTK, GStreamer etc. come from the
+  // pygobject-stubs package (pip install pygobject-stubs).
+  "typeCheckingMode": "standard",
+  "include": ["gelei", "tools"],
+  "exclude": ["**/_build", "**/build-dir", "**/.flatpak-builder", "**/__pycache__"],
+  "extraPaths": ["."],
+
+  // gi.repository modules only exist as stubs, which is expected.
+  "reportMissingModuleSource": "none",
+  // Widgets and pipelines are created lazily (attribute = None until set up),
+  // and custom attributes are attached to GTK widgets on purpose.
+  "reportOptionalMemberAccess": "none",
+  "reportOptionalSubscript": "none",
+  "reportOptionalOperand": "none",
+  "reportOptionalCall": "none",
+  "reportAttributeAccessIssue": "none"
+}

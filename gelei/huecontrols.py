@@ -42,7 +42,7 @@ def slider_row(config, key, title, subtitle, lower, upper, step, getter, width=1
     scale.update_property([Gtk.AccessibleProperty.LABEL], [title])
 
     def changed(widget):
-        hue.settings(config)[key] = int(round(widget.get_value()))
+        hue.settings(config)[key] = round(widget.get_value())
         save_soon(config)
 
     scale.connect("value-changed", changed)
@@ -85,7 +85,7 @@ def click_slider_row(config, key, title, subtitle, lower, upper, step, getter):
         value_label.set_label(f"{value:.0f}%")
 
     def changed(widget):
-        value = int(round(widget.get_value()))
+        value = round(widget.get_value())
         hue.settings(config)[key] = value
         show_value(value)
         save_soon(config)
@@ -135,7 +135,7 @@ class HueButton(Gtk.MenuButton):
             self.audio_row = Adw.SwitchRow(title=_("Reageren op geluid"))
             self.audio_row.connect("notify::active", self._on_toggle, "video_audio")
             rows.append(self.audio_row)
-        s = lambda: hue.settings(config)  # noqa: E731
+        s = lambda: hue.settings(config)
         self.amount_row = slider_row(config, f"{kind}_audio_amount", _("Geluidseffect"), None, 0, 100, 5,
                                      lambda: hue.audio_percent(s(), kind), width=150)
         rows.append(self.amount_row)

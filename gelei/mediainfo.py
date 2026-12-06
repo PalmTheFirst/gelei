@@ -180,7 +180,7 @@ def music_sections(track, source, method):
     stream = (streams_of(source, "Audio") or [None])[0] or {}
     tag = audio_quality_tag(stream)
     quality = [
-        (_("Formaat"), codec_name(stream.get("Codec")) + (f" ({tag})" if tag else "") if stream.get("Codec") else None),
+        (_("Formaat"), (codec_name(stream.get("Codec")) or "") + (f" ({tag})" if tag else "") if stream.get("Codec") else None),
         (_("Bitdiepte"), f"{stream['BitDepth']}-bit" if stream.get("BitDepth") and is_lossless(stream.get("Codec")) else None),
         (_("Samplefrequentie"), fmt_samplerate(stream.get("SampleRate"))),
         (_("Kanalen"), fmt_channels(stream)),

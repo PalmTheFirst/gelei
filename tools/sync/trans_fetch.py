@@ -1,6 +1,6 @@
 import sys, json, os, re, urllib.request
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
-from gelei import main
+from gelei import main  # noqa: F401  (sets the gi versions)
 from gi.repository import Gst
 Gst.init(None)
 from gelei import api, profile
@@ -24,7 +24,7 @@ for kv in extra.split("&"):
         url = re.sub(rf"([?&]){k}=[^&]*", rf"\g<1>{k}={v}", url) if re.search(rf"[?&]{k}=", url) else url + f"&{k}={v}"
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers={"Authorization": cl._auth_header()}), timeout=180).read()
 master = get(url).decode()
-sub = [l for l in master.splitlines() if l and not l.startswith("#")][0]
+sub = next(l for l in master.splitlines() if l and not l.startswith("#"))
 base = url.split("master.m3u8")[0]
 pl = get(base + sub).decode()
 segs = [l for l in pl.splitlines() if l and not l.startswith("#")]
@@ -32,6 +32,6 @@ durs = [float(x) for x in re.findall(r"#EXTINF:([\d.]+)", pl)]
 n0 = 0; t = 0
 while t + durs[n0] <= START: t += durs[n0]; n0 += 1
 with open(OUT, "wb") as f:
-    for n in range(n0, n0 + NSEG): f.write(get(base + segs[n]))
+    f.writelines(get(base + segs[n]) for n in range(n0, n0 + NSEG))
 print("segment", n0, "playlist start", round(t, 3))
 urllib.request.urlopen(urllib.request.Request(f"{c['server']}/Videos/ActiveEncodings?deviceId={c['device_id']}&playSessionId={info['PlaySessionId']}", method="DELETE", headers={"Authorization": cl._auth_header()}))

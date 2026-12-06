@@ -212,7 +212,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
                                  tooltip_text=_("Openen in de browser"))
         open_button.add_css_class("flat")
         open_button.connect("clicked", lambda *_: Gtk.UriLauncher.new(subtitles.OSCOM_KEY_URL).launch(
-            self.get_root(), None, None))
+            self._parent_window(), None, None))
         key_help.add_suffix(open_button)
         key_help.set_activatable_widget(open_button)
         group.add(key_help)
@@ -344,8 +344,12 @@ class PreferencesDialog(Adw.PreferencesDialog):
             self.logout_button.set_visible(invalid)
             self.login_expander.set_visible(True)
 
+    def _parent_window(self):
+        root = self.get_root()
+        return root if isinstance(root, Gtk.Window) else None
+
     def _open_token_page(self):
-        Gtk.UriLauncher.new(webinfo.TOKEN_URL).launch(self.get_root(), None, None)
+        Gtk.UriLauncher.new(webinfo.TOKEN_URL).launch(self._parent_window(), None, None)
 
     # ------------------------------------------------------------ acties
 

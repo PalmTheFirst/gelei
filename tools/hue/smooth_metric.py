@@ -1,5 +1,6 @@
 # Onrust van een Hue-stream: hoe hard springen helderheid en kleur per 20 ms?
 import struct, sys, statistics
+import itertools
 msgs = open(sys.argv[1], "rb").read().split(b"HueStream")[1:]
 sess, prev = [[]], None
 for m in msgs:
@@ -10,7 +11,7 @@ def vals(m):
     ch = m[43:]
     return [struct.unpack(">BHHH", ch[j:j + 7])[1:] for j in range(0, len(ch) - 6, 7)]
 bright, color = [], []
-for a, b in zip(music, music[1:]):
+for a, b in itertools.pairwise(music):
     for (ra, ga, ba), (rb, gb, bb) in zip(vals(a), vals(b)):
         bright.append(abs(max(rb, gb, bb) - max(ra, ga, ba)) / 655.35)
         color.append(max(abs(rb - ra), abs(gb - ga), abs(bb - ba)) / 655.35)

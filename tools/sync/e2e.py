@@ -1,8 +1,8 @@
 # Inhoud bij de sinks vastleggen (looptijd -> helderheid / geluidsenergie) en tegen het origineel leggen.
-import sys, faulthandler, json, math, array, os
+import sys, faulthandler, json, array, os
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../..")))
 faulthandler.dump_traceback_later(170, exit=True)
-from gelei import main
+from gelei import main  # noqa: F401  (sets the gi versions)
 from gi.repository import Gst, GLib, Gio
 Gst.init(None)
 if os.environ.get("HLS2"):

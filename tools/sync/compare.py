@@ -1,10 +1,11 @@
 import sys, json, array, math
+import itertools
 ref = json.load(open("ref_meta.json")); tr = json.load(open(sys.argv[1] + ".json"))
 rl = [float(x) for x in open("ref_luma.txt")]
 rp = sorted(ref["vpts"])
 tp = [p for p, _ in tr["luma"]]; tl = [l for _, l in tr["luma"]]
 def z(xs):
-    d = [b - a for a, b in zip(xs, xs[1:])]
+    d = [b - a for a, b in itertools.pairwise(xs)]
     m = sum(d) / len(d); s = math.sqrt(sum((x - m) ** 2 for x in d) / len(d)) or 1
     return [(x - m) / s for x in d]
 def best(a, b, lags):
@@ -27,7 +28,7 @@ def env(path, start):
     return e, start / 1e9
 er, ar0 = env("ref_audio.s16", ref["a_start"]); et, at0 = env(sys.argv[1] + ".s16", tr["a_start"])
 # grove schatting via video-offset, daarna rond die waarde zoeken
-guess = int(round(((ar0 + off_v) - at0) / 0.005))
+guess = round(((ar0 + off_v) - at0) / 0.005)
 def zz(xs):
     m = sum(xs) / len(xs); s = math.sqrt(sum((x - m) ** 2 for x in xs) / len(xs)) or 1
     return [(x - m) / s for x in xs]

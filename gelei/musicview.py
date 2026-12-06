@@ -23,7 +23,7 @@ class ArtistsView(LibraryView):
 
     sort_suffix = ":artists"
 
-    def _kind(self, parent):
+    def _kind(self, parent) -> tuple:
         return "MusicArtist", True, "circle", ARTIST_SORTS, None
 
     def _fetch(self, start, limit):

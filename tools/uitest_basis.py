@@ -21,6 +21,8 @@ def shot(name, widget=None):
     w = widget or win()
     p = Gtk.WidgetPaintable.new(w); snap = Gtk.Snapshot()
     p.snapshot(snap, w.get_width(), w.get_height()); node = snap.to_node()
+    if node is None:
+        return
     tex = w.get_native().get_renderer().render_texture(node, Graphene.Rect().init(0, 0, w.get_width(), w.get_height()))
     if tex:
         tex.save_to_png(f"{OUT}/{name}.png"); print("shot", name, flush=True)
@@ -61,7 +63,7 @@ def prefs():
         while c:
             walk(c); c = c.get_next_sibling()
     walk(d)
-    st["hue"] = [p for p in pages if p.__class__.__name__ == "HuePage"][0]
+    st["hue"] = next(p for p in pages if p.__class__.__name__ == "HuePage")
     d.set_visible_page(st["hue"])
 
 

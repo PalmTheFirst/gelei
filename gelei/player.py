@@ -739,7 +739,7 @@ class PlayerPage(Adw.NavigationPage):
         if self._can_manage_subs is None:
             try:
                 self._can_manage_subs = self.client.can_manage_subtitles()
-            except Exception:  # noqa: BLE001
+            except Exception:
                 self._can_manage_subs = False
         return subtitles.search(self.client, self.item, self.media_source, lang, use_server=self._can_manage_subs)
 

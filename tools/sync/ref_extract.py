@@ -1,5 +1,5 @@
 # Origineel: HEVC-bytestream + AC-3-kern (zonder afhankelijke E-AC3-frames) rond START, LEN seconden.
-import sys, json, os, array
+import sys, json, os
 import gi; gi.require_version("Gst", "1.0")
 from gi.repository import Gst, GLib
 Gst.init(None)

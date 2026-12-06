@@ -14,7 +14,7 @@ try:
 except ValueError:
     pass
 
-from gi.repository import Gst  # noqa: E402
+from gi.repository import Gst
 
 
 def main(localedir=None):
