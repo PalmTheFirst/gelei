@@ -30,6 +30,8 @@
       <li xml:lang="nl">Beschikbaar in het Nederlands en Engels</li>
     </ul>
   </description>
+  <url type="homepage">https://github.com/PalmTheFirst/gelei</url>
+  <url type="bugtracker">https://github.com/PalmTheFirst/gelei/issues</url>
   <launchable type="desktop-id">nl.gelei.Gelei.desktop</launchable>
   <developer id="nl.gelei">
     <name>Gelei</name>
@@ -48,6 +50,17 @@
     <color type="primary" scheme_preference="dark">#3d2a5c</color>
   </branding>
   <releases>
+    <release version="0.2.0" date="2026-12-07">
+      <description>
+        <ul>
+          <li>Forced subtitle tracks (only foreign dialogue) no longer count as subtitles being on: Gelei now picks full subtitles in your language, an image subtitle in your language (burned in by the server), or the full track instead</li>
+          <li>When an online subtitle download fails, Gelei falls back to the subtitles in the video instead of silently doing nothing</li>
+          <li>Player controls only appear when you move the mouse or pause, not during short playback hiccups</li>
+          <li>Admin panel: scan and refresh buttons act on the right library</li>
+          <li>Various smaller fixes</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-11-08">
       <description>
         <p>First release.</p>

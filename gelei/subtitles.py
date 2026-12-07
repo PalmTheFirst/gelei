@@ -53,6 +53,14 @@ class QuotaReached(Exception):
     pass
 
 
+class DownloadUnavailable(Exception):
+    """OpenSubtitles.org geeft het bestand niet (meer) vrij."""
+
+    def __init__(self):
+        super().__init__(_("OpenSubtitles.org geeft deze ondertitel niet meer vrij. Met een gratis "
+                           "API-sleutel van OpenSubtitles.com (Voorkeuren → Afspelen) lukt downloaden wel."))
+
+
 def configure_opensubtitles(api_key=None, username=None, password=None):
     """Gegevens van de gebruiker voor OpenSubtitles.com (None = ongewijzigd, '' = wissen)."""
     for key, value in (("api_key", api_key), ("username", username), ("password", password)):
@@ -110,12 +118,30 @@ def stream_language_matches(stream, lang):
 
 
 def find_stream(streams, lang, kind="Subtitle"):
-    """Eerste (tekst)ondertitel- of audiospoor in de gevraagde taal."""
+    """Eerste (tekst)ondertitel- of audiospoor in de gevraagde taal.
+
+    Geforceerde ondertitels tellen niet mee: die tonen alleen anderstalige stukjes."""
     for s in streams:
         if (s.get("Type") == kind and stream_language_matches(s, lang)
-                and (kind != "Subtitle" or s.get("IsTextSubtitleStream", True) or s.get("IsExternal"))):
+                and (kind != "Subtitle" or ((s.get("IsTextSubtitleStream", True) or s.get("IsExternal"))
+                                            and not s.get("IsForced")))):
             return s
     return None
+
+
+def find_image_stream(streams, lang):
+    """Ingebedde ondertitel als beeld (PGS, DVD) in de gevraagde taal, niet geforceerd."""
+    return next((s for s in streams if s.get("Type") == "Subtitle" and not s.get("IsTextSubtitleStream", True)
+                 and not s.get("IsForced") and stream_language_matches(s, lang)), None)
+
+
+def full_alternative(streams, forced):
+    """Volledige ondertitel in dezelfde taal als een geforceerd spoor (of None)."""
+    language = (forced.get("Language") or "").lower()
+    if not language:
+        return None
+    return next((s for s in streams if s.get("Type") == "Subtitle" and not s.get("IsForced")
+                 and (s.get("Language") or "").lower() == language), None)
 
 
 # ------------------------------------------------------------- bestand en hash
@@ -563,8 +589,13 @@ def download(result, item_id):
     else:
         request = urllib.request.Request(result["download_url"],
                                          headers={"User-Agent": webinfo.user_agent(), "X-User-Agent": OS_USER_AGENT})
-        with urllib.request.urlopen(request, timeout=30) as response:
-            raw = response.read()
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                raw = response.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404, 410):
+                raise DownloadUnavailable() from None
+            raise
     if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
     text = _decode(raw, result.get("encoding"))

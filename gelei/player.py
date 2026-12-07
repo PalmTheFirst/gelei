@@ -12,6 +12,7 @@ from .subtitleview import SubtitleOverlay, parse as parse_subtitles
 from .utils import describe_error, episode_code, format_time, run_async, ticks_to_seconds
 
 HIDE_DELAY_MS = 2500
+MOTION_THRESHOLD_PX = 8   # zo ver moet de muis bewegen voordat verborgen bediening terugkomt
 ONLINE_SUB = -2  # sub_index voor een online gevonden ondertitel (lokaal bestand)
 OFFSET_STEP = 100_000_000  # 0,1 s
 AUDIO_STEP = 50_000_000    # 0,05 s
@@ -55,6 +56,8 @@ class PlayerPage(Adw.NavigationPage):
         self._pending_seek = None
         self._hide_timeout = 0
         self._last_xy = None
+        self._controls_hidden = False
+        self._hidden_at_xy = None   # muispositie op het moment dat de bediening verdween
         self._over_controls = False
         self._menu_open = False
         self._inhibit_cookie = 0
@@ -411,10 +414,11 @@ class PlayerPage(Adw.NavigationPage):
     def _on_started(self, _engine):
         self.spinner.set_visible(self.engine.buffering)
         self._hue_apply()
+        if not self._started_reported:
+            self._show_controls()   # alleen bij de eerste start, niet bij een herstart van de pipeline
         if self.session and not self._started_reported:
             self._started_reported = True
             run_async(self.client.report_start, self._payload(), on_error=lambda e: None)
-        self._show_controls()
 
     def _hue_feed(self, data):
         session = self.hue
@@ -508,7 +512,9 @@ class PlayerPage(Adw.NavigationPage):
             self._schedule_hide()
         else:
             self._uninhibit()
-            if not self.engine.buffering:
+            # Alleen bij een echte pauze; even stilvallen van de pipeline (klok kwijt, seek,
+            # bufferen) terwijl afspelen de bedoeling blijft, laat de bediening met rust.
+            if not self.engine.target_playing and not self.engine.buffering:
                 self._show_controls(autohide=False)
         if self.session and self._started_reported:
             run_async(self.client.report_progress, self._payload(), on_error=lambda e: None)
@@ -755,7 +761,8 @@ class PlayerPage(Adw.NavigationPage):
         if audio and subtitles.stream_language_matches(audio, lang):
             return  # het gekozen audiospoor is al in die taal
         current = _find_stream(self.streams, self.sub_index) if self.sub_index not in (-1, ONLINE_SUB) else None
-        if current and subtitles.stream_language_matches(current, lang):
+        # Een geforceerd spoor (alleen anderstalige stukjes) telt niet als "staat al aan".
+        if current and not current.get("IsForced") and subtitles.stream_language_matches(current, lang):
             return
         existing = subtitles.find_stream(self.streams, lang)
         if existing:
@@ -773,8 +780,28 @@ class PlayerPage(Adw.NavigationPage):
             best = next((r for r in results if subtitles.is_confident(r)), None)
             if best:
                 self._apply_online(best, lang, auto=True)
+            else:
+                self._fallback_subtitles(lang)
 
-        run_async(self._search_subtitles, lang, on_done=done, on_error=lambda e: None)
+        run_async(self._search_subtitles, lang, on_done=done,
+                  on_error=lambda e: gen == self._gen and not self._torn and self._fallback_subtitles(lang))
+
+    def _fallback_subtitles(self, lang):
+        """Niets (bruikbaars) online gevonden: wat de video zelf heeft zo goed mogelijk benutten."""
+        if self.sub_index == ONLINE_SUB:
+            return
+        # 1. Ondertitel als beeld (PGS/DVD) in de gewenste taal; de server brandt die in het beeld.
+        image = subtitles.find_image_stream(self.streams, lang)
+        if image:
+            self.sub_action.change_state(GLib.Variant("i", image["Index"]))
+            self.win.toast(_("Ondertitels aangezet: {language}").format(language=subtitles.language_name(lang)))
+            return
+        # 2. Geforceerde ondertitel aan (alleen anderstalige stukjes)? Dan het volledige spoor.
+        current = _find_stream(self.streams, self.sub_index) if self.sub_index not in (-1, None) else None
+        if current and current.get("IsForced"):
+            full = subtitles.full_alternative(self.streams, current)
+            if full:
+                self.sub_action.change_state(GLib.Variant("i", full["Index"]))
 
     def _choice_toast(self, title, button):
         toast = Adw.Toast(title=title, button_label=button, timeout=8)
@@ -822,7 +849,11 @@ class PlayerPage(Adw.NavigationPage):
         def failed(e):
             if done:
                 done(e)
-            elif not self._torn and not auto:
+            elif auto:
+                # Automatisch: niet stil blijven hangen, maar gebruiken wat de video zelf heeft.
+                if not self._torn and self.item["Id"] == item_id:
+                    self._fallback_subtitles(lang)
+            elif not self._torn:
                 self.win.toast(_("Ondertitels downloaden mislukt: {error}").format(error=describe_error(e)))
 
         run_async(work, on_done=finished, on_error=failed)
@@ -961,9 +992,21 @@ class PlayerPage(Adw.NavigationPage):
         if self._last_xy and abs(self._last_xy[0] - x) < 2 and abs(self._last_xy[1] - y) < 2:
             return
         self._last_xy = (x, y)
+        # Is de bediening verborgen, dan pas terug bij een duidelijke beweging. GTK stuurt ook
+        # bewegingen zonder dat de muis beweegt (als de balken verdwijnen of de cursor wisselt),
+        # en een touchpad of muis kan een paar pixels verschuiven.
+        if self._controls_hidden:
+            if self._hidden_at_xy is None:   # positie nog onbekend: dit is het startpunt
+                self._hidden_at_xy = (x, y)
+                return
+            hx, hy = self._hidden_at_xy
+            if abs(hx - x) < MOTION_THRESHOLD_PX and abs(hy - y) < MOTION_THRESHOLD_PX:
+                return
         self._show_controls()
 
     def _show_controls(self, autohide=True):
+        self._controls_hidden = False
+        self._hidden_at_xy = None
         self.top_revealer.set_reveal_child(True)
         self.bottom_revealer.set_reveal_child(True)
         self.overlay.set_cursor(None)
@@ -986,6 +1029,8 @@ class PlayerPage(Adw.NavigationPage):
         self.top_revealer.set_reveal_child(False)
         self.bottom_revealer.set_reveal_child(False)
         self.overlay.set_cursor_from_name("none")
+        self._controls_hidden = True
+        self._hidden_at_xy = self._last_xy
         return GLib.SOURCE_REMOVE
 
 

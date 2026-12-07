@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: gelei 0.1.0\n"
+"Project-Id-Version: gelei 0.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 22:00+0100\n"
+"POT-Creation-Date: 2026-12-06 21:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -315,7 +315,7 @@ msgstr ""
 msgid "{name}: opgeslagen"
 msgstr ""
 
-#: gelei/admin.py:382 gelei/metadata.py:184
+#: gelei/admin.py:382 gelei/metadata.py:185
 #, python-brace-format
 msgid "Opslaan mislukt: {error}"
 msgstr ""
@@ -349,7 +349,7 @@ msgstr[1] ""
 msgid "Afspelen"
 msgstr ""
 
-#: gelei/album.py:187 gelei/artist.py:112 gelei/nowplaying.py:167
+#: gelei/album.py:187 gelei/artist.py:112 gelei/nowplaying.py:168
 msgid "Shuffle"
 msgstr ""
 
@@ -427,8 +427,8 @@ msgstr ""
 msgid "Speler"
 msgstr ""
 
-#: gelei/application.py:15 gelei/music.py:479 gelei/nowplaying.py:173
-#: gelei/nowplaying.py:273
+#: gelei/application.py:15 gelei/music.py:479 gelei/nowplaying.py:174
+#: gelei/nowplaying.py:275
 msgid "Afspelen/pauzeren"
 msgstr ""
 
@@ -480,12 +480,12 @@ msgstr ""
 msgid "Volledig scherm verlaten / terug"
 msgstr ""
 
-#: gelei/application.py:92
+#: gelei/application.py:93
 msgid "Kijk films en series van je Jellyfin-server, in GNOME-stijl."
 msgstr ""
 
 #: gelei/artist.py:19 gelei/library.py:20 gelei/mediainfo.py:172
-#: gelei/widgets.py:495
+#: gelei/widgets.py:522
 msgid "Artiest"
 msgstr ""
 
@@ -582,7 +582,7 @@ msgstr ""
 msgid "Studio"
 msgstr ""
 
-#: gelei/detail.py:418 gelei/mediainfo.py:239 gelei/player.py:177
+#: gelei/detail.py:418 gelei/mediainfo.py:239 gelei/player.py:180
 #: gelei/preferences.py:161
 msgid "Ondertitels"
 msgstr ""
@@ -600,11 +600,11 @@ msgstr ""
 msgid "Geen afleveringen"
 msgstr ""
 
-#: gelei/engine.py:153
+#: gelei/engine.py:161
 msgid "GStreamer 'playbin' ontbreekt"
 msgstr ""
 
-#: gelei/engine.py:187
+#: gelei/engine.py:195
 msgid "GStreamer-plugin 'gtk4paintablesink' ontbreekt (gstreamer1-plugin-gtk4)"
 msgstr ""
 
@@ -653,31 +653,31 @@ msgstr ""
 msgid "Nieuw in {name}"
 msgstr ""
 
-#: gelei/hue.py:222
+#: gelei/hue.py:223
 msgid "geen Hue Bridge"
 msgstr ""
 
-#: gelei/hue.py:270
+#: gelei/hue.py:271
 msgid "het certificaat van de bridge is veranderd"
 msgstr ""
 
-#: gelei/hue.py:311
+#: gelei/hue.py:312
 msgid "de bridge accepteert de sleutel van Gelei niet meer; koppel opnieuw"
 msgstr ""
 
-#: gelei/hue.py:368
+#: gelei/hue.py:369
 msgid "OpenSSL (libssl) niet gevonden"
 msgstr ""
 
-#: gelei/hue.py:469
+#: gelei/hue.py:470
 msgid "verbinding gesloten"
 msgstr ""
 
-#: gelei/hue.py:954
+#: gelei/hue.py:955
 msgid "entertainmentruimte niet gevonden; kies hem opnieuw in Voorkeuren"
 msgstr ""
 
-#: gelei/hue.py:956
+#: gelei/hue.py:957
 msgid "deze entertainmentruimte heeft geen lampen"
 msgstr ""
 
@@ -889,7 +889,7 @@ msgstr ""
 msgid "De grote ronde knop bovenop {name}. Gelei wacht {seconds} seconden."
 msgstr ""
 
-#: gelei/huesettings.py:203 gelei/metadata.py:194 gelei/metadata.py:281
+#: gelei/huesettings.py:203 gelei/metadata.py:195 gelei/metadata.py:282
 msgid "Annuleren"
 msgstr ""
 
@@ -940,7 +940,7 @@ msgid "Rood, groen, blauw, wit…"
 msgstr ""
 
 #: gelei/huesettings.py:369 gelei/huesettings.py:374 gelei/music.py:392
-#: gelei/player.py:448
+#: gelei/player.py:452
 #, python-brace-format
 msgid "Hue: {error}"
 msgstr ""
@@ -959,7 +959,7 @@ msgid "Recent toegevoegd"
 msgstr ""
 
 #: gelei/library.py:14 gelei/library.py:23 gelei/mediainfo.py:176
-#: gelei/mediainfo.py:203 gelei/metadata.py:258
+#: gelei/mediainfo.py:203 gelei/metadata.py:259
 msgid "Jaar"
 msgstr ""
 
@@ -1184,12 +1184,12 @@ msgstr ""
 msgid "{number} (schijf {disc})"
 msgstr ""
 
-#: gelei/mediainfo.py:171 gelei/mediainfo.py:200 gelei/metadata.py:233
-#: gelei/metadata.py:255
+#: gelei/mediainfo.py:171 gelei/mediainfo.py:200 gelei/metadata.py:234
+#: gelei/metadata.py:256
 msgid "Titel"
 msgstr ""
 
-#: gelei/mediainfo.py:173 gelei/metadata.py:257
+#: gelei/mediainfo.py:173 gelei/metadata.py:258
 msgid "Albumartiest"
 msgstr ""
 
@@ -1258,7 +1258,7 @@ msgstr ""
 msgid "Totale bitrate"
 msgstr ""
 
-#: gelei/mediainfo.py:239 gelei/player.py:610
+#: gelei/mediainfo.py:239 gelei/player.py:616
 msgid "Uit"
 msgstr ""
 
@@ -1282,86 +1282,86 @@ msgstr ""
 msgid "Metadata wordt vernieuwd; dit kan even duren"
 msgstr ""
 
-#: gelei/metadata.py:159
+#: gelei/metadata.py:160
 msgid "Geen afbeelding gevonden"
 msgstr ""
 
-#: gelei/metadata.py:161
+#: gelei/metadata.py:162
 msgid "Afbeelding opgeslagen op de server"
 msgstr ""
 
-#: gelei/metadata.py:173
+#: gelei/metadata.py:174
 msgid "Alleen een beheerder kan dit aanpassen"
 msgstr ""
 
-#: gelei/metadata.py:174
+#: gelei/metadata.py:175
 msgid ""
 "Jellyfin laat alleen beheerders metadata aanpassen. Log in Gelei in met een "
 "beheerdersaccount, of geef dit account beheerdersrechten in het Jellyfin-"
 "dashboard."
 msgstr ""
 
-#: gelei/metadata.py:183
+#: gelei/metadata.py:184
 msgid "Geen toestemming om metadata aan te passen."
 msgstr ""
 
-#: gelei/metadata.py:197
+#: gelei/metadata.py:198
 msgid "Opslaan"
 msgstr ""
 
-#: gelei/metadata.py:218
+#: gelei/metadata.py:219
 msgid "Opgeslagen"
 msgstr ""
 
-#: gelei/metadata.py:231
+#: gelei/metadata.py:232
 msgid "Nummer bewerken"
 msgstr ""
 
-#: gelei/metadata.py:235
+#: gelei/metadata.py:236
 msgid "Artiest(en), gescheiden door komma's"
 msgstr ""
 
-#: gelei/metadata.py:236
+#: gelei/metadata.py:237
 msgid "Tracknummer"
 msgstr ""
 
-#: gelei/metadata.py:237
+#: gelei/metadata.py:238
 msgid "Schijf"
 msgstr ""
 
-#: gelei/metadata.py:245 gelei/metadata.py:267
+#: gelei/metadata.py:246 gelei/metadata.py:268
 msgid "Vul een titel in"
 msgstr ""
 
-#: gelei/metadata.py:253
+#: gelei/metadata.py:254
 msgid "Album bewerken"
 msgstr ""
 
-#: gelei/metadata.py:259
+#: gelei/metadata.py:260
 msgid "Genres, gescheiden door komma's"
 msgstr ""
 
-#: gelei/metadata.py:277
+#: gelei/metadata.py:278
 #, python-brace-format
 msgid "… en nog {n}"
 msgstr ""
 
-#: gelei/metadata.py:278
+#: gelei/metadata.py:279
 msgid "Tracknummers uit titels halen?"
 msgstr ""
 
-#: gelei/metadata.py:279
+#: gelei/metadata.py:280
 msgid "Gelei zet het nummer in het tracknummerveld en haalt het uit de titel:"
 msgstr ""
 
-#: gelei/metadata.py:282
+#: gelei/metadata.py:283
 #, python-brace-format
 msgid "{n} nummer aanpassen"
 msgid_plural "{n} nummers aanpassen"
 msgstr[0] ""
 msgstr[1] ""
 
-#: gelei/metadata.py:291
+#: gelei/metadata.py:292
 #, python-brace-format
 msgid "{n} nummer aangepast"
 msgid_plural "{n} nummers aangepast"
@@ -1389,15 +1389,15 @@ msgstr ""
 msgid "Naar album"
 msgstr ""
 
-#: gelei/music.py:477 gelei/nowplaying.py:170 gelei/nowplaying.py:271
+#: gelei/music.py:477 gelei/nowplaying.py:171 gelei/nowplaying.py:273
 msgid "Vorige"
 msgstr ""
 
-#: gelei/music.py:483 gelei/nowplaying.py:178 gelei/nowplaying.py:277
+#: gelei/music.py:483 gelei/nowplaying.py:179 gelei/nowplaying.py:279
 msgid "Volgende"
 msgstr ""
 
-#: gelei/music.py:520 gelei/player.py:189
+#: gelei/music.py:520 gelei/player.py:192
 msgid "Volume"
 msgstr ""
 
@@ -1456,244 +1456,244 @@ msgstr ""
 msgid "Speelt nu"
 msgstr ""
 
-#: gelei/nowplaying.py:112 gelei/nowplaying.py:232
+#: gelei/nowplaying.py:112 gelei/nowplaying.py:234
 msgid "Naar artiest"
 msgstr ""
 
-#: gelei/nowplaying.py:181 gelei/nowplaying.py:348
+#: gelei/nowplaying.py:182 gelei/nowplaying.py:350
 msgid "Herhalen: uit"
 msgstr ""
 
-#: gelei/nowplaying.py:209
+#: gelei/nowplaying.py:211
 msgid "Volgende in de wachtrij"
 msgstr ""
 
-#: gelei/nowplaying.py:212
+#: gelei/nowplaying.py:214
 msgid "Alles tonen"
 msgstr ""
 
-#: gelei/nowplaying.py:226
+#: gelei/nowplaying.py:228
 msgid "Over dit nummer"
 msgstr ""
 
-#: gelei/nowplaying.py:227 gelei/nowplaying.py:445
+#: gelei/nowplaying.py:229 gelei/nowplaying.py:447
 msgid "Over het album"
 msgstr ""
 
-#: gelei/nowplaying.py:228
+#: gelei/nowplaying.py:230
 msgid "Over de artiest"
 msgstr ""
 
-#: gelei/nowplaying.py:239
+#: gelei/nowplaying.py:241
 msgid "Achtergrondinformatie van Wikipedia staat uit (hoofdmenu)."
 msgstr ""
 
-#: gelei/nowplaying.py:348
+#: gelei/nowplaying.py:350
 msgid "Herhalen: alles"
 msgstr ""
 
-#: gelei/nowplaying.py:348
+#: gelei/nowplaying.py:350
 msgid "Herhalen: dit nummer"
 msgstr ""
 
-#: gelei/nowplaying.py:368
+#: gelei/nowplaying.py:370
 msgid "Minder tonen"
 msgstr ""
 
-#: gelei/nowplaying.py:368
+#: gelei/nowplaying.py:370
 #, python-brace-format
 msgid "Alles tonen ({n})"
 msgstr ""
 
-#: gelei/nowplaying.py:439
+#: gelei/nowplaying.py:441
 #, python-brace-format
 msgid "Over “{name}”"
 msgstr ""
 
-#: gelei/nowplaying.py:444
+#: gelei/nowplaying.py:446
 #, python-brace-format
 msgid "Over {album}"
 msgstr ""
 
-#: gelei/nowplaying.py:452 gelei/nowplaying.py:457
+#: gelei/nowplaying.py:454 gelei/nowplaying.py:459
 #, python-brace-format
 msgid "Over {artist}"
 msgstr ""
 
-#: gelei/player.py:127 gelei/player.py:505
+#: gelei/player.py:130 gelei/player.py:509
 msgid "Pauzeren (spatie)"
 msgstr ""
 
-#: gelei/player.py:133
+#: gelei/player.py:136
 msgid "10 seconden terug (←)"
 msgstr ""
 
-#: gelei/player.py:137
+#: gelei/player.py:140
 msgid "30 seconden vooruit (→)"
 msgstr ""
 
-#: gelei/player.py:169
+#: gelei/player.py:172
 msgid "Metadata en kwaliteit (I)"
 msgstr ""
 
-#: gelei/player.py:175
+#: gelei/player.py:178
 msgid "Audiospoor"
 msgstr ""
 
-#: gelei/player.py:196
+#: gelei/player.py:199
 msgid "Volledig scherm (F)"
 msgstr ""
 
-#: gelei/player.py:215
+#: gelei/player.py:218
 msgid "Afspelen mislukt"
 msgstr ""
 
-#: gelei/player.py:271
+#: gelei/player.py:274
 msgid "Dit item heeft geen afspeelbare bron."
 msgstr ""
 
-#: gelei/player.py:299
+#: gelei/player.py:302
 msgid "De server kan dit item niet naar dit apparaat streamen."
 msgstr ""
 
-#: gelei/player.py:458
+#: gelei/player.py:462
 msgid ""
 "Het afspelen stopte onverwacht. De server kon de video mogelijk niet leveren."
 msgstr ""
 
-#: gelei/player.py:483
+#: gelei/player.py:487
 #, python-brace-format
 msgid "Volgende aflevering: {name}"
 msgstr ""
 
-#: gelei/player.py:497
+#: gelei/player.py:501
 msgid ""
 "Er is geen H.264-decoder geïnstalleerd, dus video die de server transcodeert "
 "kan niet worden afgespeeld."
 msgstr ""
 
-#: gelei/player.py:505
+#: gelei/player.py:509
 msgid "Afspelen (spatie)"
 msgstr ""
 
-#: gelei/player.py:530
+#: gelei/player.py:536
 msgid "Video wordt afgespeeld"
 msgstr ""
 
-#: gelei/player.py:594
+#: gelei/player.py:600
 #, python-brace-format
 msgid "Spoor {index}"
 msgstr ""
 
-#: gelei/player.py:599
+#: gelei/player.py:605
 msgid "Geluid eerder ([)"
 msgstr ""
 
-#: gelei/player.py:600
+#: gelei/player.py:606
 msgid "Geluid later (])"
 msgstr ""
 
-#: gelei/player.py:602
+#: gelei/player.py:608
 #, python-brace-format
 msgid "Synchronisatie herstellen ({delay} ms)"
 msgstr ""
 
-#: gelei/player.py:604
+#: gelei/player.py:610
 msgid "Synchronisatie"
-msgstr ""
-
-#: gelei/player.py:615
-#, python-brace-format
-msgid "Ondertitel {index}"
 msgstr ""
 
 #: gelei/player.py:621
 #, python-brace-format
+msgid "Ondertitel {index}"
+msgstr ""
+
+#: gelei/player.py:627
+#, python-brace-format
 msgid "{language} · online ({provider})"
 msgstr ""
 
-#: gelei/player.py:628
+#: gelei/player.py:634
 msgid "Online zoeken…"
 msgstr ""
 
-#: gelei/player.py:632
+#: gelei/player.py:638
 msgid "Eerder tonen (G)"
 msgstr ""
 
-#: gelei/player.py:633
+#: gelei/player.py:639
 msgid "Later tonen (H)"
 msgstr ""
 
-#: gelei/player.py:635
+#: gelei/player.py:641
 #, python-brace-format
 msgid "Timing herstellen ({offset:+.1f} s)"
 msgstr ""
 
-#: gelei/player.py:637
+#: gelei/player.py:643
 msgid "Timing"
 msgstr ""
 
-#: gelei/player.py:712
+#: gelei/player.py:718
 msgid "Deze ondertitel kon niet gelezen worden"
 msgstr ""
 
-#: gelei/player.py:716
+#: gelei/player.py:722
 #, python-brace-format
 msgid "Ondertitels laden mislukt: {error}"
 msgstr ""
 
-#: gelei/player.py:764
+#: gelei/player.py:771 gelei/player.py:797
 #, python-brace-format
 msgid "Ondertitels aangezet: {language}"
 msgstr ""
 
-#: gelei/player.py:814
+#: gelei/player.py:841
 #, python-brace-format
 msgid "Ondertitels toegevoegd: {language}"
 msgstr ""
 
-#: gelei/player.py:818
+#: gelei/player.py:845
 msgid "Andere kiezen"
 msgstr ""
 
-#: gelei/player.py:826
+#: gelei/player.py:857
 #, python-brace-format
 msgid "Ondertitels downloaden mislukt: {error}"
 msgstr ""
 
-#: gelei/player.py:853
+#: gelei/player.py:884
 msgid "Geluid loopt gelijk met beeld"
 msgstr ""
 
-#: gelei/player.py:854
+#: gelei/player.py:885
 #, python-brace-format
 msgid "Geluid {ms} ms later"
 msgstr ""
 
-#: gelei/player.py:854
+#: gelei/player.py:885
 #, python-brace-format
 msgid "Geluid {ms} ms eerder"
 msgstr ""
 
-#: gelei/player.py:874
+#: gelei/player.py:905
 msgid "Ondertiteltiming hersteld"
 msgstr ""
 
-#: gelei/player.py:875
+#: gelei/player.py:906
 #, python-brace-format
 msgid "Ondertitels {seconds} s later"
 msgstr ""
 
-#: gelei/player.py:875
+#: gelei/player.py:906
 #, python-brace-format
 msgid "Ondertitels {seconds} s eerder"
 msgstr ""
 
-#: gelei/player.py:937
+#: gelei/player.py:968
 msgid "Geluid uit"
 msgstr ""
 
-#: gelei/player.py:937
+#: gelei/player.py:968
 msgid "Geluid aan"
 msgstr ""
 
@@ -1928,7 +1928,7 @@ msgstr ""
 msgid "Kan OpenSubtitles.com niet bereiken."
 msgstr ""
 
-#: gelei/preferences.py:330 gelei/preferences.py:373
+#: gelei/preferences.py:330 gelei/preferences.py:377
 #, python-brace-format
 msgid "Ingelogd als {name}"
 msgstr ""
@@ -1957,24 +1957,24 @@ msgstr ""
 msgid "Informatie wordt anoniem en met beperkingen opgehaald"
 msgstr ""
 
-#: gelei/preferences.py:361
+#: gelei/preferences.py:365
 msgid "Gelei: Wikimedia-toegangstoken"
 msgstr ""
 
-#: gelei/preferences.py:374
+#: gelei/preferences.py:378
 #, python-brace-format
 msgid "Ingelogd als {name} (token in config.json; geen sleutelbos gevonden)"
 msgstr ""
 
-#: gelei/preferences.py:380
+#: gelei/preferences.py:384
 msgid "Kan Wikimedia niet bereiken."
 msgstr ""
 
-#: gelei/preferences.py:398
+#: gelei/preferences.py:402
 msgid "Contactgegevens opgeslagen"
 msgstr ""
 
-#: gelei/preferences.py:398
+#: gelei/preferences.py:402
 msgid "Contactgegevens verwijderd"
 msgstr ""
 
@@ -2058,61 +2058,67 @@ msgstr ""
 msgid "Eerst een gratis API-sleutel instellen"
 msgstr ""
 
-#: gelei/subtitles.py:70 gelei/webinfo.py:71
+#: gelei/subtitles.py:60
+msgid ""
+"OpenSubtitles.org geeft deze ondertitel niet meer vrij. Met een gratis API-"
+"sleutel van OpenSubtitles.com (Voorkeuren → Afspelen) lukt downloaden wel."
+msgstr ""
+
+#: gelei/subtitles.py:78 gelei/webinfo.py:71
 msgid "Nederlands"
 msgstr ""
 
-#: gelei/subtitles.py:71 gelei/webinfo.py:71
+#: gelei/subtitles.py:79 gelei/webinfo.py:71
 msgid "Engels"
 msgstr ""
 
-#: gelei/subtitles.py:72
+#: gelei/subtitles.py:80
 msgid "Duits"
 msgstr ""
 
-#: gelei/subtitles.py:73
+#: gelei/subtitles.py:81
 msgid "Frans"
 msgstr ""
 
-#: gelei/subtitles.py:74
+#: gelei/subtitles.py:82
 msgid "Spaans"
 msgstr ""
 
-#: gelei/subtitles.py:435
+#: gelei/subtitles.py:461
 msgid "Je dagelijkse downloads bij OpenSubtitles.com zijn op."
 msgstr ""
 
-#: gelei/subtitles.py:437
+#: gelei/subtitles.py:463
 msgid ""
 "Je dagelijkse downloads bij OpenSubtitles.com zijn op; log in voor meer."
 msgstr ""
 
-#: gelei/subtitles.py:442
+#: gelei/subtitles.py:468
 msgid "OpenSubtitles.com gaf geen downloadlink."
 msgstr ""
 
-#: gelei/subtitles.py:584
+#: gelei/subtitles.py:615
 #, python-brace-format
 msgid "{downloads}× gedownload"
 msgstr ""
 
-#: gelei/subtitles.py:588
+#: gelei/subtitles.py:619
 msgid "voor doven en slechthorenden"
 msgstr ""
 
-#: gelei/subtitles.py:590
+#: gelei/subtitles.py:621
 msgid "API-sleutel nodig"
 msgstr ""
 
-#: gelei/subtitles.py:594
+#: gelei/subtitles.py:625
 msgid "Past precies"
 msgstr ""
 
-#: gelei/subtitles.py:594
+#: gelei/subtitles.py:625
 msgid "Zelfde release"
 msgstr ""
 
-#: gelei/subtitles.py:594
+#: gelei/subtitles.py:625
 msgid "Zelfde bron"
 msgstr ""
 
@@ -2221,7 +2227,7 @@ msgstr ""
 msgid "Te veel verzoeken, opnieuw over {retry_after} s"
 msgstr ""
 
-#: gelei/webinfo.py:197 gelei/webinfo.py:200 gelei/webinfo.py:203
+#: gelei/webinfo.py:198 gelei/webinfo.py:201 gelei/webinfo.py:204
 msgid "Wikimedia accepteert dit token niet."
 msgstr ""
 
