@@ -1,43 +1,154 @@
+/* ------------------------------------------------------------- Animaties */
+
+@keyframes pop-bounce {
+  0% { transform: scale(1); }
+  38% { transform: scale(1.24); }
+  72% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake-x {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(3px); }
+}
+
+.pop-pulse {
+  animation: pop-bounce 320ms cubic-bezier(0.22, 1.0, 0.36, 1.0);
+}
+
+.shake {
+  animation: shake-x 380ms ease-out;
+}
+
+/* ----------------------------------------------------- Kaarten & rasters */
+
 .card-button {
   padding: 6px;
-  border-radius: 14px;
-  transition: background 200ms ease-out;
+  border-radius: 15px;
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.0),
+              background 200ms ease-out,
+              box-shadow 220ms ease-out;
 }
 
 .card-button:hover {
+  transform: translateY(-4px);
   background-image: linear-gradient(to bottom,
       alpha(var(--accent-bg-color), 0.16),
-      alpha(var(--accent-bg-color), 0.03));
+      alpha(var(--accent-bg-color), 0.04));
+  box-shadow: inset 0 0 0 1px alpha(var(--accent-bg-color), 0.22);
 }
 
 .card-button:active {
+  transform: translateY(-1px) scale(0.98);
   background-image: linear-gradient(to bottom,
       alpha(var(--accent-bg-color), 0.26),
-      alpha(var(--accent-bg-color), 0.08));
+      alpha(var(--accent-bg-color), 0.09));
+}
+
+.card-thumb {
+  border-radius: 11px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  transition: box-shadow 220ms cubic-bezier(0.2, 0.9, 0.3, 1.0);
+}
+
+.card-thumb.card-thumb-circle {
+  border-radius: 999px;
+}
+
+.card-button:hover .card-thumb,
+.library-grid > child:hover .card-thumb {
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
 }
 
 .card-title {
   font-weight: 600;
 }
 
-.badge {
+/* Afspelen-badge die opkomt bij zweven over direct-afspeelbare kaarten en afleveringen */
+
+.play-overlay {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 999px;
+  background-color: rgba(16, 14, 26, 0.72);
+  color: white;
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: scale(0.76);
+  transition: opacity 200ms ease-out,
+              transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1.0),
+              background-color 180ms ease;
+}
+
+.play-overlay.play-overlay-sm {
+  min-width: 38px;
+  min-height: 38px;
+}
+
+.card-button:hover .play-overlay,
+.episode-row:hover .play-overlay {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.card-button:active .play-overlay,
+.episode-row:active .play-overlay {
+  transform: scale(0.92);
   background-color: var(--accent-bg-color);
+}
+
+.badge {
+  background-image: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent-bg-color) 82%, white),
+      var(--accent-bg-color));
   color: var(--accent-fg-color);
   border-radius: 999px;
   padding: 4px;
   margin: 6px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .count-badge {
-  font-weight: 700;
-  font-size: 0.85em;
+  font-weight: 800;
+  font-size: 0.82em;
+  font-feature-settings: "tnum";
   padding: 2px 8px;
 }
 
 .section-title {
-  font-size: 1.25em;
+  font-size: 1.28em;
   font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+button.shelf-nav {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  opacity: 0.78;
+  background-color: alpha(var(--window-fg-color), 0.07);
+  transition: background-color 180ms ease,
+              transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.0),
+              opacity 180ms ease;
+}
+
+button.shelf-nav:hover {
+  opacity: 1;
+  background-color: alpha(var(--window-fg-color), 0.16);
+  transform: scale(1.06);
+}
+
+button.shelf-nav:active {
+  transform: scale(0.93);
+}
+
+button.shelf-nav:disabled {
+  opacity: 0.24;
+  background-color: transparent;
 }
 
 .library-grid {
@@ -46,20 +157,29 @@
 }
 
 .library-grid > child {
-  border-radius: 14px;
+  border-radius: 15px;
   padding: 6px;
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1.0),
+              background-color 200ms ease-out,
+              box-shadow 220ms ease-out;
+}
+
+.library-grid > child:hover {
+  transform: translateY(-3px);
+  background-color: alpha(var(--accent-bg-color), 0.10);
 }
 
 /* Geselecteerde poster (het overzicht bovenaan toont deze) */
 .library-grid > child:selected {
-  background-color: alpha(var(--accent-bg-color), 0.22);
-  box-shadow: inset 0 0 0 2px alpha(var(--accent-bg-color), 0.75);
+  background-color: alpha(var(--accent-bg-color), 0.20);
+  box-shadow: inset 0 0 0 2px alpha(var(--accent-bg-color), 0.85),
+              0 6px 20px alpha(var(--accent-bg-color), 0.18);
 }
 
 .preview-title {
-  font-size: 2.3em;
+  font-size: 2.35em;
   font-weight: 900;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .banner-fade {
@@ -76,15 +196,39 @@
   margin-left: -6px;
 }
 
-/* Speler */
+/* ------------------------------------------------------------- Inloggen */
+
+.login-page {
+  background-image: radial-gradient(ellipse at 50% 18%,
+      alpha(#9e52e8, 0.16) 0%,
+      alpha(#19a5ec, 0.08) 42%,
+      transparent 72%);
+}
+
+.login-error {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background-color: alpha(var(--error-bg-color), 0.14);
+  border: 1px solid alpha(var(--error-bg-color), 0.30);
+}
+
+button.login-button {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+/* ----------------------------------------------------------- Videospeler */
 
 .player {
   background-color: black;
 }
 
 .player-top {
-  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0));
-  padding-bottom: 32px;
+  background-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.78) 0%,
+      rgba(0, 0, 0, 0.36) 58%,
+      rgba(0, 0, 0, 0) 100%);
+  padding-bottom: 36px;
 }
 
 .player-top headerbar {
@@ -94,26 +238,88 @@
 }
 
 .player-bottom {
-  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+  background-image: linear-gradient(to top,
+      rgba(0, 0, 0, 0.86) 0%,
+      rgba(0, 0, 0, 0.44) 56%,
+      rgba(0, 0, 0, 0) 100%);
   color: white;
-  padding: 48px 18px 12px 18px;
+  padding: 52px 20px 14px 20px;
 }
 
 .player-bottom button,
 .player-top button {
   color: white;
+  transition: background-color 160ms ease,
+              transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.0);
+}
+
+.player-bottom button:hover,
+.player-top button:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.player-bottom button:active,
+.player-top button:active {
+  transform: scale(0.92);
+}
+
+scale.player-scale trough {
+  min-height: 5px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+scale.player-scale highlight {
+  border-radius: 999px;
+  background-color: var(--accent-bg-color);
+  box-shadow: 0 0 10px alpha(var(--accent-bg-color), 0.55);
+}
+
+scale.player-scale slider {
+  min-width: 14px;
+  min-height: 14px;
+  transition: transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.0),
+              box-shadow 160ms ease;
+}
+
+scale.player-scale:hover slider {
+  transform: scale(1.22);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.45);
+}
+
+.player-osd {
+  min-width: 78px;
+  min-height: 78px;
+  padding: 14px 20px;
+  border-radius: 999px;
+  background-color: rgba(14, 14, 22, 0.76);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.52);
+  transform: scale(1);
+  transition: transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1.0);
+}
+
+.player-osd.osd-out {
+  transform: scale(1.12);
+}
+
+.player-osd-label {
+  font-weight: 800;
+  font-size: 0.92em;
+  font-feature-settings: "tnum";
 }
 
 .player-error {
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgba(0, 0, 0, 0.65);
   color: white;
 }
 
-/* Muziek */
+/* --------------------------------------------------------------- Muziek */
 
 .music-bar {
-  padding: 6px 12px;
-  box-shadow: inset 0 1px alpha(currentColor, 0.08);
+  padding: 7px 14px;
+  box-shadow: inset 0 1px alpha(var(--window-fg-color), 0.10);
 }
 
 .blur-bin.bar-blur {
@@ -125,12 +331,20 @@
 }
 
 .quality-tag {
-  font-size: 0.75em;
+  font-size: 0.74em;
   font-weight: 800;
-  padding: 1px 7px;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
   border-radius: 999px;
   color: var(--accent-color);
   background-color: alpha(var(--accent-bg-color), 0.18);
+  border: 1px solid alpha(var(--accent-bg-color), 0.24);
+}
+
+.quality-tag.hi-res-tag {
+  color: #e5a50a;
+  background-color: alpha(#e5a50a, 0.16);
+  border-color: alpha(#e5a50a, 0.34);
 }
 
 .quality-label {
@@ -139,7 +353,7 @@
 }
 
 .album-cover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
   border-radius: 12px;
 }
 
@@ -167,27 +381,39 @@ toolbarview.blur-page > .top-bar headerbar {
   box-shadow: none;
 }
 
-/* Muziekomgeving */
+/* --------------------------------------------------------- Muziekomgeving */
 
 .music-hero-title {
-  font-size: 2.6em;
+  font-size: 2.65em;
   font-weight: 900;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .artist-avatar {
   border-radius: 999px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.36);
 }
 
 .album-flow > flowboxchild,
 .track-grid > flowboxchild {
   padding: 0;
-  border-radius: 10px;
+  border-radius: 12px;
+  transition: background-color 180ms ease-out,
+              transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.0);
 }
 
 .track-grid > flowboxchild:hover {
-  background-color: alpha(currentColor, 0.07);
+  background-color: alpha(currentColor, 0.08);
+  transform: translateX(3px);
+}
+
+.track-row,
+.episode-row {
+  transition: background-color 180ms ease-out;
+}
+
+.track-row.track-playing {
+  background-color: alpha(var(--accent-bg-color), 0.10);
 }
 
 .inline-link {
@@ -196,11 +422,20 @@ toolbarview.blur-page > .top-bar headerbar {
   min-height: 0;
 }
 
-/* Speelt nu-paneel */
+/* ----------------------------------------------------- Speelt nu-paneel */
 
 .cover-button {
   padding: 0;
-  border-radius: 12px;
+  border-radius: 14px;
+  transition: transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1.0);
+}
+
+.cover-button:hover {
+  transform: scale(1.018);
+}
+
+.cover-button:active {
+  transform: scale(0.985);
 }
 
 button.np-play {
@@ -218,15 +453,35 @@ togglebutton.flat.circular:checked {
   background-color: alpha(var(--accent-bg-color), 0.16);
 }
 
+togglebutton.fav-toggle:checked {
+  color: #f5c211;
+  background-color: alpha(#f5c211, 0.18);
+  border-color: alpha(#f5c211, 0.35);
+}
+
+togglebutton.played-toggle:checked {
+  color: var(--accent-color);
+  background-color: alpha(var(--accent-bg-color), 0.18);
+  border-color: alpha(var(--accent-bg-color), 0.35);
+}
+
 scale.np-scale {
   padding-top: 6px;
   padding-bottom: 2px;
 }
 
-/* Wikipedia-kaarten */
+scale.np-scale slider {
+  transition: transform 160ms cubic-bezier(0.2, 0.9, 0.3, 1.0);
+}
+
+scale.np-scale:hover slider {
+  transform: scale(1.18);
+}
+
+/* ----------------------------------------------------- Wikipedia-kaarten */
 
 .wiki-text {
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .wiki-section-title {
@@ -239,91 +494,160 @@ scale.np-scale {
   margin-left: -8px;
 }
 
+.wiki-chevron {
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.0);
+}
+
+.wiki-chevron.expanded {
+  transform: rotate(180deg);
+}
+
 .wiki-source {
   font-size: 0.9em;
 }
 
-
-/* Kleurverloop op de hoofdknoppen */
+/* ------------------------------------------ Hoofdknoppen & glaseffect */
 
 button.pill.suggested-action,
 button.circular.suggested-action {
   background-image: linear-gradient(135deg,
-      color-mix(in srgb, var(--accent-bg-color) 78%, white),
-      var(--accent-bg-color) 55%,
-      color-mix(in srgb, var(--accent-bg-color) 75%, black));
-  box-shadow: 0 3px 12px alpha(var(--accent-bg-color), 0.35);
+      color-mix(in srgb, var(--accent-bg-color) 76%, white),
+      var(--accent-bg-color) 52%,
+      color-mix(in srgb, var(--accent-bg-color) 72%, black));
+  box-shadow: 0 4px 14px alpha(var(--accent-bg-color), 0.36),
+              inset 0 1px 0 rgba(255, 255, 255, 0.26);
+  transition: transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.0),
+              box-shadow 200ms ease-out,
+              filter 180ms ease;
 }
 
 button.pill.suggested-action:hover,
 button.circular.suggested-action:hover {
-  box-shadow: 0 4px 18px alpha(var(--accent-bg-color), 0.5);
+  transform: translateY(-1px) scale(1.025);
+  box-shadow: 0 7px 22px alpha(var(--accent-bg-color), 0.52),
+              inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  filter: brightness(1.05);
+}
+
+button.pill.suggested-action:active,
+button.circular.suggested-action:active {
+  transform: translateY(0) scale(0.96);
+  box-shadow: 0 2px 8px alpha(var(--accent-bg-color), 0.32);
 }
 
 /* 'Glas': halfdoorzichtige knoppen en kaarten op wazige achtergronden */
 
-button.glass {
-  background-color: alpha(var(--window-fg-color), 0.12);
+button.glass,
+togglebutton.glass,
+menubutton.glass > togglebutton {
+  background-color: alpha(var(--window-fg-color), 0.11);
+  border: 1px solid alpha(var(--window-fg-color), 0.12);
+  box-shadow: inset 0 1px 0 alpha(white, 0.08);
+  transition: background-color 180ms ease,
+              border-color 180ms ease,
+              transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.0);
 }
 
-button.glass:hover {
-  background-color: alpha(var(--window-fg-color), 0.2);
+button.glass:hover,
+togglebutton.glass:hover,
+menubutton.glass > togglebutton:hover {
+  background-color: alpha(var(--window-fg-color), 0.19);
+  border-color: alpha(var(--window-fg-color), 0.22);
+  transform: translateY(-1px) scale(1.03);
+}
+
+button.glass:active,
+togglebutton.glass:active,
+menubutton.glass > togglebutton:active {
+  transform: translateY(0) scale(0.95);
 }
 
 .blur-bin .wiki-card,
 .blur-bin .facts-card,
 .blur-bin .boxed-list {
-  background-color: alpha(var(--card-bg-color), 0.62);
+  background-color: alpha(var(--card-bg-color), 0.64);
+  border: 1px solid alpha(var(--window-fg-color), 0.08);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
 }
 
-/* Banners en uitgelicht */
+/* ------------------------------------------------- Banners en uitgelicht */
 
 .banner {
   color: var(--window-bg-color);
 }
 
 .hero-title {
-  font-size: 3em;
+  font-size: 3.1em;
   font-weight: 900;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.028em;
 }
 
 .hero-title.hero-title-small {
-  font-size: 2em;
+  font-size: 2.05em;
 }
 
 .hero-overview {
   font-size: 1.05em;
-  opacity: 0.85;
+  line-height: 1.45;
+  opacity: 0.88;
 }
 
 button.hero-arrow {
-  opacity: 0.55;
-  transition: opacity 200ms;
+  opacity: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: opacity 220ms ease-out,
+              transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1.0),
+              background-color 180ms ease;
 }
 
-button.hero-arrow:hover {
+button.hero-arrow.hero-arrow-prev {
+  transform: translateX(-8px);
+}
+
+button.hero-arrow.hero-arrow-next {
+  transform: translateX(8px);
+}
+
+.hero.hero-hovered button.hero-arrow {
+  opacity: 0.78;
+  transform: translateX(0);
+}
+
+.hero.hero-hovered button.hero-arrow:hover {
   opacity: 1;
+  transform: scale(1.08);
+}
+
+.hero.hero-hovered button.hero-arrow:active {
+  transform: scale(0.94);
 }
 
 .meta-chip {
-  font-size: 0.85em;
+  font-size: 0.84em;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
-  background-color: alpha(currentColor, 0.1);
+  background-color: alpha(currentColor, 0.10);
+  border: 1px solid alpha(currentColor, 0.10);
 }
 
 .meta-chip.accent-chip {
   color: var(--accent-fg-color);
-  background-image: linear-gradient(135deg, var(--accent-bg-color),
-      color-mix(in srgb, var(--accent-bg-color) 70%, black));
-  letter-spacing: 0.04em;
+  background-image: linear-gradient(135deg,
+      color-mix(in srgb, var(--accent-bg-color) 82%, white),
+      var(--accent-bg-color) 55%,
+      color-mix(in srgb, var(--accent-bg-color) 72%, black));
+  border-color: transparent;
+  box-shadow: 0 2px 8px alpha(var(--accent-bg-color), 0.32),
+              inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  letter-spacing: 0.05em;
 }
 
 .meta-chip.rating-chip {
   color: #e5a50a;
   background-color: alpha(#e5a50a, 0.16);
+  border-color: alpha(#e5a50a, 0.30);
+  font-feature-settings: "tnum";
 }
 
 .chip-flow,
@@ -333,50 +657,58 @@ button.hero-arrow:hover {
 }
 
 .detail-title {
-  font-size: 2.6em;
+  font-size: 2.7em;
   font-weight: 900;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .tagline {
   font-size: 1.15em;
   font-weight: 700;
   font-style: italic;
-  opacity: 0.85;
+  opacity: 0.86;
 }
 
 .overview-text {
   font-size: 1.05em;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .facts-card {
-  padding: 16px 18px;
+  padding: 18px 20px;
 }
 
 .poster-shadow {
   border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
 }
 
 .blur-bin.page-blur {
   color: var(--window-bg-color);
 }
 
-/* Songtekst */
+/* ------------------------------------------------------------ Songtekst */
 
 .lyric-line {
   font-size: 1.55em;
   font-weight: 800;
-  letter-spacing: -0.01em;
-  padding: 6px 10px;
-  border-radius: 10px;
-  opacity: 0.4;
-  transition: opacity 250ms ease-out;
+  letter-spacing: -0.015em;
+  padding: 7px 11px;
+  border-radius: 11px;
+  opacity: 0.38;
+  transform-origin: left center;
+  transition: opacity 280ms ease-out,
+              transform 300ms cubic-bezier(0.2, 0.9, 0.3, 1.0),
+              background-color 180ms ease;
 }
 
 button.lyric-line {
   min-height: 0;
+}
+
+button.lyric-line:hover {
+  opacity: 0.88;
+  background-color: alpha(currentColor, 0.08);
 }
 
 button.lyric-line label {
@@ -389,6 +721,7 @@ button.lyric-line label {
 
 .lyric-line.lyric-active {
   opacity: 1;
+  transform: scale(1.035);
 }
 
 .lyric-line.lyric-plain {
@@ -406,13 +739,15 @@ button.lyric-line label {
   padding: 8px 10px;
   border-radius: 14px;
   background-color: alpha(currentColor, 0.07);
+  border: 1px solid alpha(currentColor, 0.10);
 }
 
-/* Ondertitels zoeken */
+/* ------------------------------------------------- Ondertitels & status */
 
 .quality-tag.match-exact {
   color: var(--success-fg-color);
   background-color: var(--success-bg-color);
+  border-color: transparent;
 }
 
 /* Ondertitels die Gelei zelf tekent */
@@ -420,17 +755,20 @@ button.lyric-line label {
 .subtitle-overlay {
   color: white;
   font-weight: 600;
-  text-shadow: 0 0 3px black, 0 1px 3px black, 0 0 10px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 0 3px black, 0 1px 3px black, 0 0 10px rgba(0, 0, 0, 0.72);
 }
 
 .quality-tag.ai-tag {
   color: var(--warning-color);
   background-color: alpha(var(--warning-bg-color), 0.18);
+  border-color: alpha(var(--warning-bg-color), 0.30);
 }
 
 .subtitle-status {
-  padding: 6px 12px;
+  padding: 7px 14px;
   border-radius: 999px;
-  background-color: rgba(0, 0, 0, 0.65);
+  background-color: rgba(14, 14, 22, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
   color: white;
 }

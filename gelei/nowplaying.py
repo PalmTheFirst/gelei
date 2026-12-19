@@ -9,7 +9,7 @@ from .lyricsview import LyricsView
 from .mediainfo import audio_quality_tag, info_view, music_sections, streams_of
 from .music import quality_text
 from .utils import describe_error, format_time, run_async, ticks_to_seconds
-from .widgets import Banner, BlurBin, CoverArt, Thumbnail, scroll_passthrough, set_item_image
+from .widgets import Banner, BlurBin, CoverArt, Thumbnail, pulse_pop, scroll_passthrough, set_item_image
 from .wikicard import WikiCard, web_info_enabled
 
 QUEUE_PREVIEW = 5
@@ -67,7 +67,7 @@ class NowPlayingPanel(Gtk.Box):
         toolbar = Adw.ToolbarView()
         toolbar.add_css_class("blur-page")
         header = Adw.HeaderBar()
-        self.pages = Adw.ViewStack(vexpand=True)
+        self.pages = Adw.ViewStack(vexpand=True, enable_transitions=True, transition_duration=240)
         switcher = Adw.InlineViewSwitcher(stack=self.pages, display_mode=Adw.InlineViewSwitcherDisplayMode.LABELS)
         switcher.add_css_class("round")
         switcher.add_css_class("flat")
@@ -129,6 +129,7 @@ class NowPlayingPanel(Gtk.Box):
                                     tooltip_text=_("Favoriet"))
         self.fav.add_css_class("flat")
         self.fav.add_css_class("circular")
+        self.fav.add_css_class("fav-toggle")
         self._fav_handler = self.fav.connect("toggled", self._on_fav)
         title_row.append(self.fav)
         content.append(title_row)
@@ -229,8 +230,13 @@ class NowPlayingPanel(Gtk.Box):
         self.album_card = WikiCard(_("Over het album"))
         self.artist_card = WikiCard(_("Over de artiest"))
         self.artist_banner = Banner(150)
-        self.artist_banner.set_visible(False)
-        self.artist_card.header.append(self.artist_banner)
+        self.artist_banner_revealer = Gtk.Revealer(
+            child=self.artist_banner,
+            transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN,
+            transition_duration=300,
+            reveal_child=False,
+        )
+        self.artist_card.header.append(self.artist_banner_revealer)
         artist_open = Gtk.Button(label=_("Naar artiest"), halign=Gtk.Align.START)
         artist_open.add_css_class("flat")
         artist_open.connect("clicked", lambda *_: self._open_artist())
@@ -251,6 +257,7 @@ class NowPlayingPanel(Gtk.Box):
         player.connect("modes-changed", lambda *_: self._update_modes())
         player.connect("volume-changed", self._on_volume_changed)
         self._update_modes()
+        self.cover.set_playing(player.playing)
         GLib.timeout_add(500, self._tick)
 
     def _lyrics_page(self):
@@ -337,6 +344,10 @@ class NowPlayingPanel(Gtk.Box):
         tag = audio_quality_tag((streams_of(src, "Audio") or [None])[0])
         self.tag.set_label(tag or "")
         self.tag.set_visible(bool(tag))
+        if tag == _("Hi-Res"):
+            self.tag.add_css_class("hi-res-tag")
+        else:
+            self.tag.remove_css_class("hi-res-tag")
         if self.info_button.get_active():
             self._fill_info()
 
@@ -379,6 +390,7 @@ class NowPlayingPanel(Gtk.Box):
         icon = "media-playback-pause-symbolic" if playing else "media-playback-start-symbolic"
         self.play.set_icon_name(icon)
         self.mini_play.set_icon_name(icon)
+        self.cover.set_playing(playing)
 
     def _fill_info(self):
         sections = music_sections(self.player.current, self.player.source, self.player.method)
@@ -389,6 +401,7 @@ class NowPlayingPanel(Gtk.Box):
         if not track:
             return
         active = button.get_active()
+        pulse_pop(button)
         button.set_icon_name("starred-symbolic" if active else "non-starred-symbolic")
         track.setdefault("UserData", {})["IsFavorite"] = active
         run_async(self.win.client.set_favorite, track["Id"], active,
@@ -432,7 +445,7 @@ class NowPlayingPanel(Gtk.Box):
         enabled = web_info_enabled(self.win)
         self.web_note.set_visible(not enabled)
         artist_name, artist_id = webinfo.for_track(track)
-        self.artist_banner.set_visible(False)
+        self.artist_banner_revealer.set_reveal_child(False)
         if not enabled:
             for card in (self.track_card, self.album_card, self.artist_card):
                 card.clear()
@@ -488,7 +501,7 @@ class NowPlayingPanel(Gtk.Box):
             url = client.image_url(artist["Id"], "Primary", artist["ImageTags"]["Primary"], 760, 760)
         if url:
             self.artist_banner.set_url(url)
-            self.artist_banner.set_visible(True)
+            self.artist_banner_revealer.set_reveal_child(True)
 
     # ------------------------------------------------------------ navigatie
 

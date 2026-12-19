@@ -78,13 +78,21 @@ class LibraryView(Gtk.Box):
         # Films, series en collecties: één klik toont een overzicht bovenaan, dubbelklik (of Enter)
         # opent het item. Elders (muziek, mappen) opent één klik direct.
         self.preview = None
+        self.preview_revealer = None
+        self.backdrop_url = None
+        self._on_backdrop = None
         self._compact = False
         self._root_handlers = []
         if self.include_types in PREVIEW_TYPES:
             from .hero import SelectionPreview
 
             self.preview = SelectionPreview(win)
-            self.preview.set_visible(False)
+            self.preview_revealer = Gtk.Revealer(
+                child=self.preview,
+                transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN,
+                transition_duration=300,
+                reveal_child=False,
+            )
             self.selection = Gtk.SingleSelection(model=self.model, autoselect=True)
             self.selection.connect("notify::selected-item", self._on_selected)
         else:
@@ -98,24 +106,40 @@ class LibraryView(Gtk.Box):
                                            vexpand=True)
         self.scrolled.connect("edge-reached", self._on_edge)
 
-        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, vexpand=True)
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=260,
+                               vexpand=True)
         self.stack.add_named(loading_view(), "loading")
         self.stack.add_named(self.scrolled, "content")
         self.status = Adw.StatusPage(icon_name="folder-symbolic", title=_("Deze bibliotheek is leeg"))
         self.stack.add_named(self.status, "empty")
-        if self.preview is not None:
-            self.append(self.preview)
+        if self.preview_revealer is not None:
+            self.append(self.preview_revealer)
             self.connect("map", lambda *_: self._watch_root())
             self.connect("unmap", lambda *_: self._unwatch_root())
         self.append(self.stack)
         self.reload()
+
+    def set_backdrop_callback(self, callback):
+        self._on_backdrop = callback
 
     # ------------------------------------------------------------- overzicht
 
     def _on_selected(self, selection, _pspec):
         obj = selection.get_selected_item()
         if obj is not None and self.preview is not None:
-            self.preview.show_item(obj.data)
+            item = obj.data
+            self.preview.show_item(item)
+            client = self.win.client
+            tags = item.get("BackdropImageTags") or []
+            if tags:
+                url = client.image_url(item["Id"], "Backdrop", tags[0], 480, None, 0)
+            else:
+                tag = (item.get("ImageTags") or {}).get("Primary")
+                url = client.image_url(item["Id"], "Primary", tag, 300, None) if tag else None
+            if url != self.backdrop_url:
+                self.backdrop_url = url
+                if self._on_backdrop:
+                    self._on_backdrop()
 
     def _watch_root(self):
         root = self.get_root()
@@ -140,8 +164,8 @@ class LibraryView(Gtk.Box):
         return GLib.SOURCE_REMOVE
 
     def _update_preview_visible(self):
-        if self.preview is not None:
-            self.preview.set_visible(not self._compact and self.model.get_n_items() > 0)
+        if self.preview_revealer is not None:
+            self.preview_revealer.set_reveal_child(not self._compact and self.model.get_n_items() > 0)
 
     def _on_setup(self, _factory, list_item):
         card = PosterCard(self.win.client, self.shape)

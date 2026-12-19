@@ -31,7 +31,8 @@ class LyricsView(Gtk.Box):
         self._user_scroll_until = 0
         self._wanted = False
 
-        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, vexpand=True)
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=260,
+                               vexpand=True)
         spinner = Adw.Spinner(width_request=32, height_request=32, halign=Gtk.Align.CENTER,
                               valign=Gtk.Align.CENTER)
         self.stack.add_named(spinner, "loading")

@@ -6,7 +6,8 @@ from .i18n import _, decimal_sep
 from .player import start_ticks_for
 from .utils import (describe_error, ends_at, episode_code, format_runtime, format_time, run_async,
                     ticks_to_seconds)
-from .widgets import BlurBin, Banner, Thumbnail, clear_box, item_image_url, item_titles, loading_view
+from .widgets import (BlurBin, Banner, Thumbnail, clear_box, item_image_url, item_titles, loading_view,
+                      pulse_pop, stagger_reveal)
 from .wikicard import WikiCard, web_info_enabled
 
 
@@ -54,17 +55,24 @@ def _info_label(text, css=None, selectable=False):
 class EpisodeRow(Gtk.ListBoxRow):
     def __init__(self, page, episode):
         super().__init__()
+        self.add_css_class("episode-row")
         self.page = page
         self.episode = episode
         client = page.win.client
 
         box = Gtk.Box(spacing=14, margin_top=8, margin_bottom=8, margin_start=8, margin_end=8)
-        thumb = Thumbnail(192, 108, radius=8)
+        thumb = Thumbnail(192, 108, radius=9)
         thumb.set_url(item_image_url(client, episode, True, 192, 108))
         ud = episode.get("UserData") or {}
         thumb.set_progress((ud.get("PlayedPercentage") or 0) / 100)
-        thumb.set_valign(Gtk.Align.START)
-        box.append(thumb)
+        thumb_overlay = Gtk.Overlay(child=thumb, valign=Gtk.Align.START)
+        thumb_overlay.add_css_class("episode-thumb")
+        play_badge = Gtk.Image(icon_name="media-playback-start-symbolic", pixel_size=18,
+                               halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER, can_target=False)
+        play_badge.add_css_class("play-overlay")
+        play_badge.add_css_class("play-overlay-sm")
+        thumb_overlay.add_overlay(play_badge)
+        box.append(thumb_overlay)
 
         text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, hexpand=True,
                        valign=Gtk.Align.CENTER)
@@ -93,6 +101,7 @@ class EpisodeRow(Gtk.ListBoxRow):
                                        active=bool(ud.get("Played")))
         self.played.add_css_class("flat")
         self.played.add_css_class("circular")
+        self.played.add_css_class("played-toggle")
         self._update_played_tooltip()
         self.played.connect("toggled", self._on_played)
         box.append(self.played)
@@ -104,6 +113,7 @@ class EpisodeRow(Gtk.ListBoxRow):
 
     def _on_played(self, button):
         self._update_played_tooltip()
+        pulse_pop(button)
         active = button.get_active()
         run_async(self.page.win.client.set_played, self.episode["Id"], active,
                   on_error=lambda e: self.page.win.toast(describe_error(e)))
@@ -122,7 +132,7 @@ class DetailPage(Adw.NavigationPage):
         toolbar = Adw.ToolbarView(extend_content_to_top_edge=True)
         toolbar.add_css_class("blur-page")
         toolbar.add_top_bar(Adw.HeaderBar(show_title=False))
-        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=260)
         self.stack.add_named(loading_view(), "loading")
         self.scrolled = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -232,15 +242,21 @@ class DetailPage(Adw.NavigationPage):
 
         body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=24, margin_start=24, margin_end=24,
                        margin_bottom=36, margin_top=16)
+        sections = []
 
         if item.get("Taglines"):
-            body.append(_info_label(item["Taglines"][0], ["tagline"]))
+            w = _info_label(item["Taglines"][0], ["tagline"])
+            body.append(w)
+            sections.append(w)
         if item.get("Overview"):
-            body.append(_info_label(item["Overview"], ["body", "overview-text"], selectable=True))
+            w = _info_label(item["Overview"], ["body", "overview-text"], selectable=True)
+            body.append(w)
+            sections.append(w)
 
         facts = self._facts(item)
         if facts:
             body.append(facts)
+            sections.append(facts)
 
         if web_info_enabled(self.win) and item.get("Type") in ("Movie", "Series", "Episode"):
             what = {"Movie": _("Over deze film"), "Series": _("Over de serie")}.get(
@@ -251,12 +267,16 @@ class DetailPage(Adw.NavigationPage):
             card.load(_film_info, client, item)
 
         if is_series and seasons:
-            body.append(self._seasons_section(seasons, next_up))
+            w = self._seasons_section(seasons, next_up)
+            body.append(w)
+            sections.append(w)
 
         self.content.append(Adw.Clamp(maximum_size=1100, child=body))
         self.stack.set_visible_child_name("content")
         if self._loaded:
             GLib.timeout_add(80, lambda: adj.set_value(scroll) or False)
+        elif sections:
+            stagger_reveal(sections)
         self._loaded = True
 
     # ------------------------------------------------------------- onderdelen
@@ -320,6 +340,7 @@ class DetailPage(Adw.NavigationPage):
                 box.append(play)
                 restart = Gtk.Button(icon_name="view-refresh-symbolic", tooltip_text=_("Vanaf het begin"))
                 restart.add_css_class("circular")
+                restart.add_css_class("glass")
                 restart.set_valign(Gtk.Align.CENTER)
                 restart.connect("clicked", lambda *_: self.win.play(item, from_start=True))
                 box.append(restart)
@@ -331,10 +352,13 @@ class DetailPage(Adw.NavigationPage):
         played = Gtk.ToggleButton(icon_name="object-select-symbolic", active=bool(ud.get("Played")),
                                   valign=Gtk.Align.CENTER)
         played.add_css_class("circular")
+        played.add_css_class("glass")
+        played.add_css_class("played-toggle")
         played.set_tooltip_text(_("Gezien") if played.get_active() else _("Markeren als gezien"))
 
         def on_played(button):
             active = button.get_active()
+            pulse_pop(button)
             button.set_tooltip_text(_("Gezien") if active else _("Markeren als gezien"))
             run_async(self.win.client.set_played, item["Id"], active,
                       on_done=lambda _r: self.refresh() if t == "Series" else None,
@@ -346,16 +370,21 @@ class DetailPage(Adw.NavigationPage):
                                active=bool(ud.get("IsFavorite")), valign=Gtk.Align.CENTER,
                                tooltip_text=_("Favoriet"))
         fav.add_css_class("circular")
+        fav.add_css_class("glass")
+        fav.add_css_class("fav-toggle")
 
         def on_fav(button):
             active = button.get_active()
+            pulse_pop(button)
             button.set_icon_name("starred-symbolic" if active else "non-starred-symbolic")
             run_async(self.win.client.set_favorite, item["Id"], active,
                       on_error=lambda e: self.win.toast(describe_error(e)))
         fav.connect("toggled", on_fav)
         box.append(fav)
         if getattr(self, "admin", False):
-            box.append(metadata.admin_menu_button(self.win, item, "detail", on_changed=self.refresh))
+            admin_btn = metadata.admin_menu_button(self.win, item, "detail", on_changed=self.refresh)
+            admin_btn.add_css_class("glass")
+            box.append(admin_btn)
         return box
 
     def _play_button(self, label):
@@ -451,10 +480,16 @@ class DetailPage(Adw.NavigationPage):
             title.set_label(names[0])
         box.append(header)
 
+        self.episode_stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=240,
+                                       vhomogeneous=False, interpolate_size=True)
+        spinner_box = Gtk.Box(halign=Gtk.Align.CENTER, margin_top=28, margin_bottom=28)
+        spinner_box.append(Adw.Spinner(width_request=32, height_request=32))
+        self.episode_stack.add_named(spinner_box, "loading")
         self.episode_list = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         self.episode_list.add_css_class("boxed-list")
         self.episode_list.connect("row-activated", lambda _l, row: self.win.play(row.episode))
-        box.append(self.episode_list)
+        self.episode_stack.add_named(self.episode_list, "list")
+        box.append(self.episode_stack)
 
         def on_selected(dd, _pspec):
             season = seasons[dd.get_selected()]
@@ -469,9 +504,7 @@ class DetailPage(Adw.NavigationPage):
         client = self.win.client
         series_id = self.item["Id"]
         listbox = self.episode_list
-        spinner_row = Gtk.ListBoxRow(activatable=False, child=Adw.Spinner(margin_top=24, margin_bottom=24))
-        clear_box(listbox)
-        listbox.append(spinner_row)
+        self.episode_stack.set_visible_child_name("loading")
 
         def done(episodes):
             if listbox is not self.episode_list or season_id != self.season_id:
@@ -481,6 +514,7 @@ class DetailPage(Adw.NavigationPage):
                 listbox.append(EpisodeRow(self, ep))
             if not episodes:
                 listbox.append(Adw.ActionRow(title=_("Geen afleveringen")))
+            self.episode_stack.set_visible_child_name("list")
 
         run_async(client.get_episodes, series_id, season_id, on_done=done,
                   on_error=lambda e: self.win.toast(describe_error(e)))

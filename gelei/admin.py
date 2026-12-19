@@ -59,7 +59,7 @@ class AdminPage(Adw.NavigationPage):
 
         toolbar = Adw.ToolbarView()
         header = Adw.HeaderBar()
-        self.stack = Adw.ViewStack()
+        self.stack = Adw.ViewStack(enable_transitions=True, transition_duration=220)
         switcher = Adw.ViewSwitcher(stack=self.stack, policy=Adw.ViewSwitcherPolicy.WIDE)
         header.set_title_widget(switcher)
         refresh = Gtk.Button(icon_name="view-refresh-symbolic", tooltip_text=_("Vernieuwen"))

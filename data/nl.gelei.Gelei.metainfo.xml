@@ -50,6 +50,15 @@
     <color type="primary" scheme_preference="dark">#3d2a5c</color>
   </branding>
   <releases>
+    <release version="0.3.0" date="2026-12-19">
+      <description>
+        <ul>
+          <li>New Jellyfin-inspired Gelei app icon with a glossy translucent jelly dome and play droplet</li>
+          <li>Refined visuals across all views: elevated card hover lift, frosted glass controls, golden star ratings, Hi-Res badges and subtle ambient backdrop tinting in video libraries</li>
+          <li>Smooth animations throughout: thumbnail fade-in, cover art crossfade and play/pause spring motion, animated equalizer bars on playing tracks, smooth shelf scroll controls, ViewStack tab transitions, collapsible Wikipedia sections and calm center OSD feedback in the video player</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.2" date="2026-12-19">
       <description>
         <ul>

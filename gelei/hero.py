@@ -62,10 +62,11 @@ class HeroCarousel(Adw.BreakpointBin):
         for direction, icon, halign in ((-1, "go-previous-symbolic", Gtk.Align.START),
                                         (1, "go-next-symbolic", Gtk.Align.END)):
             button = Gtk.Button(icon_name=icon, halign=halign, valign=Gtk.Align.CENTER,
-                                margin_start=10, margin_end=10, visible=len(items) > 1)
+                                margin_start=12, margin_end=12, visible=len(items) > 1)
             button.add_css_class("circular")
             button.add_css_class("osd")
             button.add_css_class("hero-arrow")
+            button.add_css_class("hero-arrow-prev" if direction < 0 else "hero-arrow-next")
             button.connect("clicked", lambda _b, d=direction: self._step(d))
             self.overlay.add_overlay(button)
             if len(items) > 1:
@@ -125,6 +126,10 @@ class HeroCarousel(Adw.BreakpointBin):
 
     def _set_hovered(self, hovered):
         self._hovered = hovered
+        if hovered:
+            self.add_css_class("hero-hovered")
+        else:
+            self.remove_css_class("hero-hovered")
 
     def _start(self):
         self._restart_timer()
@@ -160,9 +165,9 @@ class SelectionPreview(Gtk.Overlay):
         self.banner = Banner(PREVIEW_MIN, fade=True, side_fade=True, ratio=PREVIEW_RATIO, max_height=PREVIEW_MAX,
                              window_fraction=PREVIEW_WINDOW_FRACTION)
         self.set_child(self.banner)
-        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=220,
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=260,
                                halign=Gtk.Align.START, valign=Gtk.Align.END, margin_start=40, margin_end=40,
-                               margin_bottom=22, vhomogeneous=False, hhomogeneous=False, interpolate_size=True)
+                               margin_bottom=24, vhomogeneous=False, hhomogeneous=False, interpolate_size=True)
         self.add_overlay(self.stack)
 
     def show_item(self, item):
@@ -199,7 +204,7 @@ def item_info(win, item, title_class="hero-title", overview_lines=3):
     if item.get("OfficialRating"):
         chips.append(_chip(item["OfficialRating"]))
     if item.get("CommunityRating"):
-        chips.append(_chip(f"★ {item['CommunityRating']:.1f}".replace(".", decimal_sep())))
+        chips.append(_chip(f"★ {item['CommunityRating']:.1f}".replace(".", decimal_sep()), "rating-chip"))
     info.append(chips)
 
     title = Gtk.Label(label=item.get("Name") or "", xalign=0, wrap=True, max_width_chars=28, lines=2,

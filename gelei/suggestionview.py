@@ -1,11 +1,11 @@
 """Weergave van muzieksuggesties: een rij artiestkaarten en een venster met albums en links."""
 
-from gi.repository import Adw, Gtk, Pango
+from gi.repository import Adw, GLib, Gtk, Pango
 
 from . import suggestions
 from .i18n import _, format_number, join_and
 from .utils import describe_error, run_async
-from .widgets import Shelf, Thumbnail
+from .widgets import BlurBin, Shelf, Thumbnail
 
 
 def _open(widget, url):
@@ -39,11 +39,17 @@ def suggestion_card(win, entry):
 
 
 class SuggestionShelf(Gtk.Box):
-    """'Ontdekken'-rij; laadt zichzelf op de achtergrond en verbergt zich zonder resultaat."""
+    """'Ontdekken'-rij; laadt zichzelf op de achtergrond en schuift vloeiend open bij resultaat."""
 
     def __init__(self, win, library_id, outer_adjustment):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, visible=False)
         self.win = win
+        self._revealer = Gtk.Revealer(
+            transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN,
+            transition_duration=320,
+            reveal_child=False,
+        )
+        self.append(self._revealer)
         run_async(suggestions.find, win.client, library_id, on_done=self._show, on_error=lambda e: None)
         self._adj = outer_adjustment
 
@@ -59,8 +65,9 @@ class SuggestionShelf(Gtk.Box):
         note.add_css_class("caption")
         note.add_css_class("dim-label")
         shelf.insert_child_after(note, shelf.get_first_child())
-        self.append(shelf)
+        self._revealer.set_child(shelf)
         self.set_visible(True)
+        GLib.idle_add(lambda: self._revealer.set_reveal_child(True) or GLib.SOURCE_REMOVE)
 
 
 class SuggestionDialog(Adw.Dialog):
@@ -68,13 +75,17 @@ class SuggestionDialog(Adw.Dialog):
         super().__init__(title=entry["name"], content_width=640, content_height=640)
         self.entry = entry
         toolbar = Adw.ToolbarView()
+        toolbar.add_css_class("blur-page")
         toolbar.add_top_bar(Adw.HeaderBar())
         scrolled = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
         content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, margin_start=24, margin_end=24,
-                          margin_bottom=24)
+                          margin_bottom=24, margin_top=6)
         scrolled.set_child(content)
         toolbar.set_content(scrolled)
-        self.set_child(toolbar)
+        backdrop = BlurBin(child=toolbar, height=280)
+        if entry.get("picture"):
+            backdrop.set_url(entry.get("picture"))
+        self.set_child(backdrop)
 
         head = Gtk.Box(spacing=20)
         photo = Thumbnail(140, 140, radius=70)
@@ -118,7 +129,7 @@ class SuggestionDialog(Adw.Dialog):
         title = Gtk.Label(label=_("Albums"), xalign=0)
         title.add_css_class("title-4")
         content.append(title)
-        self.stack = Gtk.Stack()
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=240)
         self.stack.add_named(Adw.Spinner(height_request=48), "loading")
         self.flow = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True, max_children_per_line=4,
                                 min_children_per_line=2, column_spacing=6, row_spacing=6)

@@ -63,11 +63,23 @@ class WikiCard(Gtk.Box):
         self.summary.add_css_class("wiki-text")
         body.append(self.summary)
 
-        self.sections = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14, visible=False)
-        body.append(self.sections)
+        self.sections = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        self.sections_revealer = Gtk.Revealer(
+            child=self.sections,
+            transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN,
+            transition_duration=300,
+            reveal_child=False,
+        )
+        body.append(self.sections_revealer)
 
         footer = Gtk.Box(spacing=6, margin_bottom=4)
-        self.more = Gtk.Button(label=_("Meer lezen"), halign=Gtk.Align.START, visible=False)
+        more_box = Gtk.Box(spacing=6)
+        self._more_label = Gtk.Label(label=_("Meer lezen"))
+        self._more_chevron = Gtk.Image(icon_name="pan-down-symbolic")
+        self._more_chevron.add_css_class("wiki-chevron")
+        more_box.append(self._more_label)
+        more_box.append(self._more_chevron)
+        self.more = Gtk.Button(child=more_box, halign=Gtk.Align.START, visible=False)
         self.more.add_css_class("flat")
         self.more.add_css_class("wiki-more")
         self.more.connect("clicked", lambda *_: self._toggle())
@@ -101,7 +113,7 @@ class WikiCard(Gtk.Box):
         self.set_visible(True)
         self.spinner.set_visible(True)
         self.summary.set_visible(False)
-        self.sections.set_visible(False)
+        self.sections_revealer.set_reveal_child(False)
         self.more.set_visible(False)
         self.source.set_visible(False)
         self.login.set_visible(False)
@@ -198,5 +210,10 @@ class WikiCard(Gtk.Box):
         self.summary.set_lines(-1 if expanded else self._lines)
         self.summary.set_ellipsize(Pango.EllipsizeMode.NONE if expanded else Pango.EllipsizeMode.END)
         self.summary.set_selectable(expanded)
-        self.sections.set_visible(expanded and self.sections.get_first_child() is not None)
-        self.more.set_label(_("Minder") if expanded else _("Meer lezen"))
+        has_sections = self.sections.get_first_child() is not None
+        self.sections_revealer.set_reveal_child(expanded and has_sections)
+        self._more_label.set_label(_("Minder") if expanded else _("Meer lezen"))
+        if expanded:
+            self._more_chevron.add_css_class("expanded")
+        else:
+            self._more_chevron.remove_css_class("expanded")

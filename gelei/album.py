@@ -4,7 +4,8 @@ from . import metadata, webinfo
 from .i18n import _, ngettext
 from .mediainfo import audio_quality_short, audio_quality_tag, streams_of
 from .utils import describe_error, format_runtime, format_time, run_async, ticks_to_seconds
-from .widgets import BlurBin, Shelf, Thumbnail, card_button, clear_box, loading_view, set_item_image
+from .widgets import (BlurBin, EqualizerBars, Shelf, Thumbnail, card_button, clear_box, loading_view,
+                      pulse_pop, set_item_image)
 from .wikicard import WikiCard, web_info_enabled
 
 
@@ -16,17 +17,19 @@ def _track_stream(track):
 class TrackRow(Gtk.ListBoxRow):
     def __init__(self, track, album_artist, index):
         super().__init__()
+        self.add_css_class("track-row")
         self.track = track
         self.index = index
         box = Gtk.Box(spacing=12, margin_top=8, margin_bottom=8, margin_start=12, margin_end=12)
 
-        self.number_stack = Gtk.Stack(width_request=28)
+        self.number_stack = Gtk.Stack(width_request=28, transition_type=Gtk.StackTransitionType.CROSSFADE,
+                                      transition_duration=180)
         number = Gtk.Label(label=str(track.get("IndexNumber") or ""), xalign=1)
         number.add_css_class("dim-label")
         number.add_css_class("numeric")
         self.number_stack.add_named(number, "number")
-        self.number_stack.add_named(Gtk.Image(icon_name="media-playback-start-symbolic", halign=Gtk.Align.END),
-                                    "playing")
+        self.equalizer = EqualizerBars(16, 14)
+        self.number_stack.add_named(self.equalizer, "playing")
         box.append(self.number_stack)
 
         text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, valign=Gtk.Align.CENTER)
@@ -42,9 +45,10 @@ class TrackRow(Gtk.ListBoxRow):
 
         stream = _track_stream(track)
         tag = audio_quality_tag(stream)
-        if tag == "Hi-Res":
+        if tag == _("Hi-Res"):
             badge = Gtk.Label(label=tag, valign=Gtk.Align.CENTER, tooltip_text=audio_quality_short(stream))
             badge.add_css_class("quality-tag")
+            badge.add_css_class("hi-res-tag")
             box.append(badge)
 
         duration = Gtk.Label(label=format_time(ticks_to_seconds(track.get("RunTimeTicks"))))
@@ -53,12 +57,15 @@ class TrackRow(Gtk.ListBoxRow):
         box.append(duration)
         self.set_child(box)
 
-    def set_playing(self, playing):
-        self.number_stack.set_visible_child_name("playing" if playing else "number")
-        if playing:
+    def set_playing(self, current, active=True):
+        self.number_stack.set_visible_child_name("playing" if current else "number")
+        self.equalizer.set_playing(current and active)
+        if current:
             self.title.add_css_class("accent")
+            self.add_css_class("track-playing")
         else:
             self.title.remove_css_class("accent")
+            self.remove_css_class("track-playing")
 
 
 class AlbumPage(Adw.NavigationPage):
@@ -72,7 +79,7 @@ class AlbumPage(Adw.NavigationPage):
         toolbar = Adw.ToolbarView()
         toolbar.add_css_class("blur-page")
         toolbar.add_top_bar(Adw.HeaderBar(show_title=False))
-        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=260)
         self.stack.add_named(loading_view(), "loading")
         scrolled = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.scrolled = scrolled
@@ -90,15 +97,19 @@ class AlbumPage(Adw.NavigationPage):
         self.backdrop = BlurBin(child=toolbar, height=480)
         self.set_child(self.backdrop)
 
-        self._handler = win.music.connect("track-changed", lambda *_: self._mark_playing())
+        self._handlers = [
+            win.music.connect("track-changed", lambda *_: self._mark_playing()),
+            win.music.connect("playing-changed", lambda *_: self._mark_playing()),
+        ]
         self.connect("hidden", self._on_hidden)
         self.refresh()
 
     def _on_hidden(self, *_):
         # Alleen loskoppelen als de pagina echt van de stapel is.
-        if self not in list(self.win.nav.get_navigation_stack()) and self._handler:
-            self.win.music.disconnect(self._handler)
-            self._handler = 0
+        if self not in list(self.win.nav.get_navigation_stack()) and self._handlers:
+            for h in self._handlers:
+                self.win.music.disconnect(h)
+            self._handlers = []
 
     def refresh(self):
         client = self.win.client
@@ -172,6 +183,8 @@ class AlbumPage(Adw.NavigationPage):
             if tag:
                 t_label = Gtk.Label(label=tag)
                 t_label.add_css_class("quality-tag")
+                if tag == _("Hi-Res"):
+                    t_label.add_css_class("hi-res-tag")
                 q_box.append(t_label)
             q_label = Gtk.Label(label=" / ".join(qualities[:3]), xalign=0, wrap=True)
             q_label.add_css_class("quality-label")
@@ -186,6 +199,7 @@ class AlbumPage(Adw.NavigationPage):
         shuffle = Gtk.Button(child=Adw.ButtonContent(icon_name="media-playlist-shuffle-symbolic",
                                                      label=_("Shuffle")))
         shuffle.add_css_class("pill")
+        shuffle.add_css_class("glass")
         shuffle.connect("clicked", lambda *_: self.win.music.play_queue(self.tracks, shuffle=True))
         buttons.append(play)
         buttons.append(shuffle)
@@ -195,15 +209,20 @@ class AlbumPage(Adw.NavigationPage):
                                active=bool(ud.get("IsFavorite")), valign=Gtk.Align.CENTER,
                                tooltip_text=_("Favoriet"))
         fav.add_css_class("circular")
+        fav.add_css_class("glass")
+        fav.add_css_class("fav-toggle")
 
         def on_fav(button):
             active = button.get_active()
+            pulse_pop(button)
             button.set_icon_name("starred-symbolic" if active else "non-starred-symbolic")
             run_async(client.set_favorite, album["Id"], active,
                       on_error=lambda e: self.win.toast(describe_error(e)))
         fav.connect("toggled", on_fav)
         buttons.append(fav)
-        buttons.append(self._edit_menu(album, tracks))
+        edit_btn = self._edit_menu(album, tracks)
+        edit_btn.add_css_class("glass")
+        buttons.append(edit_btn)
         play.set_sensitive(bool(tracks))
         shuffle.set_sensitive(bool(tracks))
         info.append(buttons)
@@ -321,5 +340,6 @@ class AlbumPage(Adw.NavigationPage):
     def _mark_playing(self):
         current = self.win.music.current
         current_id = current.get("Id") if current else None
+        active = self.win.music.playing
         for row in self.rows:
-            row.set_playing(row.track.get("Id") == current_id)
+            row.set_playing(row.track.get("Id") == current_id, active)

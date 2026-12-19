@@ -2,7 +2,7 @@
 # This file is distributed under the same license as the gelei package.
 msgid ""
 msgstr ""
-"Project-Id-Version: gelei 0.2.2\n"
+"Project-Id-Version: gelei 0.3.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-19 21:20+0100\n"
 "PO-Revision-Date: 2026-11-12 01:00+0100\n"
@@ -2239,3 +2239,11 @@ msgstr "About Gelei"
 #, python-brace-format
 msgid "Verbonden met {server}"
 msgstr "Connected to {server}"
+
+#: gelei/widgets.py
+msgid "Terug scrollen"
+msgstr "Scroll left"
+
+#: gelei/widgets.py
+msgid "Verder scrollen"
+msgstr "Scroll right"

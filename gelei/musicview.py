@@ -9,7 +9,7 @@ from .i18n import _, ngettext
 from .library import LibraryView, sort_button
 from .nowplaying import track_tile
 from .utils import describe_error, run_async
-from .widgets import Shelf, card_button, clear_box, item_image_url, loading_view
+from .widgets import Shelf, card_button, clear_box, item_image_url, loading_view, stagger_reveal
 
 ARTIST_SORTS = {
     "name": (_("Naam"), "SortName", "Ascending"),
@@ -52,7 +52,8 @@ class MusicOverview(Gtk.Box):
         self.view = view
         self._loaded = False
 
-        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, vexpand=True)
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=260,
+                               vexpand=True)
         self.stack.add_named(loading_view(), "loading")
         # De wazige hoes tekent de hoofdpagina achter de kopbalk (zie HomePage._update_backdrop).
         self.backdrop_url = None
@@ -153,16 +154,19 @@ class MusicOverview(Gtk.Box):
                                                         label=_("Laatst gespeeld")))
             resume.set_tooltip_text(f"{last.get('Name')} — {last.get('AlbumArtist') or ''}")
             resume.add_css_class("pill")
+            resume.add_css_class("glass")
             resume.connect("clicked", lambda *_: self._play_album_from(last))
             buttons.append(resume)
         hero.append(buttons)
         self.content.append(hero)
 
+        sections = []
         if recent_albums:
             shelf = Shelf(_("Recent gespeeld"), adj)
             for album in recent_albums[:16]:
                 shelf.add(card_button(client, album, "square", win.open_item))
             self.content.append(shelf)
+            sections.append(shelf)
 
         if data["frequent"]:
             box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
@@ -171,18 +175,21 @@ class MusicOverview(Gtk.Box):
             box.append(label)
             box.append(TrackGrid(win, data["frequent"]))
             self.content.append(box)
+            sections.append(box)
 
         if data["latest"]:
             shelf = Shelf(_("Nieuw toegevoegd"), adj)
             for album in data["latest"]:
                 shelf.add(card_button(client, album, "square", win.open_item))
             self.content.append(shelf)
+            sections.append(shelf)
 
         if data["artists"]:
             shelf = Shelf(_("Artiesten"), adj)
             for artist in data["artists"]:
                 shelf.add(card_button(client, artist, "circle", win.open_item))
             self.content.append(shelf)
+            sections.append(shelf)
 
         if suggestions.enabled:
             from .suggestionview import SuggestionShelf
@@ -194,10 +201,13 @@ class MusicOverview(Gtk.Box):
             for album in data["favorites"]:
                 shelf.add(card_button(client, album, "square", win.open_item))
             self.content.append(shelf)
+            sections.append(shelf)
 
         self.stack.set_visible_child_name("content")
         if self._loaded:
             GLib.timeout_add(80, lambda: adj.set_value(scroll) or False)
+        elif sections:
+            stagger_reveal(sections)
         self._loaded = True
 
     def _shuffle_all(self, *_):
@@ -231,7 +241,7 @@ class MusicView(Gtk.Box):
         self.view = view
         self.add_css_class("music-view")
 
-        self.stack = Adw.ViewStack(vexpand=True)
+        self.stack = Adw.ViewStack(vexpand=True, enable_transitions=True, transition_duration=220)
         self.overview = MusicOverview(win, view)
         self.albums = LibraryView(win, view)
         self.artists = ArtistsView(win, view)

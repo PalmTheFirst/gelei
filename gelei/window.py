@@ -30,7 +30,8 @@ class GeleiWindow(Adw.ApplicationWindow):
 
         self.music = MusicPlayer(self)
         self.music.connect("track-changed", lambda *_: self._on_track_changed())
-        self.bar_revealer = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.SLIDE_UP)
+        self.bar_revealer = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.SLIDE_UP,
+                                         transition_duration=280)
         self.player_bar = PlayerBar(self, self.music)
         self.bar_blur = BlurBin(child=self.player_bar)
         self.bar_blur.add_css_class("bar-blur")

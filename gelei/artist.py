@@ -8,7 +8,7 @@ from . import artwork, metadata, webinfo
 from .i18n import _, ngettext
 from .nowplaying import QueueRow
 from .utils import describe_error, run_async
-from .widgets import BlurBin, Thumbnail, card_button, clear_box, loading_view
+from .widgets import BlurBin, Thumbnail, card_button, clear_box, loading_view, pulse_pop, stagger_reveal
 from .wikicard import WikiCard, web_info_enabled
 
 POPULAR = 5
@@ -25,7 +25,7 @@ class ArtistPage(Adw.NavigationPage):
         toolbar = Adw.ToolbarView()
         toolbar.add_css_class("blur-page")
         toolbar.add_top_bar(Adw.HeaderBar(show_title=False))
-        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
+        self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=260)
         self.stack.add_named(loading_view(), "loading")
         scrolled = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=26, margin_top=12,
@@ -111,6 +111,7 @@ class ArtistPage(Adw.NavigationPage):
         shuffle = Gtk.Button(child=Adw.ButtonContent(icon_name="media-playlist-shuffle-symbolic",
                                                      label=_("Shuffle")))
         shuffle.add_css_class("pill")
+        shuffle.add_css_class("glass")
         shuffle.connect("clicked", lambda *_: self._play_all(True))
         for b in (play, shuffle):
             b.set_sensitive(bool(self.tracks_total))
@@ -119,20 +120,26 @@ class ArtistPage(Adw.NavigationPage):
         fav = Gtk.ToggleButton(icon_name="starred-symbolic" if ud.get("IsFavorite") else "non-starred-symbolic",
                                active=bool(ud.get("IsFavorite")), valign=Gtk.Align.CENTER, tooltip_text=_("Favoriet"))
         fav.add_css_class("circular")
+        fav.add_css_class("glass")
+        fav.add_css_class("fav-toggle")
 
         def on_fav(button):
             active = button.get_active()
+            pulse_pop(button)
             button.set_icon_name("starred-symbolic" if active else "non-starred-symbolic")
             run_async(client.set_favorite, artist["Id"], active,
                       on_error=lambda e: self.win.toast(describe_error(e)))
         fav.connect("toggled", on_fav)
         buttons.append(fav)
         if admin:
-            buttons.append(metadata.admin_menu_button(self.win, artist, "artist", on_changed=self.refresh))
+            admin_btn = metadata.admin_menu_button(self.win, artist, "artist", on_changed=self.refresh)
+            admin_btn.add_css_class("glass")
+            buttons.append(admin_btn)
         info.append(buttons)
         header.append(info)
         self.content.append(header)
 
+        sections = []
         if self.popular:
             box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
             label = Gtk.Label(label=_("Populair"), xalign=0)
@@ -145,6 +152,7 @@ class ArtistPage(Adw.NavigationPage):
             listbox.connect("row-activated", lambda _l, row: self.win.music.play_queue(self.popular, row.index))
             box.append(listbox)
             self.content.append(box)
+            sections.append(box)
 
         if albums:
             box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
@@ -159,6 +167,7 @@ class ArtistPage(Adw.NavigationPage):
                 flow.append(card_button(client, album, "square", self.win.open_item))
             box.append(flow)
             self.content.append(box)
+            sections.append(box)
 
         if web_info_enabled(self.win):
             card = WikiCard(_("Over {name}").format(name=artist.get('Name')), collapsed_lines=6)
@@ -167,6 +176,8 @@ class ArtistPage(Adw.NavigationPage):
                       (artist.get("ProviderIds") or {}).get("MusicBrainzArtist"))
 
         self.stack.set_visible_child_name("content")
+        if sections:
+            stagger_reveal(sections)
 
     def _play_all(self, shuffle):
         client = self.win.client

@@ -577,6 +577,10 @@ class PlayerBar(Gtk.Box):
         tag = audio_quality_tag((streams_of(src, "Audio") or [None])[0])
         self.tag.set_label(tag or "")
         self.tag.set_visible(bool(tag))
+        if tag == _("Hi-Res"):
+            self.tag.add_css_class("hi-res-tag")
+        else:
+            self.tag.remove_css_class("hi-res-tag")
         if self.info_button.get_active():
             self._fill_info()
 

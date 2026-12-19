@@ -65,6 +65,7 @@ class PlayerPage(Adw.NavigationPage):
         self._seek_timeout = 0
         self._pending_seek = None
         self._hide_timeout = 0
+        self._osd_hide_id = 0
         self._last_xy = None
         self._controls_hidden = False
         self._hidden_at_xy = None   # muispositie op het moment dat de bediening verdween
@@ -123,12 +124,39 @@ class PlayerPage(Adw.NavigationPage):
         self.overlay.add_overlay(self.sub_overlay)
         # Zichtbaar zolang ondertitels laden: anders lijkt het alsof er niets gebeurt.
         self.sub_status_label = Gtk.Label()
-        self.sub_status = Gtk.Box(spacing=8, halign=Gtk.Align.END, valign=Gtk.Align.START, margin_top=64,
-                                  margin_end=18, can_target=False, visible=False)
+        self.sub_status = Gtk.Box(spacing=8, can_target=False)
         self.sub_status.add_css_class("subtitle-status")
         self.sub_status.append(Adw.Spinner(width_request=16, height_request=16))
         self.sub_status.append(self.sub_status_label)
-        self.overlay.add_overlay(self.sub_status)
+        self.sub_status_revealer = Gtk.Revealer(
+            child=self.sub_status,
+            halign=Gtk.Align.END,
+            valign=Gtk.Align.START,
+            margin_top=64,
+            margin_end=18,
+            can_target=False,
+            reveal_child=False,
+            transition_type=Gtk.RevealerTransitionType.CROSSFADE,
+            transition_duration=240,
+        )
+        self.overlay.add_overlay(self.sub_status_revealer)
+
+        # Subtiele centrale actie-feedback (afspelen/pauzeren, vooruit/terugspoelen, geluid uit).
+        self._osd_icon = Gtk.Image(pixel_size=30)
+        self._osd_label = Gtk.Label(visible=False)
+        self._osd_label.add_css_class("player-osd-label")
+        self._osd_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4,
+                                halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER,
+                                can_target=False, visible=False)
+        self._osd_box.add_css_class("player-osd")
+        self._osd_box.append(self._osd_icon)
+        self._osd_box.append(self._osd_label)
+        self.overlay.add_overlay(self._osd_box)
+        osd_target = Adw.PropertyAnimationTarget.new(self._osd_box, "opacity")
+        self._osd_anim = Adw.TimedAnimation(widget=self._osd_box, value_from=0.0, value_to=1.0,
+                                            duration=160, target=osd_target,
+                                            easing=Adw.Easing.EASE_OUT_CUBIC)
+        self._osd_anim.connect("done", self._on_osd_anim_done)
 
         # Bovenbalk
         self.window_title = Adw.WindowTitle()
@@ -137,7 +165,8 @@ class PlayerPage(Adw.NavigationPage):
         top.add_css_class("player-top")
         top.append(header)
         self.top_revealer = Gtk.Revealer(child=top, valign=Gtk.Align.START, reveal_child=True,
-                                         transition_type=Gtk.RevealerTransitionType.CROSSFADE)
+                                         transition_type=Gtk.RevealerTransitionType.CROSSFADE,
+                                         transition_duration=280)
         self.overlay.add_overlay(self.top_revealer)
 
         # Onderbalk
@@ -146,6 +175,7 @@ class PlayerPage(Adw.NavigationPage):
 
         self.scale = Gtk.Scale(orientation=Gtk.Orientation.HORIZONTAL, hexpand=True, draw_value=False)
         self.scale.set_range(0, 1)
+        self.scale.add_css_class("player-scale")
         self.scale.connect("change-value", self._on_scale_change)
         bottom.append(self.scale)
 
@@ -153,7 +183,7 @@ class PlayerPage(Adw.NavigationPage):
         self.play_button = Gtk.Button(icon_name="media-playback-pause-symbolic", tooltip_text=_("Pauzeren (spatie)"))
         self.play_button.add_css_class("circular")
         self.play_button.add_css_class("flat")
-        self.play_button.connect("clicked", lambda *_: self.engine.toggle())
+        self.play_button.connect("clicked", lambda *_: self._toggle_playback())
         row.append(self.play_button)
 
         back = Gtk.Button(icon_name="media-seek-backward-symbolic", tooltip_text=_("10 seconden terug (←)"))
@@ -231,7 +261,8 @@ class PlayerPage(Adw.NavigationPage):
         bottom.add_controller(hover)
 
         self.bottom_revealer = Gtk.Revealer(child=bottom, valign=Gtk.Align.END, reveal_child=True,
-                                            transition_type=Gtk.RevealerTransitionType.CROSSFADE)
+                                            transition_type=Gtk.RevealerTransitionType.CROSSFADE,
+                                            transition_duration=280)
         self.overlay.add_overlay(self.bottom_revealer)
 
         # Laden / fouten
@@ -426,10 +457,11 @@ class PlayerPage(Adw.NavigationPage):
             self.hue = None
         self.engine.shutdown()
         for source_id in (self._tick_id, self._progress_id, self._hide_timeout, self._seek_timeout,
-                          self._sub_tick_id):
+                          self._sub_tick_id, self._osd_hide_id):
             if source_id:
                 GLib.source_remove(source_id)
         self._tick_id = self._progress_id = self._hide_timeout = self._seek_timeout = self._sub_tick_id = 0
+        self._osd_hide_id = 0
         self.win.disconnect(self._fs_handler)
         self._uninhibit()
         if self.win.is_fullscreen():
@@ -441,7 +473,8 @@ class PlayerPage(Adw.NavigationPage):
 
     def _on_started(self, _engine):
         self.spinner.set_visible(self.engine.buffering)
-        if self.sub_status_label.get_label() == _("Ondertitels in beeld zetten…"):
+        if (self.sub_status_revealer.get_reveal_child()
+                and self.sub_status_label.get_label() == _("Ondertitels in beeld zetten…")):
             self._set_sub_status(None)
         self._hue_apply()
         if not self._started_reported:
@@ -617,7 +650,50 @@ class PlayerPage(Adw.NavigationPage):
         self.scale.set_value(target / 1e9)
         self._update_time_label(target / 1e9)
         self.engine.seek(target)
+        icon = "media-seek-forward-symbolic" if seconds > 0 else "media-seek-backward-symbolic"
+        sign = "+" if seconds > 0 else "−"
+        self._flash_osd(icon, f"{sign}{abs(seconds)} s")
         self._show_controls()
+
+    def _toggle_playback(self):
+        will_play = not self.engine.target_playing
+        self.engine.toggle()
+        self._flash_osd("media-playback-start-symbolic" if will_play else "media-playback-pause-symbolic")
+
+    def _flash_osd(self, icon_name, label=None):
+        if self._torn:
+            return
+        if self._osd_hide_id:
+            GLib.source_remove(self._osd_hide_id)
+            self._osd_hide_id = 0
+        self._osd_icon.set_from_icon_name(icon_name)
+        self._osd_label.set_label(label or "")
+        self._osd_label.set_visible(bool(label))
+        self._osd_box.remove_css_class("osd-out")
+        self._osd_box.set_visible(True)
+        self._osd_anim.pause()
+        self._osd_anim.set_value_from(self._osd_box.get_opacity())
+        self._osd_anim.set_value_to(1.0)
+        self._osd_anim.set_duration(130)
+        self._osd_anim.play()
+        self._osd_hide_id = GLib.timeout_add(460, self._fade_out_osd)
+
+    def _fade_out_osd(self):
+        self._osd_hide_id = 0
+        if self._torn:
+            return GLib.SOURCE_REMOVE
+        self._osd_box.add_css_class("osd-out")
+        self._osd_anim.pause()
+        self._osd_anim.set_value_from(self._osd_box.get_opacity())
+        self._osd_anim.set_value_to(0.0)
+        self._osd_anim.set_duration(260)
+        self._osd_anim.play()
+        return GLib.SOURCE_REMOVE
+
+    def _on_osd_anim_done(self, anim):
+        if anim.get_value_to() == 0.0:
+            self._osd_box.set_visible(False)
+            self._osd_box.remove_css_class("osd-out")
 
     # ----------------------------------------------------------------- sporen
 
@@ -782,8 +858,11 @@ class PlayerPage(Adw.NavigationPage):
         self._sub_reader_restarted = time.monotonic()
 
     def _set_sub_status(self, text):
-        self.sub_status_label.set_label(text or "")
-        self.sub_status.set_visible(bool(text))
+        if text:
+            self.sub_status_label.set_label(text)
+            self.sub_status_revealer.set_reveal_child(True)
+        else:
+            self.sub_status_revealer.set_reveal_child(False)
 
     def _load_overlay(self, path=None, url=None, stream=None, start_ns=None):
         """Ondertitelbestand (lokaal of van de server) inlezen en zelf tonen."""
@@ -1103,17 +1182,19 @@ class PlayerPage(Adw.NavigationPage):
         if gesture.get_current_button() != Gdk.BUTTON_PRIMARY:
             return
         if n_press == 1:
-            self.engine.toggle()
+            self._toggle_playback()
         elif n_press == 2:
             self.engine.toggle()  # eerste klik ongedaan maken
+            will_fs = not self.win.is_fullscreen()
             self.toggle_fullscreen()
+            self._flash_osd("view-fullscreen-symbolic" if will_fs else "view-restore-symbolic")
 
     def _on_key(self, _ctrl, keyval, _keycode, state):
         if state & (Gdk.ModifierType.CONTROL_MASK | Gdk.ModifierType.ALT_MASK):
             return False
         k = Gdk.keyval_to_lower(keyval)
         if k in (Gdk.KEY_space, Gdk.KEY_k, Gdk.KEY_AudioPlay, Gdk.KEY_AudioPause):
-            self.engine.toggle()
+            self._toggle_playback()
         elif k in (Gdk.KEY_Left, Gdk.KEY_j):
             self._seek_relative(-10)
         elif k in (Gdk.KEY_Right, Gdk.KEY_l):
@@ -1125,8 +1206,10 @@ class PlayerPage(Adw.NavigationPage):
             self.volume_button.set_value(max(0.0, self.volume_button.get_value() - 0.05))
             self._show_controls()
         elif k == Gdk.KEY_m:
-            self.engine.set_mute(not self.engine.get_mute())
-            self.win.toast(_("Geluid uit") if self.engine.get_mute() else _("Geluid aan"))
+            muted = not self.engine.get_mute()
+            self.engine.set_mute(muted)
+            self._flash_osd("audio-volume-muted-symbolic" if muted else "audio-volume-high-symbolic")
+            self.win.toast(_("Geluid uit") if muted else _("Geluid aan"))
         elif k == Gdk.KEY_i:
             self._show_controls()
             self.info_button.set_active(not self.info_button.get_active())

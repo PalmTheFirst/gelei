@@ -7,7 +7,7 @@ from .i18n import _
 from .library import LibraryView, sort_button
 from .musicview import MusicView
 from .utils import describe_error, run_async
-from .widgets import BlurBin, Shelf, card_button, clear_box, loading_view, shape_for
+from .widgets import BlurBin, Shelf, card_button, clear_box, loading_view, shape_for, stagger_reveal
 
 # Bibliotheektypes die een eigen tabblad krijgen (afspeellijsten, boeken, foto's e.d. niet).
 TAB_COLLECTIONS = {"movies", "tvshows", "music", "boxsets", "homevideos", "mixed", None}
@@ -31,7 +31,7 @@ class HomePage(Adw.NavigationPage):
         self._hero_item = None
         self._hero = None
 
-        self.view_stack = Adw.ViewStack()
+        self.view_stack = Adw.ViewStack(enable_transitions=True, transition_duration=220)
         self.view_stack.connect("notify::visible-child", self._on_tab_changed)
 
         toolbar = Adw.ToolbarView()
@@ -56,7 +56,7 @@ class HomePage(Adw.NavigationPage):
         toolbar.add_bottom_bar(switcher_bar)
 
         # Start-tab
-        self.home_stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
+        self.home_stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE, transition_duration=260)
         self.home_stack.add_named(loading_view(), "loading")
         self.scrolled = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=30, margin_bottom=30)
@@ -95,9 +95,10 @@ class HomePage(Adw.NavigationPage):
                 continue
             if view.get("CollectionType") == "music":
                 library = MusicView(self.win, view)
-                library.set_backdrop_callback(self._update_backdrop)
             else:
                 library = LibraryView(self.win, view)
+            if hasattr(library, "set_backdrop_callback"):
+                library.set_backdrop_callback(self._update_backdrop)
             self.library_views[view["Id"]] = library
             icon = TAB_ICONS.get(view.get("CollectionType"), "folder-symbolic")
             self.view_stack.add_titled_with_icon(library, view["Id"], view.get("Name") or "", icon)
@@ -203,19 +204,22 @@ class HomePage(Adw.NavigationPage):
             self._set_hero_item(None)
         self._hero = hero
 
+        shelves = []
         if resume:
             shelf = Shelf(_("Verder kijken"), adj)
             for item in resume:
-                shelf.add(card_button(client, item, "landscape", win.play))
+                shelf.add(card_button(client, item, "landscape", win.play, playable=True))
             self.content.append(shelf)
+            shelves.append(shelf)
 
         resume_ids = {i["Id"] for i in resume}
         next_up = [i for i in next_up if i["Id"] not in resume_ids]
         if next_up:
             shelf = Shelf(_("Volgende afleveringen"), adj)
             for item in next_up:
-                shelf.add(card_button(client, item, "landscape", win.play))
+                shelf.add(card_button(client, item, "landscape", win.play, playable=True))
             self.content.append(shelf)
+            shelves.append(shelf)
 
         for view, items in latest:
             if items:
@@ -223,9 +227,12 @@ class HomePage(Adw.NavigationPage):
                 for item in items:
                     shelf.add(card_button(client, item, shape_for(item), win.open_item))
                 self.content.append(shelf)
+                shelves.append(shelf)
 
         self.home_stack.set_visible_child_name("content" if self.content.get_first_child() else "empty")
         self.content.set_margin_top(0 if hero else 12)
         if self._loaded:
             GLib.timeout_add(80, lambda: adj.set_value(scroll) or False)
+        elif shelves:
+            stagger_reveal(shelves)
         self._loaded = True
