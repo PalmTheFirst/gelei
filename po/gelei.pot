@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: gelei 0.2.0\n"
+"Project-Id-Version: gelei 0.2.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 21:04+0100\n"
+"POT-Creation-Date: 2026-12-07 20:49+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -604,7 +604,7 @@ msgstr ""
 msgid "GStreamer 'playbin' ontbreekt"
 msgstr ""
 
-#: gelei/engine.py:195
+#: gelei/engine.py:197
 msgid "GStreamer-plugin 'gtk4paintablesink' ontbreekt (gstreamer1-plugin-gtk4)"
 msgstr ""
 
@@ -1642,58 +1642,64 @@ msgstr ""
 msgid "Ondertitels laden mislukt: {error}"
 msgstr ""
 
-#: gelei/player.py:771 gelei/player.py:797
+#: gelei/player.py:771 gelei/player.py:801
 #, python-brace-format
 msgid "Ondertitels aangezet: {language}"
 msgstr ""
 
-#: gelei/player.py:841
+#: gelei/player.py:815
+#, python-brace-format
+msgid ""
+"Geen ondertitels in het {language} gevonden; Engelse ondertitels aangezet"
+msgstr ""
+
+#: gelei/player.py:853
 #, python-brace-format
 msgid "Ondertitels toegevoegd: {language}"
 msgstr ""
 
-#: gelei/player.py:845
+#: gelei/player.py:857
 msgid "Andere kiezen"
 msgstr ""
 
-#: gelei/player.py:857
+#: gelei/player.py:869
 #, python-brace-format
 msgid "Ondertitels downloaden mislukt: {error}"
 msgstr ""
 
-#: gelei/player.py:884
+#: gelei/player.py:896
 msgid "Geluid loopt gelijk met beeld"
 msgstr ""
 
-#: gelei/player.py:885
+#: gelei/player.py:897
 #, python-brace-format
 msgid "Geluid {ms} ms later"
 msgstr ""
 
-#: gelei/player.py:885
+#: gelei/player.py:897
 #, python-brace-format
 msgid "Geluid {ms} ms eerder"
 msgstr ""
 
-#: gelei/player.py:905
+#: gelei/player.py:917
 msgid "Ondertiteltiming hersteld"
 msgstr ""
 
-#: gelei/player.py:906
+#: gelei/player.py:918
 #, python-brace-format
 msgid "Ondertitels {seconds} s later"
 msgstr ""
 
-#: gelei/player.py:906
+#: gelei/player.py:918
 #, python-brace-format
 msgid "Ondertitels {seconds} s eerder"
 msgstr ""
 
-#: gelei/player.py:968
+#: gelei/player.py:980
 msgid "Geluid uit"
 msgstr ""
 
-#: gelei/player.py:968
+#: gelei/player.py:980
 msgid "Geluid aan"
 msgstr ""
 

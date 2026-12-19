@@ -176,6 +176,8 @@ class VideoEngine(GObject.Object):
         self.buffering = False
         self.playing = False
         self._prerolled = False
+        self._text_after_seek = None   # ondertitelkeuze die wacht tot een seek klaar is
+        self._seek_busy = False        # seek verstuurd, ASYNC_DONE nog niet ontvangen
         self._pending = {}
         self._serial = 0          # verhoogd bij elke load/stop; oude vervolgacties vervallen
         self._resets = 0          # aantal lopende overgangen naar NULL
@@ -319,6 +321,8 @@ class VideoEngine(GObject.Object):
         serial = self._serial
         self._pending = {"start": start_ns, "audio": audio, "text": text}
         self._prerolled = False
+        self._text_after_seek = None
+        self._seek_busy = False
         self._errored = False
         self.buffering = False
         self.target_playing = True
@@ -328,7 +332,7 @@ class VideoEngine(GObject.Object):
                 return
             self.playbin.set_property("uri", uri)
             self.playbin.set_property("suburi", suburi)
-            self._set_text_flag(text != -1)
+            self._set_text_flag(self._pending.get("text", -1) != -1)  # kan intussen gewijzigd zijn
             self.playbin.set_state(Gst.State.PAUSED)
 
         self._reset(configure)
@@ -375,7 +379,23 @@ class VideoEngine(GObject.Object):
             return
         if self._resetting or self._errored:
             return
-        self.playbin.seek_simple(Gst.Format.TIME, Gst.SeekFlags.FLUSH | Gst.SeekFlags.KEY_UNIT, ns)
+        self._submit_seek(ns)
+
+    def _submit_seek(self, ns, then_play=False):
+        """Seek op de achtergrondthread: een flushende seek wacht op de streamingthreads, en de
+        videosink heeft daarbij soms de GTK-thread nodig. Op de GTK-thread zou dat vastlopen."""
+        playbin, serial = self.playbin, self._serial
+        self._seek_busy = True
+
+        def work():
+            if serial != self._serial or self._closed:
+                return
+            if not playbin.seek_simple(Gst.Format.TIME, Gst.SeekFlags.FLUSH | Gst.SeekFlags.KEY_UNIT, ns):
+                GLib.idle_add(self._seek_finished, serial)   # geen ASYNC_DONE te verwachten
+            if then_play and self.target_playing and not self.buffering:
+                playbin.set_state(Gst.State.PLAYING)
+
+        self._worker.submit(work)
 
     def position(self):
         if self._resetting:
@@ -404,6 +424,10 @@ class VideoEngine(GObject.Object):
         return self.playbin.get_property("mute")
 
     def set_audio_track(self, index):
+        if not self._prerolled:
+            # Sporen zijn nog niet bekend: na het laden toepassen.
+            self._pending["audio"] = index
+            return
         if index is not None and 0 <= index < self.playbin.get_property("n-audio"):
             self.playbin.set_property("current-audio", index)
 
@@ -465,6 +489,15 @@ class VideoEngine(GObject.Object):
 
     def set_text_track(self, index):
         """-1 = uit, 'external' = externe ondertitel, anders ingebedde index."""
+        if not self._prerolled:
+            # Sporen zijn nog niet bekend (n-text is dan 0): na het laden toepassen.
+            self._pending["text"] = index
+            return
+        if self._seek_busy:
+            # Ondertitels aan/uit zetten bouwt de pijplijn om; tijdens een seek kan dat vastlopen
+            # of verloren gaan. Daarom pas toepassen als de seek klaar is (zie ASYNC_DONE).
+            self._text_after_seek = index
+            return
         if index == -1:
             self._set_text_flag(False)
             return
@@ -474,6 +507,15 @@ class VideoEngine(GObject.Object):
         if 0 <= index < n_text:
             self._set_text_flag(True)
             self.playbin.set_property("current-text", index)
+
+    def _seek_finished(self, serial):
+        if serial != self._serial or not self._seek_busy:
+            return False
+        self._seek_busy = False
+        if self._text_after_seek is not None:
+            text, self._text_after_seek = self._text_after_seek, None
+            self.set_text_track(text)
+        return False
 
     def _set_text_flag(self, enabled):
         flags = self.playbin.get_property("flags")
@@ -505,15 +547,19 @@ class VideoEngine(GObject.Object):
         p = self._pending
         if p.get("audio") is not None:
             self.set_audio_track(p["audio"])
+        seeking = p.get("start", 0) > 0
+        if seeking:
+            self._seek_busy = True   # de ondertitelkeuze volgt na de startseek
         self.set_text_track(p.get("text", -1))
-        if p.get("start", 0) > 0:
-            self.seek(p["start"])
         self.emit("started")
         try:
             self.log_chain()
         except Exception:
             traceback.print_exc()
-        if self.target_playing and not self.buffering:
+        if seeking:
+            # Eerst naar de startpositie, dan pas afspelen (beide op de achtergrondthread).
+            self._submit_seek(max(0, int(p["start"])), then_play=True)
+        elif self.target_playing and not self.buffering:
             self.playbin.set_state(Gst.State.PLAYING)
 
     def _on_message(self, _bus, msg):
@@ -534,6 +580,8 @@ class VideoEngine(GObject.Object):
         if t == Gst.MessageType.ASYNC_DONE:
             if not self._prerolled:
                 self._on_prerolled()
+            else:
+                self._seek_finished(self._serial)
         elif t == Gst.MessageType.EOS:
             self.target_playing = False
             self.emit("eos")

@@ -50,6 +50,16 @@
     <color type="primary" scheme_preference="dark">#3d2a5c</color>
   </branding>
   <releases>
+    <release version="0.2.1" date="2026-12-19">
+      <description>
+        <ul>
+          <li>Automatically chosen subtitles now always show up; before, the choice was sometimes applied before the video had loaded and silently ignored</li>
+          <li>Resuming some videos no longer freezes the window</li>
+          <li>If the first online subtitle can't be downloaded, Gelei tries the next ones</li>
+          <li>When no subtitles exist in your language, Gelei turns on English subtitles and tells you</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-12-07">
       <description>
         <ul>

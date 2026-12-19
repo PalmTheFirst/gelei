@@ -777,14 +777,18 @@ class PlayerPage(Adw.NavigationPage):
                 return
             self.online_results = (lang, results)
             # Geen meldingen over wel/niet gevonden: kiezen kan via de ondertitelknop.
-            best = next((r for r in results if subtitles.is_confident(r)), None)
-            if best:
-                self._apply_online(best, lang, auto=True)
-            else:
-                self._fallback_subtitles(lang)
+            self._try_online([r for r in results if subtitles.is_confident(r)][:4], lang)
 
         run_async(self._search_subtitles, lang, on_done=done,
                   on_error=lambda e: gen == self._gen and not self._torn and self._fallback_subtitles(lang))
+
+    def _try_online(self, candidates, lang):
+        """Goede online treffers om de beurt proberen (downloads mislukken soms); anders terugvallen."""
+        if not candidates:
+            self._fallback_subtitles(lang)
+            return
+        first, rest = candidates[0], candidates[1:]
+        self._apply_online(first, lang, auto=True, on_fail=lambda: self._try_online(rest, lang))
 
     def _fallback_subtitles(self, lang):
         """Niets (bruikbaars) online gevonden: wat de video zelf heeft zo goed mogelijk benutten."""
@@ -802,13 +806,21 @@ class PlayerPage(Adw.NavigationPage):
             full = subtitles.full_alternative(self.streams, current)
             if full:
                 self.sub_action.change_state(GLib.Variant("i", full["Index"]))
+                return
+        # 3. Niets in de gewenste taal en geen (volledige) ondertitel aan: dan Engels, als de video die heeft.
+        if lang != "en" and (current is None or current.get("IsForced")):
+            english = subtitles.find_stream(self.streams, "en")
+            if english:
+                self.sub_action.change_state(GLib.Variant("i", english["Index"]))
+                self.win.toast(_("Geen ondertitels in het {language} gevonden; Engelse ondertitels aangezet").format(
+                    language=subtitles.language_name(lang)))
 
     def _choice_toast(self, title, button):
         toast = Adw.Toast(title=title, button_label=button, timeout=8)
         toast.connect("button-clicked", lambda *_: self.open_subtitle_search())
         self.win.toasts.add_toast(toast)
 
-    def _apply_online(self, result, lang, auto=False, done=None):
+    def _apply_online(self, result, lang, auto=False, done=None, on_fail=None):
         item_id = self.item["Id"]
 
         def work():
@@ -850,9 +862,9 @@ class PlayerPage(Adw.NavigationPage):
             if done:
                 done(e)
             elif auto:
-                # Automatisch: niet stil blijven hangen, maar gebruiken wat de video zelf heeft.
+                # Automatisch: niet stil blijven hangen, maar de volgende treffer of de video zelf proberen.
                 if not self._torn and self.item["Id"] == item_id:
-                    self._fallback_subtitles(lang)
+                    (on_fail or (lambda: self._fallback_subtitles(lang)))()
             elif not self._torn:
                 self.win.toast(_("Ondertitels downloaden mislukt: {error}").format(error=describe_error(e)))
 
