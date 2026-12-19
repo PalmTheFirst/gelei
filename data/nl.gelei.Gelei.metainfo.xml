@@ -50,6 +50,14 @@
     <color type="primary" scheme_preference="dark">#3d2a5c</color>
   </branding>
   <releases>
+    <release version="0.3.1" date="2026-12-19">
+      <description>
+        <ul>
+          <li>Register Gelei with its own application name and icon in PipeWire/PulseAudio instead of generic python3, preventing audio from being muted by unrelated Python stream rules</li>
+          <li>Fix a GTK slider minimum-size warning in the video player seekbar</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.3.0" date="2026-12-19">
       <description>
         <ul>
