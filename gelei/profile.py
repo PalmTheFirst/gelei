@@ -90,7 +90,10 @@ def device_profile(max_1080p=False):
 
     text_formats = ["srt", "subrip", "ass", "ssa", "vtt", "webvtt"]
     subtitle_profiles = [{"Format": f, "Method": "Embed"} for f in text_formats]
-    subtitle_profiles += [{"Format": f, "Method": "External"} for f in ("srt", "subrip", "vtt", "webvtt")]
+    # ASS/SSA ook als los bestand: de server kan die niet naar SRT omzetten en zou ze anders bij
+    # transcoderen in het beeld branden (opnieuw coderen en eerst het hele bestand lezen).
+    subtitle_profiles += [{"Format": f, "Method": "External"}
+                          for f in ("srt", "subrip", "vtt", "webvtt", "ass", "ssa")]
 
     profile = {
         "Name": "Gelei (GStreamer)",

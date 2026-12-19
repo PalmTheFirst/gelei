@@ -50,6 +50,17 @@
     <color type="primary" scheme_preference="dark">#3d2a5c</color>
   </branding>
   <releases>
+    <release version="0.2.2" date="2026-12-19">
+      <description>
+        <ul>
+          <li>Embedded subtitles show up within seconds when the server transcodes: Gelei reads them straight from the video file instead of waiting for the server to extract them from the whole file</li>
+          <li>ASS/SSA subtitles are no longer burned into the picture during transcoding, so the video starts much sooner</li>
+          <li>A small indicator shows when subtitles are loading, downloading or being burned in</li>
+          <li>Subtitles from large files no longer fail to load after 30 seconds, so switching tracks is no longer needed to get them working</li>
+          <li>Subtitles downloaded through the server are picked up reliably</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.2.1" date="2026-12-19">
       <description>
         <ul>

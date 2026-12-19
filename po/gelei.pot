@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: gelei 0.2.1\n"
+"Project-Id-Version: gelei 0.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 20:49+0100\n"
+"POT-Creation-Date: 2026-12-19 21:20+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -582,7 +582,7 @@ msgstr ""
 msgid "Studio"
 msgstr ""
 
-#: gelei/detail.py:418 gelei/mediainfo.py:239 gelei/player.py:180
+#: gelei/detail.py:418 gelei/mediainfo.py:239 gelei/player.py:203
 #: gelei/preferences.py:161
 msgid "Ondertitels"
 msgstr ""
@@ -604,7 +604,7 @@ msgstr ""
 msgid "GStreamer 'playbin' ontbreekt"
 msgstr ""
 
-#: gelei/engine.py:197
+#: gelei/engine.py:198
 msgid "GStreamer-plugin 'gtk4paintablesink' ontbreekt (gstreamer1-plugin-gtk4)"
 msgstr ""
 
@@ -940,7 +940,7 @@ msgid "Rood, groen, blauw, wit…"
 msgstr ""
 
 #: gelei/huesettings.py:369 gelei/huesettings.py:374 gelei/music.py:392
-#: gelei/player.py:452
+#: gelei/player.py:482
 #, python-brace-format
 msgid "Hue: {error}"
 msgstr ""
@@ -1258,7 +1258,7 @@ msgstr ""
 msgid "Totale bitrate"
 msgstr ""
 
-#: gelei/mediainfo.py:239 gelei/player.py:616
+#: gelei/mediainfo.py:239 gelei/player.py:646
 msgid "Uit"
 msgstr ""
 
@@ -1397,7 +1397,7 @@ msgstr ""
 msgid "Volgende"
 msgstr ""
 
-#: gelei/music.py:520 gelei/player.py:192
+#: gelei/music.py:520 gelei/player.py:215
 msgid "Volume"
 msgstr ""
 
@@ -1520,186 +1520,202 @@ msgstr ""
 msgid "Over {artist}"
 msgstr ""
 
-#: gelei/player.py:130 gelei/player.py:509
+#: gelei/player.py:153 gelei/player.py:539
 msgid "Pauzeren (spatie)"
 msgstr ""
 
-#: gelei/player.py:136
+#: gelei/player.py:159
 msgid "10 seconden terug (←)"
 msgstr ""
 
-#: gelei/player.py:140
+#: gelei/player.py:163
 msgid "30 seconden vooruit (→)"
 msgstr ""
 
-#: gelei/player.py:172
+#: gelei/player.py:195
 msgid "Metadata en kwaliteit (I)"
 msgstr ""
 
-#: gelei/player.py:178
+#: gelei/player.py:201
 msgid "Audiospoor"
 msgstr ""
 
-#: gelei/player.py:199
+#: gelei/player.py:222
 msgid "Volledig scherm (F)"
 msgstr ""
 
-#: gelei/player.py:218
+#: gelei/player.py:241
 msgid "Afspelen mislukt"
 msgstr ""
 
-#: gelei/player.py:274
+#: gelei/player.py:297
 msgid "Dit item heeft geen afspeelbare bron."
 msgstr ""
 
-#: gelei/player.py:302
+#: gelei/player.py:327
 msgid "De server kan dit item niet naar dit apparaat streamen."
 msgstr ""
 
-#: gelei/player.py:462
+#: gelei/player.py:352 gelei/player.py:444
+msgid "Ondertitels in beeld zetten…"
+msgstr ""
+
+#: gelei/player.py:492
 msgid ""
 "Het afspelen stopte onverwacht. De server kon de video mogelijk niet leveren."
 msgstr ""
 
-#: gelei/player.py:487
+#: gelei/player.py:517
 #, python-brace-format
 msgid "Volgende aflevering: {name}"
 msgstr ""
 
-#: gelei/player.py:501
+#: gelei/player.py:531
 msgid ""
 "Er is geen H.264-decoder geïnstalleerd, dus video die de server transcodeert "
 "kan niet worden afgespeeld."
 msgstr ""
 
-#: gelei/player.py:509
+#: gelei/player.py:539
 msgid "Afspelen (spatie)"
 msgstr ""
 
-#: gelei/player.py:536
+#: gelei/player.py:566
 msgid "Video wordt afgespeeld"
 msgstr ""
 
-#: gelei/player.py:600
+#: gelei/player.py:630
 #, python-brace-format
 msgid "Spoor {index}"
 msgstr ""
 
-#: gelei/player.py:605
+#: gelei/player.py:635
 msgid "Geluid eerder ([)"
 msgstr ""
 
-#: gelei/player.py:606
+#: gelei/player.py:636
 msgid "Geluid later (])"
 msgstr ""
 
-#: gelei/player.py:608
+#: gelei/player.py:638
 #, python-brace-format
 msgid "Synchronisatie herstellen ({delay} ms)"
 msgstr ""
 
-#: gelei/player.py:610
+#: gelei/player.py:640
 msgid "Synchronisatie"
 msgstr ""
 
-#: gelei/player.py:621
+#: gelei/player.py:651
 #, python-brace-format
 msgid "Ondertitel {index}"
 msgstr ""
 
-#: gelei/player.py:627
+#: gelei/player.py:657
 #, python-brace-format
 msgid "{language} · online ({provider})"
 msgstr ""
 
-#: gelei/player.py:634
+#: gelei/player.py:664
 msgid "Online zoeken…"
 msgstr ""
 
-#: gelei/player.py:638
+#: gelei/player.py:668
 msgid "Eerder tonen (G)"
 msgstr ""
 
-#: gelei/player.py:639
+#: gelei/player.py:669
 msgid "Later tonen (H)"
 msgstr ""
 
-#: gelei/player.py:641
+#: gelei/player.py:671
 #, python-brace-format
 msgid "Timing herstellen ({offset:+.1f} s)"
 msgstr ""
 
-#: gelei/player.py:643
+#: gelei/player.py:673
 msgid "Timing"
 msgstr ""
 
-#: gelei/player.py:718
+#: gelei/player.py:797 gelei/player.py:837
+msgid "Ondertitels laden…"
+msgstr ""
+
+#: gelei/player.py:826
 msgid "Deze ondertitel kon niet gelezen worden"
 msgstr ""
 
-#: gelei/player.py:722
+#: gelei/player.py:828
+msgid "Ondertitels geladen"
+msgstr ""
+
+#: gelei/player.py:834
 #, python-brace-format
 msgid "Ondertitels laden mislukt: {error}"
 msgstr ""
 
-#: gelei/player.py:771 gelei/player.py:801
+#: gelei/player.py:893 gelei/player.py:923
 #, python-brace-format
 msgid "Ondertitels aangezet: {language}"
 msgstr ""
 
-#: gelei/player.py:815
+#: gelei/player.py:937
 #, python-brace-format
 msgid ""
 "Geen ondertitels in het {language} gevonden; Engelse ondertitels aangezet"
 msgstr ""
 
-#: gelei/player.py:853
+#: gelei/player.py:1000
 #, python-brace-format
 msgid "Ondertitels toegevoegd: {language}"
 msgstr ""
 
-#: gelei/player.py:857
+#: gelei/player.py:1004
 msgid "Andere kiezen"
 msgstr ""
 
-#: gelei/player.py:869
+#: gelei/player.py:1017
 #, python-brace-format
 msgid "Ondertitels downloaden mislukt: {error}"
 msgstr ""
 
-#: gelei/player.py:896
+#: gelei/player.py:1019
+msgid "Ondertitels downloaden…"
+msgstr ""
+
+#: gelei/player.py:1045
 msgid "Geluid loopt gelijk met beeld"
 msgstr ""
 
-#: gelei/player.py:897
+#: gelei/player.py:1046
 #, python-brace-format
 msgid "Geluid {ms} ms later"
 msgstr ""
 
-#: gelei/player.py:897
+#: gelei/player.py:1046
 #, python-brace-format
 msgid "Geluid {ms} ms eerder"
 msgstr ""
 
-#: gelei/player.py:917
+#: gelei/player.py:1066
 msgid "Ondertiteltiming hersteld"
 msgstr ""
 
-#: gelei/player.py:918
+#: gelei/player.py:1067
 #, python-brace-format
 msgid "Ondertitels {seconds} s later"
 msgstr ""
 
-#: gelei/player.py:918
+#: gelei/player.py:1067
 #, python-brace-format
 msgid "Ondertitels {seconds} s eerder"
 msgstr ""
 
-#: gelei/player.py:980
+#: gelei/player.py:1129
 msgid "Geluid uit"
 msgstr ""
 
-#: gelei/player.py:980
+#: gelei/player.py:1129
 msgid "Geluid aan"
 msgstr ""
 

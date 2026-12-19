@@ -427,3 +427,10 @@ button.lyric-line label {
   color: var(--warning-color);
   background-color: alpha(var(--warning-bg-color), 0.18);
 }
+
+.subtitle-status {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.65);
+  color: white;
+}

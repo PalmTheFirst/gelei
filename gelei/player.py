@@ -1,4 +1,7 @@
 import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
@@ -8,6 +11,7 @@ from .huecontrols import HueButton
 from .i18n import _, decimal_sep
 from .mediainfo import info_view, video_sections
 from .profile import can_decode_h264, device_profile
+from .substream import EmbeddedSubtitleReader
 from .subtitleview import SubtitleOverlay, parse as parse_subtitles
 from .utils import describe_error, episode_code, format_time, run_async, ticks_to_seconds
 
@@ -15,6 +19,12 @@ HIDE_DELAY_MS = 2500
 MOTION_THRESHOLD_PX = 8   # zo ver moet de muis bewegen voordat verborgen bediening terugkomt
 ONLINE_SUB = -2  # sub_index voor een online gevonden ondertitel (lokaal bestand)
 OFFSET_STEP = 100_000_000  # 0,1 s
+# Ingebedde ondertitels bij transcoderen haalt de server eerst uit het hele bestand; bij grote
+# bestanden duurt dat ruim een minuut, zonder dat er intussen iets binnenkomt.
+SUB_FETCH_TIMEOUT = 300
+SUB_WAIT_SECONDS = 30   # zo lang wachten tot een serverdownload als spoor bij het item staat
+# Eigen threads: een lang wachtende ondertitel mag gewone API-verzoeken niet ophouden.
+_sub_pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="gelei-subs")
 AUDIO_STEP = 50_000_000    # 0,05 s
 
 
@@ -69,8 +79,13 @@ class PlayerPage(Adw.NavigationPage):
         self.audio_delay = int(win.config.get("audio_delay_ms", 0)) * 1_000_000
         self._auto_subs_for = None
         self._select_sub_lang = None  # na een serverdownload: kies deze taal
+        self._select_sub_known = None  # ... en dan het bestand dat er eerder nog niet was
         self._can_manage_subs = None
         self._sub_gen = 0
+        self._sub_reader = None           # leest ingebedde ondertitels zelf (zie substream.py)
+        self._sub_reader_stream = None
+        self._sub_reader_fallback = None
+        self._sub_reader_restarted = 0.0
 
         # Philips Hue: met een gekoppelde bridge staat de beeld- en geluidsanalyse klaar, zodat Hue
         # ook midden in een film aan kan (knop in de onderbalk). Zonder bridge verandert er niets.
@@ -106,6 +121,14 @@ class PlayerPage(Adw.NavigationPage):
         # Externe en online ondertitels tekenen we zelf (zie subtitleview.py).
         self.sub_overlay = SubtitleOverlay()
         self.overlay.add_overlay(self.sub_overlay)
+        # Zichtbaar zolang ondertitels laden: anders lijkt het alsof er niets gebeurt.
+        self.sub_status_label = Gtk.Label()
+        self.sub_status = Gtk.Box(spacing=8, halign=Gtk.Align.END, valign=Gtk.Align.START, margin_top=64,
+                                  margin_end=18, can_target=False, visible=False)
+        self.sub_status.add_css_class("subtitle-status")
+        self.sub_status.append(Adw.Spinner(width_request=16, height_request=16))
+        self.sub_status.append(self.sub_status_label)
+        self.overlay.add_overlay(self.sub_status)
 
         # Bovenbalk
         self.window_title = Adw.WindowTitle()
@@ -285,9 +308,11 @@ class PlayerPage(Adw.NavigationPage):
             # Net door de server gedownload: die ondertitel kiezen.
             new = [st for st in self.streams if st.get("Type") == "Subtitle" and st.get("IsExternal")
                    and subtitles.stream_language_matches(st, self._select_sub_lang)]
+            known = self._select_sub_known or set()
+            new = [st for st in new if st.get("Path") not in known] or new
             if new:
                 self.sub_index = new[-1]["Index"]
-            self._select_sub_lang = None
+            self._select_sub_lang = self._select_sub_known = None
         if self.sub_index is None:
             default_sub = src.get("DefaultSubtitleStreamIndex")
             self.sub_index = -1 if default_sub is None else default_sub
@@ -303,8 +328,7 @@ class PlayerPage(Adw.NavigationPage):
             return
 
         suburi, text = None, -1
-        self._sub_gen += 1
-        self.sub_overlay.clear()
+        self._reset_sub_overlay()
         sub = _find_stream(self.streams, self.sub_index) if self.sub_index not in (-1, ONLINE_SUB) else None
         if self.sub_index == ONLINE_SUB:
             if self.online_sub:
@@ -314,7 +338,7 @@ class PlayerPage(Adw.NavigationPage):
         elif sub:
             delivery = sub.get("DeliveryMethod")
             if delivery == "External" and sub.get("DeliveryUrl"):
-                self._load_overlay(url=sub["DeliveryUrl"])
+                self._load_overlay(url=sub["DeliveryUrl"], stream=sub, start_ns=int(start_ticks * 100))
             elif method == "DirectPlay" and not sub.get("IsExternal") and sub.get("IsTextSubtitleStream"):
                 text = _embedded_index(self.streams, "Subtitle", self.sub_index)
                 if text is None:
@@ -322,7 +346,10 @@ class PlayerPage(Adw.NavigationPage):
             elif method == "DirectPlay":
                 # Beeldondertitels (PGS e.d.) kunnen we niet zelf tonen bij direct afspelen.
                 self.sub_index = -1
-            # Bij "Encode" brandt de server de ondertitels in het beeld.
+            elif delivery == "Encode":
+                # De server brandt de ondertitels in het beeld; bij grote bestanden duurt het
+                # even voordat de video begint. Laten zien waarom.
+                self._set_sub_status(_("Ondertitels in beeld zetten…"))
 
         audio = _embedded_index(self.streams, "Audio", self.audio_index) if method == "DirectPlay" else None
 
@@ -390,6 +417,7 @@ class PlayerPage(Adw.NavigationPage):
         if self._torn:
             return
         self._torn = True
+        self._stop_sub_reader()
         self._end_session()
         hue.remove_listener(self._hue_listener)
         self.hue_button.close()
@@ -413,6 +441,8 @@ class PlayerPage(Adw.NavigationPage):
 
     def _on_started(self, _engine):
         self.spinner.set_visible(self.engine.buffering)
+        if self.sub_status_label.get_label() == _("Ondertitels in beeld zetten…"):
+            self._set_sub_status(None)
         self._hue_apply()
         if not self._started_reported:
             self._show_controls()   # alleen bij de eerste start, niet bij een herstart van de pipeline
@@ -481,7 +511,7 @@ class PlayerPage(Adw.NavigationPage):
         self.audio_index = self.sub_index = self.media_source_id = None
         self.online_sub = self.online_results = None
         self.sub_offset = 0
-        self.sub_overlay.clear()
+        self._reset_sub_overlay()
         self._force_transcode = False
         self._update_titles()
         self.win.toast(_("Volgende aflevering: {name}").format(name=episode.get('Name')))
@@ -672,8 +702,7 @@ class PlayerPage(Adw.NavigationPage):
             return
 
         # Eerst alles uit, dan het nieuwe spoor aan.
-        self._sub_gen += 1
-        self.sub_overlay.clear()
+        self._reset_sub_overlay()
         self.engine.set_text_track(-1)
         if self.session:
             self.session["SubtitleStreamIndex"] = -1
@@ -685,7 +714,7 @@ class PlayerPage(Adw.NavigationPage):
             return
         stream = _find_stream(self.streams, index)
         if stream and stream.get("DeliveryMethod") == "External" and stream.get("DeliveryUrl"):
-            self._load_overlay(url=stream["DeliveryUrl"])
+            self._load_overlay(url=stream["DeliveryUrl"], stream=stream)
             if self.session:
                 self.session["SubtitleStreamIndex"] = index
         elif (method == "DirectPlay" and stream and not stream.get("IsExternal")
@@ -695,36 +724,129 @@ class PlayerPage(Adw.NavigationPage):
         else:
             self._restart()
 
-    def _load_overlay(self, path=None, url=None):
+    def _reset_sub_overlay(self):
+        """Getekende ondertitels weg; lopende laadacties worden daarmee ongeldig."""
+        self._sub_gen += 1
+        self.sub_overlay.clear()
+        self._set_sub_status(None)
+        self._stop_sub_reader()
+
+    def _stop_sub_reader(self):
+        reader, self._sub_reader = self._sub_reader, None
+        if reader is not None:
+            reader.stop()
+
+    def _can_read_embedded(self, stream):
+        """Kan Gelei dit ingebedde tekstspoor zelf uit het originele bestand lezen?"""
+        if not stream or stream.get("IsExternal") or not stream.get("IsTextSubtitleStream"):
+            return False
+        source = self.media_source or {}
+        # Transcodeert de server vanwege de bandbreedte, dan niet ook nog het originele bestand ophalen.
+        if any("Bitrate" in reason for reason in source.get("TranscodeReasons") or []):
+            return False
+        # Alleen Matroska: MP4 met de index achteraan kan over HTTP niet naar een positie springen.
+        containers = source.get("Container") or ""
+        return any(c.strip() in ("mkv", "webm", "matroska") for c in containers.split(","))
+
+    def _start_sub_reader(self, stream, start_ns, fallback):
+        """Ondertitels vanaf de afspeelpositie zelf uit het videobestand lezen.
+
+        Dat is er binnen een paar seconden; de server zou eerst het hele bestand lezen (bij grote
+        bestanden een minuut of meer, en intussen loopt het transcoderen trager). Lukt het lezen
+        niet, dan alsnog via de server (fallback).
+        """
+        self._stop_sub_reader()
+        gen = self._sub_gen
+        text_index = _embedded_index(self.streams, "Subtitle", stream.get("Index"))
+        if text_index is None or not self.media_source:
+            return
+        url = self.client.direct_stream_url(self.item["Id"], self.media_source)
+
+        def cues(new):
+            if gen == self._sub_gen and not self._torn and self._sub_reader is reader:
+                self.sub_overlay.add_cues(new)
+
+        def ready():
+            if gen == self._sub_gen and not self._torn and self._sub_reader is reader:
+                self._set_sub_status(None)   # de regels komen nu binnen
+
+        def error(_e):
+            if gen == self._sub_gen and not self._torn and self._sub_reader is reader:
+                self._sub_reader = None
+                fallback()
+
+        reader = EmbeddedSubtitleReader(url, text_index, start_ns, cues, on_ready=ready, on_error=error)
+        self._sub_reader = reader
+        self._sub_reader_stream = stream
+        self._sub_reader_fallback = fallback
+        self._sub_reader_restarted = time.monotonic()
+
+    def _set_sub_status(self, text):
+        self.sub_status_label.set_label(text or "")
+        self.sub_status.set_visible(bool(text))
+
+    def _load_overlay(self, path=None, url=None, stream=None, start_ns=None):
         """Ondertitelbestand (lokaal of van de server) inlezen en zelf tonen."""
         gen = self._sub_gen
         client = self.client
+        started = time.monotonic()
+        if url and self._can_read_embedded(stream):
+            if start_ns is None:
+                position = self.engine.target_position()
+                start_ns = position if position is not None else self._last_pos_ns
+            self._set_sub_status(_("Ondertitels laden…"))
+            self._start_sub_reader(stream, start_ns, lambda: self._load_overlay(url=url))
+            return
+
+        def fetch():
+            request = urllib.request.Request(client.absolute(url),
+                                             headers={"Authorization": client._auth_header()})
+            with urllib.request.urlopen(request, timeout=SUB_FETCH_TIMEOUT) as response:
+                return parse_subtitles(response.read().decode("utf-8", "replace"))
 
         def work():
             if path:
                 with open(path, encoding="utf-8", errors="replace") as f:
                     return parse_subtitles(f.read())
-            import urllib.request
-
-            request = urllib.request.Request(client.absolute(url),
-                                             headers={"Authorization": client._auth_header()})
-            with urllib.request.urlopen(request, timeout=30) as response:
-                return parse_subtitles(response.read().decode("utf-8", "replace"))
+            try:
+                return fetch()
+            except urllib.error.HTTPError:
+                raise
+            except OSError:
+                # Time-out of verbroken verbinding: de server gaat door met uitpakken en
+                # bewaart het resultaat, dus een tweede poging lukt meestal wel (en snel).
+                return fetch()
 
         def done(cues):
-            if gen == self._sub_gen and not self._torn:
-                self.sub_overlay.set_cues(cues)
-                if not cues:
-                    self.win.toast(_("Deze ondertitel kon niet gelezen worden"))
+            if gen != self._sub_gen or self._torn:
+                return
+            self._set_sub_status(None)
+            self.sub_overlay.set_cues(cues)
+            if not cues:
+                self.win.toast(_("Deze ondertitel kon niet gelezen worden"))
+            elif time.monotonic() - started > 2:
+                self.win.toast(_("Ondertitels geladen"))
 
-        run_async(work, on_done=done,
-                  on_error=lambda e: not self._torn and self.win.toast(
-                      _("Ondertitels laden mislukt: {error}").format(error=describe_error(e))))
+        def failed(e):
+            if gen != self._sub_gen or self._torn:
+                return
+            self._set_sub_status(None)
+            self.win.toast(_("Ondertitels laden mislukt: {error}").format(error=describe_error(e)))
+
+        if url:
+            self._set_sub_status(_("Ondertitels laden…"))
+        run_async(work, on_done=done, on_error=failed, pool=_sub_pool)
 
     def _sub_tick(self):
         if self._torn:
             return GLib.SOURCE_REMOVE
         overlay = self.sub_overlay
+        reader = self._sub_reader
+        if reader is not None and not reader.failed and time.monotonic() - self._sub_reader_restarted > 1:
+            pos = self.engine.target_position()
+            if pos is not None and not reader.covers(pos):
+                # Gesprongen naar een stuk dat de lezer niet heeft: daar verder lezen.
+                self._start_sub_reader(self._sub_reader_stream, pos, self._sub_reader_fallback)
         if overlay.active:
             pos = self.engine.position()
             if pos is not None:
@@ -820,16 +942,40 @@ class PlayerPage(Adw.NavigationPage):
         toast.connect("button-clicked", lambda *_: self.open_subtitle_search())
         self.win.toasts.add_toast(toast)
 
+    def _external_subtitles(self, item_id, media_source_id):
+        """Blokkerend: (index, pad) van de externe ondertitels die de server nu bij het item kent."""
+        item = self.client.get_item(item_id)
+        sources = item.get("MediaSources") or []
+        src = next((s for s in sources if s.get("Id") == media_source_id), sources[0] if sources else {})
+        return {(st.get("Index"), st.get("Path")) for st in src.get("MediaStreams") or []
+                if st.get("Type") == "Subtitle" and st.get("IsExternal")}
+
     def _apply_online(self, result, lang, auto=False, done=None, on_fail=None):
         item_id = self.item["Id"]
+        media_source_id = self.media_source_id
+        client = self.client
+        sub_gen = self._sub_gen
 
         def work():
             if result["provider_kind"] == "server":
-                self.client.download_remote_subtitle(item_id, result["server_id"])
-                return None
+                before = self._external_subtitles(item_id, media_source_id)
+                client.download_remote_subtitle(item_id, result["server_id"])
+                # De server voegt het bestand pas na een (asynchrone) vernieuwing aan het item
+                # toe. Eerder herstarten levert een lijst zonder de nieuwe ondertitel op.
+                deadline = time.monotonic() + SUB_WAIT_SECONDS
+                while time.monotonic() < deadline:
+                    if self._external_subtitles(item_id, media_source_id) != before:
+                        break
+                    time.sleep(1)
+                return {path for _index, path in before}
             return subtitles.download(result, item_id)
 
+        def clear_status():
+            if self._sub_gen == sub_gen and not self._torn:
+                self._set_sub_status(None)
+
         def finished(path):
+            clear_status()
             if self._torn or self.item["Id"] != item_id:
                 return
             self.sub_offset = 0
@@ -837,13 +983,14 @@ class PlayerPage(Adw.NavigationPage):
             if result["provider_kind"] == "server":
                 # Nieuw spoor op de server: opnieuw ophalen en dat spoor kiezen.
                 self._select_sub_lang = lang
+                self._select_sub_known = path   # paden van vóór de download
                 self.sub_index = None
                 self._restart()
             else:
                 self.online_sub = {"result": result, "path": path, "lang": lang}
                 self._build_track_menus()
                 if self.sub_index == ONLINE_SUB:
-                    self._sub_gen += 1
+                    self._reset_sub_overlay()
                     self._load_overlay(path=path)
                 else:
                     self.sub_action.change_state(GLib.Variant("i", ONLINE_SUB))
@@ -859,6 +1006,7 @@ class PlayerPage(Adw.NavigationPage):
                 done()
 
         def failed(e):
+            clear_status()
             if done:
                 done(e)
             elif auto:
@@ -868,7 +1016,8 @@ class PlayerPage(Adw.NavigationPage):
             elif not self._torn:
                 self.win.toast(_("Ondertitels downloaden mislukt: {error}").format(error=describe_error(e)))
 
-        run_async(work, on_done=finished, on_error=failed)
+        self._set_sub_status(_("Ondertitels downloaden…"))
+        run_async(work, on_done=finished, on_error=failed, pool=_sub_pool)
 
     def open_subtitle_search(self):
         from .subtitledialog import SubtitleDialog

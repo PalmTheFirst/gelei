@@ -178,6 +178,7 @@ class VideoEngine(GObject.Object):
         self._prerolled = False
         self._text_after_seek = None   # ondertitelkeuze die wacht tot een seek klaar is
         self._seek_busy = False        # seek verstuurd, ASYNC_DONE nog niet ontvangen
+        self._seek_target = None
         self._pending = {}
         self._serial = 0          # verhoogd bij elke load/stop; oude vervolgacties vervallen
         self._resets = 0          # aantal lopende overgangen naar NULL
@@ -323,6 +324,7 @@ class VideoEngine(GObject.Object):
         self._prerolled = False
         self._text_after_seek = None
         self._seek_busy = False
+        self._seek_target = None
         self._errored = False
         self.buffering = False
         self.target_playing = True
@@ -386,6 +388,7 @@ class VideoEngine(GObject.Object):
         videosink heeft daarbij soms de GTK-thread nodig. Op de GTK-thread zou dat vastlopen."""
         playbin, serial = self.playbin, self._serial
         self._seek_busy = True
+        self._seek_target = ns
 
         def work():
             if serial != self._serial or self._closed:
@@ -402,6 +405,15 @@ class VideoEngine(GObject.Object):
             return None
         ok, pos = self.playbin.query_position(Gst.Format.TIME)
         return pos if ok and pos >= 0 else None
+
+    def target_position(self):
+        """Waar het afspelen staat of zo meteen staat: tijdens een seek het doel daarvan."""
+        if not self._prerolled:
+            start = self._pending.get("start", 0)
+            return start if start > 0 else None
+        if self._seek_busy and self._seek_target is not None:
+            return self._seek_target
+        return self.position()
 
     def duration(self):
         if self._resetting:
@@ -550,6 +562,7 @@ class VideoEngine(GObject.Object):
         seeking = p.get("start", 0) > 0
         if seeking:
             self._seek_busy = True   # de ondertitelkeuze volgt na de startseek
+            self._seek_target = max(0, int(p["start"]))
         self.set_text_track(p.get("text", -1))
         self.emit("started")
         try:

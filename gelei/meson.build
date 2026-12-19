@@ -49,6 +49,7 @@ install_data(
   'suggestionview.py',
   'subtitledialog.py',
   'subtitles.py',
+  'substream.py',
   'subtitleview.py',
   'utils.py',
   'webinfo.py',
